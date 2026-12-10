@@ -239,10 +239,12 @@
     if (edu.newestFirst) sems.reverse();
     var timeline = sems.map(function (s, i) {
       var id = "sem-" + i;
-      var skillsLabel = s.inProgress ? "Skills I'm building" : "Skills I gained";
+      var skillsLabel = s.upcoming ? "Skills I'll build" : s.inProgress ? "Skills I'm building" : "Skills I gained";
       var courses = arr(s.courses).map(function (c, k) {
         var cid = id + "-c" + k;
         var skills = arr(c.skills).filter(Boolean);
+        var domains = arr(c.domains).filter(Boolean);
+        var domainAttr = ' data-domains="' + esc(domains.join("|")) + '"';
         var hasHours = c.hours != null && c.hours !== "";
         var head =
           '<span class="course__code">' + esc(c.code) + "</span>" +
@@ -253,14 +255,21 @@
           "</span>";
         // No description or skills → a plain, non-clickable row.
         if (!c.description && !skills.length) {
-          return '<li class="course"><div class="course__head">' + head + "<span></span></div></li>";
+          return '<li class="course"' + domainAttr + '><div class="course__head">' + head + "<span></span></div></li>";
         }
         return (
-          '<li class="course">' +
+          '<li class="course"' + domainAttr + ">" +
           '<button class="course__head" type="button" aria-expanded="false" aria-controls="' + cid + '">' + head +
           '<span class="toggle-icon toggle-icon--sm" aria-hidden="true"></span></button>' +
           '<div class="course__body" id="' + cid + '" inert><div class="course__inner"><div class="course__content">' +
-          (c.description ? '<div><span class="label">What it covers</span><p class="course__desc">' + esc(c.description) + "</p></div>" : "") +
+          "<div>" +
+          (c.description ? '<span class="label">What it covers</span><p class="course__desc">' + esc(c.description) + "</p>" : "") +
+          (domains.length
+            ? '<div class="course__domains">' + domains.map(function (d) {
+                return '<button class="tag" type="button" data-domain-jump="' + esc(d) + '" aria-label="Show all ' + esc(d) + ' courses">' + esc(d) + "</button>";
+              }).join("") + "</div>"
+            : "") +
+          "</div>" +
           (skills.length
             ? '<div><span class="label">' + skillsLabel + '</span><ul class="skills">' +
               skills.map(function (k2) { return '<li class="skill">' + esc(k2) + "</li>"; }).join("") + "</ul></div>"
@@ -276,8 +285,9 @@
         (s.label ? '<span class="label semester__label">' + esc(s.label) + "</span>" : "") + "</span>" +
         '<span class="semester__chips">' +
         (s.inProgress ? '<span class="chip chip--live"><span class="dot dot--live"></span>In progress</span>' : "") +
-        (arr(s.courses).length ? '<span class="chip"><b>' + arr(s.courses).length + "</b> course" + (arr(s.courses).length === 1 ? "" : "s") + "</span>" : "") +
-        (s.hours ? '<span class="chip"><b>' + esc(s.hours) + "</b> hrs</span>" : "") +
+        (s.upcoming ? '<span class="chip chip--upcoming">Upcoming</span>' : "") +
+        (arr(s.courses).length ? '<span class="chip" data-course-count><b>' + arr(s.courses).length + "</b> course" + (arr(s.courses).length === 1 ? "" : "s") + "</span>" : "") +
+        (s.hours ? '<span class="chip" data-hours-chip><b>' + esc(s.hours) + "</b> hrs</span>" : "") +
         (s.gpa ? '<span class="chip">GPA <b>' + esc(s.gpa) + "</b></span>" : "") +
         "</span>" +
         '<span class="toggle-icon" aria-hidden="true"></span>' +
@@ -290,11 +300,36 @@
       );
     }).join("");
 
+    // Filter chips: one per domain that has at least one course, in content.js order.
+    var counts = {};
+    var totalCourses = 0;
+    sems.forEach(function (sm) {
+      arr(sm.courses).forEach(function (c) {
+        totalCourses++;
+        arr(c.domains).forEach(function (d) { if (d) counts[d] = (counts[d] || 0) + 1; });
+      });
+    });
+    var order = arr(edu.domains).filter(function (d) { return counts[d]; });
+    Object.keys(counts).forEach(function (d) { if (order.indexOf(d) < 0) order.push(d); });
+    var filterBar = order.length < 2 ? "" :
+      '<div class="filter reveal" role="group" aria-label="Filter courses by domain">' +
+      '<span class="label">Filter by domain</span>' +
+      '<div class="filter__chips">' +
+      '<button class="filter-chip is-active" type="button" data-domain="" aria-pressed="true">All<span class="filter-chip__count">' + totalCourses + "</span></button>" +
+      order.map(function (d) {
+        return '<button class="filter-chip" type="button" data-domain="' + esc(d) + '" aria-pressed="false">' + esc(d) +
+          '<span class="filter-chip__count">' + counts[d] + "</span></button>";
+      }).join("") +
+      "</div>" +
+      '<p class="filter__status" data-filter-status aria-live="polite"></p>' +
+      "</div>";
+
     return (
       pageHead("education") +
       '<section class="container">' +
       (schools || empty("Add a school in content.js → education.schools")) +
       '<div class="subhead reveal"><h2>Semester by semester</h2><span class="label">' + sems.length + " semester" + (sems.length === 1 ? "" : "s") + "</span></div>" +
+      filterBar +
       (timeline
         ? '<div class="timeline"><span class="timeline__track"></span><span class="timeline__progress"></span><ol>' + timeline + "</ol></div>"
         : empty("Add semesters in content.js → education.semesters")) +
@@ -694,6 +729,52 @@
     });
   }
 
+  // Show only the courses in one domain ("" = all). Semesters with no match are hidden.
+  var filterTimer = 0;
+  function applyDomainFilter(domain, scrollToBar) {
+    var tl = app.querySelector(".timeline");
+    var bar = app.querySelector(".filter");
+    if (!tl || !bar) return;
+    bar.querySelectorAll(".filter-chip").forEach(function (b) {
+      var on = b.getAttribute("data-domain") === domain;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    var run = function () {
+      var shown = 0, total = 0, semShown = 0;
+      tl.querySelectorAll(".semester").forEach(function (sem) {
+        var n = 0, all = 0;
+        sem.querySelectorAll(".course").forEach(function (c) {
+          all++;
+          var match = !domain || (c.getAttribute("data-domains") || "").split("|").indexOf(domain) >= 0;
+          c.hidden = !match;
+          if (match) n++;
+        });
+        sem.hidden = n === 0;
+        if (n) semShown++;
+        shown += n;
+        total += all;
+        var count = sem.querySelector("[data-course-count]");
+        if (count) count.innerHTML = domain ? "<b>" + n + "</b> of " + all + " courses" : "<b>" + all + "</b> course" + (all === 1 ? "" : "s");
+        var hrs = sem.querySelector("[data-hours-chip]");
+        if (hrs) hrs.hidden = !!domain; // semester hours would mislead next to a partial list
+      });
+      var status = bar.querySelector("[data-filter-status]");
+      if (status) {
+        status.textContent = domain
+          ? "Showing " + shown + " of " + total + " courses in " + domain + ", across " + semShown + " semester" + (semShown === 1 ? "" : "s") + "."
+          : "";
+      }
+      tl.classList.remove("is-filtering");
+      updateTimeline();
+      if (scrollToBar) bar.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+    };
+    clearTimeout(filterTimer);
+    if (reduceMotion.matches) { run(); return; }
+    tl.classList.add("is-filtering");
+    filterTimer = setTimeout(run, 180);
+  }
+
   // Collapsed panels are inert so hidden content is skipped by keyboard and screen readers.
   function setInert(el, on) {
     if (!el) return;
@@ -779,6 +860,17 @@
 
   document.addEventListener("click", function (e) {
     var t = e.target;
+
+    var filterChip = t.closest(".filter-chip");
+    if (filterChip) {
+      applyDomainFilter(filterChip.getAttribute("data-domain") || "");
+      return;
+    }
+    var domainJump = t.closest("[data-domain-jump]");
+    if (domainJump) {
+      applyDomainFilter(domainJump.getAttribute("data-domain-jump"), true);
+      return;
+    }
 
     var courseHead = t.closest("button.course__head");
     if (courseHead) {

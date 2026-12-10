@@ -102,11 +102,14 @@ window.PORTFOLIO = {
                   if newestFirst is true, otherwise in the order written)
 
      Each course:
-       { code, name, hours, note, description, skills: [] }
+       { code, name, hours, note, domains: [], description, skills: [] }
      Clicking a course opens its description ("What it covers") and its
      skills ("Skills I gained"). Leave both out for a plain row.
+     `note` is a small tag on the row, e.g. "Audited".
+     `domains` drive the filter bar above the timeline.
      Optional per semester: gpa: "3.90"  (shown as a chip if you add it)
                             inProgress: true  (adds an "In progress" chip)
+                            upcoming: true    (adds an "Upcoming" chip)
 
      Course descriptions below are condensed from the UT Austin course
      catalog (catalog.utexas.edu). The skills are drafted from those
@@ -115,6 +118,20 @@ window.PORTFOLIO = {
      written from the course title alone.
      ------------------------------------------------------------------ */
   education: {
+    // Domains for the "Filter by domain" bar, in the order the chips appear.
+    // Each course lists one or more of these in its `domains`.
+    domains: [
+      "Computer Architecture",
+      "Embedded Systems",
+      "Signal Processing",
+      "Software",
+      "AI",
+      "Circuits",
+      "Math",
+      "Business",
+      "Design & Communication",
+      "General Education",
+    ],
     schools: [
       {
         name: "The University of Texas at Austin",
@@ -145,6 +162,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 302",
             name: "Introduction to Electrical Engineering",
+            domains: ["Circuits"],
             hours: 3,
             description:
               "What electrical engineers do and how they work: problem-solving techniques, analysis and design methods, and professional ethics, alongside the analysis of resistive circuits (Thevenin/Norton equivalents, mesh and nodal analysis) and the DC response of operational amplifiers.",
@@ -153,6 +171,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 306",
             name: "Introduction to Computing",
+            domains: ["Computer Architecture"],
             hours: 3,
             description:
               "Computing from the bits up: number formats, arithmetic and logic operations, digital logic, and the Von Neumann model of memory, registers and instruction execution. Covers machine and assembly language programming, structured programming and debugging, I/O through device registers, subroutines, traps and stacks.",
@@ -161,6 +180,7 @@ window.PORTFOLIO = {
           {
             code: "M 408D",
             name: "Sequences, Series, and Multivariable Calculus",
+            domains: ["Math"],
             hours: 4,
             description:
               "Second semester of the accelerated calculus sequence: methods of integration, parametric equations, sequences and infinite series, power series, functions of several variables, partial derivatives and multiple integrals.",
@@ -170,6 +190,7 @@ window.PORTFOLIO = {
             // CONFIRM: the catalog only describes the umbrella "First-Year Signature Course".
             code: "UGS 303",
             name: "First-Year Signature Course: Indigenous Latin America Today",
+            domains: ["General Education"],
             hours: 3,
             description:
               "A First-Year Signature Course: a lecture and discussion class that introduces scholarly, interdisciplinary analysis of a contemporary issue and the university's research resources. This section focused on Indigenous peoples of Latin America today.",
@@ -188,6 +209,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 319H",
             name: "Introduction to Embedded Systems: Honors",
+            domains: ["Embedded Systems"],
             hours: 3,
             description:
               "Embedded systems from the ground up: machine language execution, assembly and C programming, local variables and subroutines, input/output synchronization, analog-to-digital and digital-to-analog conversion, debugging and interrupts.",
@@ -196,6 +218,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 312H",
             name: "Software Design and Implementation I: Honors",
+            domains: ["Software"],
             hours: 3,
             description:
               "Problem solving, design and implementation techniques for imperative programming in C/C++, along with software design principles (modularity, coupling and cohesion), software engineering tools, elementary data structures and asymptotic analysis.",
@@ -204,6 +227,7 @@ window.PORTFOLIO = {
           {
             code: "M 427J",
             name: "Differential Equations with Linear Algebra",
+            domains: ["Math"],
             hours: 4,
             description:
               "Ordinary differential equations, vector spaces, linear operators and eigenvalues, systems of linear differential equations, and an introduction to partial differential equations and Fourier series.",
@@ -212,6 +236,7 @@ window.PORTFOLIO = {
           {
             code: "ANT 305",
             name: "Expressive Culture",
+            domains: ["General Education"],
             hours: 3,
             description:
               "How cultural assumptions shape the way we tell and respond to stories, from fairy tales to movies to televised news.",
@@ -230,6 +255,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 411",
             name: "Circuit Theory",
+            domains: ["Circuits"],
             hours: 4,
             description:
               "Capacitance and inductance; first- and second-order transient response, including op-amp circuits; sinusoidal steady-state analysis; Bode plots; complex power in single- and three-phase systems; transformers; two-port networks; and computer-aided analysis and design.",
@@ -238,6 +264,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 351K",
             name: "Probability and Random Processes",
+            domains: ["Math", "Signal Processing"],
             hours: 3,
             description:
               "Probability, random variables, statistics and random processes: conditioning, expectation, distributions, the law of large numbers and central limit theorem, confidence intervals, hypothesis testing, estimation, stationary processes and Markov chains.",
@@ -246,6 +273,7 @@ window.PORTFOLIO = {
           {
             code: "M 340L",
             name: "Matrices and Matrix Calculations",
+            domains: ["Math"],
             hours: 3,
             description: "Techniques of matrix calculation and the applications of linear algebra.",
             skills: ["Matrix computation", "Solving linear systems", "Applied linear algebra"],
@@ -253,6 +281,7 @@ window.PORTFOLIO = {
           {
             code: "M 325K",
             name: "Discrete Mathematics",
+            domains: ["Math"],
             hours: 3,
             description:
               "A transition from computational calculus to rigorous, proof-based mathematics, covering logic, set theory, relations and functions, combinatorics, and graph theory and graph algorithms.",
@@ -261,6 +290,7 @@ window.PORTFOLIO = {
           {
             code: "ACC 310F",
             name: "Foundations of Accounting",
+            domains: ["Business"],
             hours: 3,
             description:
               "An introduction to financial and managerial accounting, emphasizing the content, interpretation and uses of accounting reports: how net income and financial position are determined and reported, and how accounting supports planning and controlling a firm's operations.",
@@ -269,6 +299,7 @@ window.PORTFOLIO = {
           {
             code: "E S 260",
             name: "Service Learning for Engineers",
+            domains: ["Design & Communication"],
             hours: 2,
             description: "Supervised participation in a service-learning project that helps meet a community need.",
             skills: ["Community-focused engineering", "Project teamwork", "Stakeholder communication"],
@@ -286,6 +317,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 316",
             name: "Digital Logic Design",
+            domains: ["Computer Architecture"],
             hours: 3,
             description:
               "Boolean algebra; analysis and design of combinational and sequential logic circuits; state machine design with state tables and graphs; circuit simulation; applications to computer design; and hardware description languages and FPGAs.",
@@ -294,6 +326,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 333T",
             name: "Engineering Communication",
+            domains: ["Design & Communication"],
             hours: 3,
             description:
               "Advanced engineering communication, with emphasis on technical documents, oral reports and graphics, including collaborative work involving online communication and research.",
@@ -302,6 +335,7 @@ window.PORTFOLIO = {
           {
             code: "MKT 320F",
             name: "Foundations of Marketing",
+            domains: ["Business"],
             hours: 3,
             description:
               "Basic marketing concepts and terminology: how marketing strategy is developed, marketing's role within the firm, the external influences on strategy, and the basic analytical tools for marketing decisions.",
@@ -310,6 +344,7 @@ window.PORTFOLIO = {
           {
             code: "E S 260",
             name: "Service Learning for Engineers",
+            domains: ["Design & Communication"],
             hours: 2,
             description: "Supervised participation in a service-learning project that helps meet a community need.",
             skills: ["Community-focused engineering", "Project teamwork", "Stakeholder communication"],
@@ -327,6 +362,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 360C",
             name: "Algorithms",
+            domains: ["Software"],
             hours: 3,
             description:
               "Advanced problem-solving methods and algorithm design principles, complexity analysis, the nature and handling of intractability, and the common classes of algorithms and their applications.",
@@ -335,6 +371,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 422C",
             name: "Software Design and Implementation II",
+            domains: ["Software"],
             hours: 4,
             description:
               "Engineering software with a focus on abstraction: specifying, designing, implementing and testing object-oriented programs in Java. Covers abstract data types, inheritance, polymorphism, generics, common data structures, exception handling, algorithm analysis and teamwork models.",
@@ -343,6 +380,7 @@ window.PORTFOLIO = {
           {
             code: "MIS 302F",
             name: "Foundations of Information Technology Management",
+            domains: ["Business"],
             hours: 3,
             description:
               "How information technology creates competitive advantage and improves decision making, business processes, operations and organizational design, viewed across management, finance, marketing, human resources and operations.",
@@ -351,6 +389,7 @@ window.PORTFOLIO = {
           {
             code: "R S 353E",
             name: "Beyond the New Testament",
+            domains: ["General Education"],
             hours: 3,
             description:
               "A study of early Christian writings left out of the Christian Bible, examining narrative, religion and violence, gendered expectations, fantasy literature and religious authority, with an emphasis on disciplined methods of interpretation.",
@@ -359,6 +398,7 @@ window.PORTFOLIO = {
           {
             code: "PED 106C",
             name: "Beginning Pickleball",
+            domains: ["General Education"],
             hours: 1,
             description:
               "Learning to play pickleball: the basic shots, scoring, rules, serve order, safety and etiquette, practiced through singles and doubles matches.",
@@ -377,6 +417,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 460N",
             name: "Computer Architecture",
+            domains: ["Computer Architecture"],
             hours: 4,
             description:
               "Instruction set architecture and microarchitecture: physical and virtual memory, caches, interrupts and exceptions, integer and floating-point arithmetic, I/O and buses, and performance techniques such as pipelining, out-of-order execution and branch prediction. Includes a lab designing a microarchitecture at the behavioral level.",
@@ -385,6 +426,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 313",
             name: "Linear Systems and Signals",
+            domains: ["Signal Processing"],
             hours: 3,
             description:
               "Representation of signals and systems; system properties; sampling; Laplace and z-transforms; transfer functions and frequency response; convolution; stability; the Fourier transform; and feedback and control applications, with computer analysis in MATLAB or Python.",
@@ -393,6 +435,7 @@ window.PORTFOLIO = {
           {
             code: "M 427L",
             name: "Advanced Calculus for Applications II",
+            domains: ["Math"],
             hours: 4,
             description:
               "Vector calculus: matrices, the gradient, divergence and curl of a vector field, multiple integrals and chain rules, line and surface integrals, and Green's theorems in the plane and in space.",
@@ -401,6 +444,7 @@ window.PORTFOLIO = {
           {
             code: "LEB 320F",
             name: "Foundations of Business Law and Ethics",
+            domains: ["Business"],
             hours: 3,
             description: "An introduction to the legal problems that confront businesses in the global environment.",
             skills: ["Business law fundamentals", "Ethical decision making", "Legal risk awareness"],
@@ -409,6 +453,7 @@ window.PORTFOLIO = {
             // CONFIRM: not listed in the current catalog; written from the course title.
             code: "L A 321",
             name: "International Internship",
+            domains: ["General Education"],
             hours: 3,
             description: "Academic credit for an internship completed abroad, pairing the work experience with structured coursework.",
             skills: ["Cross-cultural collaboration", "Professional communication", "Adapting to a new work environment"],
@@ -426,6 +471,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 445L",
             name: "Embedded Systems Design Laboratory",
+            domains: ["Embedded Systems"],
             hours: 4,
             description:
               "The design of microcontroller-based embedded systems, interfacing from both the hardware and the software side, with applications in audio, data acquisition and communication systems.",
@@ -434,6 +480,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 445S",
             name: "Real-Time Digital Signal Processing Laboratory",
+            domains: ["Signal Processing"],
             hours: 4,
             description:
               "Digital signal processing algorithms and their simulation and real-time implementation in audio and communication systems: filters, pulse shaping and matched filtering, modulation and demodulation, adaptive filters, carrier recovery, symbol synchronization, equalization, quantization and data conversion.",
@@ -442,6 +489,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 351M",
             name: "Digital Signal Processing",
+            domains: ["Signal Processing"],
             hours: 3,
             description:
               "Sampling, aliasing and truncation effects; discrete and fast Fourier transform methods; convolution and deconvolution; FIR and IIR filter design; Wiener, Kalman and other filters; and spectral estimation.",
@@ -450,6 +498,7 @@ window.PORTFOLIO = {
           {
             code: "FIN 320F",
             name: "Foundations of Finance",
+            domains: ["Business"],
             hours: 3,
             description:
               "Principles of effective financial management, including planning, organization and control; financial intermediaries; securities markets; and evaluating alternative assets, debt and capital structures.",
@@ -468,6 +517,7 @@ window.PORTFOLIO = {
           {
             code: "MAN 320F",
             name: "Foundations of Management and Organizational Behavior",
+            domains: ["Business"],
             hours: 3,
             description:
               "An introduction to the management of organizations, approached from the perspectives of strategy and planning, organizational behavior and operations management.",
@@ -482,11 +532,13 @@ window.PORTFOLIO = {
         label: "Year 4",
         hours: 10,
         inProgress: true,
-        summary: "Senior year: engineering design, wireless communications and multithreaded programming.",
+        summary:
+          "Senior year: engineering design, wireless communications and multithreaded programming, plus an audited graduate course on building LLM applications.",
         courses: [
           {
             code: "ECE 364D",
             name: "Introduction to Engineering Design",
+            domains: ["Design & Communication"],
             hours: 3,
             description:
               "An introduction to the engineering design process: assessing and documenting engineering problems and customer needs, gathering and verifying requirements, high-level system design, and writing and presenting design specifications, with attention to economic, environmental, ethical, safety and social issues and to effective teamwork.",
@@ -495,6 +547,7 @@ window.PORTFOLIO = {
           {
             code: "ECE 471C",
             name: "Wireless Communications Laboratory",
+            domains: ["Signal Processing"],
             hours: 4,
             description:
               "The fundamentals of wireless communication from a digital signal processing perspective: linear modulation and demodulation, orthogonal frequency division multiplexing, synchronization, channel estimation and equalization, communication in fading channels, and wireless standards.",
@@ -505,10 +558,52 @@ window.PORTFOLIO = {
             // "Topics in Electrical Engineering". Written from the course title.
             code: "ECE 379K",
             name: "Multithreaded Programming, Architecture and Tools",
+            domains: ["Software", "Computer Architecture"],
             hours: 3,
             description:
               "A special-topics course on multithreaded programming: writing correct, fast parallel code, how multicore architectures execute it, and the tools used to debug and profile it.",
             skills: ["Multithreaded programming", "Synchronization & race-condition debugging", "Multicore architecture", "Performance profiling tools"],
+          },
+          {
+            // CONFIRM: a graduate special-topics course; this topic is not described
+            // in the catalog. Written from the course title.
+            code: "INF 385T",
+            name: "Building LLM Applications",
+            domains: ["AI", "Software"],
+            note: "Audited",
+            description:
+              "A graduate special-topics course in the School of Information on designing and building applications powered by large language models.",
+            skills: ["LLM application design", "Prompting & evaluation", "Working with LLM APIs"],
+          },
+        ],
+      },
+
+      /* ---------------- Spring 2027 ---------------- */
+      {
+        term: "Spring 2027",
+        label: "Year 4",
+        hours: 7,
+        upcoming: true,
+        summary: "Planned: the senior design project and requirements engineering.",
+        courses: [
+          {
+            // The catalog lists this as ECE 464K (variants: 464H, 464R, 464S, 464G, 464C).
+            code: "ECE 464",
+            name: "Senior Design Project",
+            domains: ["Design & Communication"],
+            hours: 4,
+            description:
+              "The second half of senior design: implementing the engineering system designed in the previous course, including design review, prototyping, project testing and design modifications; addressing economic, environmental, ethical, safety and social issues; documenting the work; publicly presenting the results; and working effectively in a team.",
+            skills: ["Prototyping & system integration", "Design reviews & testing", "Technical documentation", "Team project delivery"],
+          },
+          {
+            code: "ECE 361Q",
+            name: "Requirements Engineering",
+            domains: ["Software", "Design & Communication"],
+            hours: 3,
+            description:
+              "Methods and technology for acquiring, representing, documenting, verifying, validating and maintaining requirements: text-based, graphical and computational requirements models; analysis to reconcile conflicting stakeholder viewpoints; requirements traceability and evolution; and change management.",
+            skills: ["Requirements elicitation & modeling", "Verification & validation", "Stakeholder conflict resolution", "Traceability & change management"],
           },
         ],
       },

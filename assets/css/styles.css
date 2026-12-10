@@ -872,6 +872,40 @@ a.card:hover { transform: translateY(-4px); }
 }
 .stat .label { display: block; margin-top: 8px; }
 
+/* Domain filter */
+.filter { display: grid; gap: 14px; margin-bottom: 30px; }
+.filter__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s, background-color 0.25s var(--ease-std), border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease-out);
+}
+.filter-chip:hover { color: var(--text); border-color: rgba(var(--accent-rgb), 0.55); }
+.filter-chip:active { transform: scale(0.96); }
+.filter-chip.is-active {
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--btn-text);
+  box-shadow: 0 6px 22px -8px rgba(var(--accent-rgb), 0.7);
+}
+.filter-chip__count {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.65;
+}
+.filter__status { min-height: 1.5em; font-size: 14.5px; color: var(--muted); }
+
 /* Semester timeline */
 .timeline {
   position: relative;
@@ -892,7 +926,12 @@ a.card:hover { transform: translateY(-4px); }
   box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.6);
 }
 .semester { position: relative; }
-.semester + .semester { margin-top: 20px; }
+.timeline ol {
+  display: grid;
+  gap: 20px;
+  transition: opacity 0.18s var(--ease-std), transform 0.18s var(--ease-std);
+}
+.timeline.is-filtering ol { opacity: 0; transform: translateY(8px); }
 .semester__node {
   position: absolute;
   left: -44px;
@@ -984,6 +1023,7 @@ a.card:hover { transform: translateY(-4px); }
   background: var(--accent-soft);
 }
 .chip--live .dot { background: var(--accent); width: 6px; height: 6px; }
+.chip--upcoming { border-style: dashed; border-color: var(--border-strong); color: var(--text); }
 
 .semester__body {
   display: grid;
@@ -1049,6 +1089,9 @@ button.course__head:hover { background: var(--surface-hover); }
 .course.is-open .course__content { opacity: 1; transform: none; }
 .course__content .label { display: block; margin-bottom: 9px; }
 .course__desc { font-size: 15.5px; line-height: 1.7; color: var(--muted); }
+.course__domains { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+button.tag { cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+button.tag:hover { color: var(--accent); border-color: rgba(var(--accent-rgb), 0.5); }
 .skills { display: flex; flex-wrap: wrap; gap: 8px; }
 .skill {
   padding: 5px 12px;
