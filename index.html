@@ -6,7 +6,7 @@
   <title>Justin Han's Portfolio</title>
   <meta name="description" content="Justin Han — education, experience, projects and teaching." />
   <meta name="color-scheme" content="dark light" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1 L18.6 13.4 L31 16 L18.6 18.6 L16 31 L13.4 18.6 L1 16 L13.4 13.4 Z' fill='%23818cf8'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23BF5700'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='15' font-weight='700' fill='%23fff'%3EJH%3C/text%3E%3C/svg%3E" />
 
   <link rel="stylesheet" href="assets/css/styles.css" />
 
@@ -25,24 +25,14 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Animated starfield background -->
-  <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
+  <!-- Animated background: particles floating upward -->
+  <canvas class="particles" id="particles" aria-hidden="true"></canvas>
   <div class="glow" aria-hidden="true"></div>
 
   <!-- ============ NAVIGATION ============ -->
   <header class="nav" id="nav">
     <div class="nav__inner">
       <a class="brand" href="#/" aria-label="Home">
-        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-          <defs>
-            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#fff" />
-              <stop offset=".55" stop-color="#c7d2fe" />
-              <stop offset="1" stop-color="#f0abfc" />
-            </linearGradient>
-          </defs>
-          <path d="M16 1 L18.2 13.8 L31 16 L18.2 18.2 L16 31 L13.8 18.2 L1 16 L13.8 13.8 Z" fill="url(#brandGrad)" />
-        </svg>
         <span class="brand__text" data-brand>Justin Han's Portfolio</span>
       </a>
 
@@ -117,7 +107,7 @@
     <p style="padding:120px 24px;text-align:center">This portfolio needs JavaScript enabled to display.</p>
   </noscript>
 
-  <script src="assets/js/starfield.js"></script>
+  <script src="assets/js/particles.js"></script>
   <script src="assets/js/slideshow.js"></script>
   <script src="assets/js/app.js"></script>
 </body>

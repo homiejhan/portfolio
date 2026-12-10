@@ -66,15 +66,6 @@
     calendar: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 7h11M5.5 2v3M10.5 2v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
     target: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>',
     up: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    star: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 L18.2 13.8 L31 16 L18.2 18.2 L16 31 L13.8 18.2 L1 16 L13.8 13.8 Z" fill="url(#brandGrad)"/></svg>',
-    heroStar:
-      '<svg viewBox="0 0 100 100" aria-hidden="true"><defs>' +
-      '<radialGradient id="heroCore" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#eef0ff"/><stop offset="1" stop-color="#a5b4fc"/></radialGradient>' +
-      '<linearGradient id="heroEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7d2fe"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#f0abfc"/></linearGradient>' +
-      "</defs>" +
-      '<path d="M50 2 L55 45 L98 50 L55 55 L50 98 L45 55 L2 50 L45 45 Z" fill="url(#heroEdge)" opacity=".55" transform="rotate(45 50 50) scale(.62) translate(30.6 30.6)"/>' +
-      '<path d="M50 2 L54.5 45.5 L98 50 L54.5 54.5 L50 98 L45.5 54.5 L2 50 L45.5 45.5 Z" fill="url(#heroCore)"/>' +
-      "</svg>",
   };
 
   /* ------------------------------------------------------------------
@@ -195,7 +186,6 @@
 
     return (
       '<section class="hero">' +
-      '<div class="hero__star reveal">' + ICON.heroStar + "</div>" +
       '<h1 class="hero__title split" data-split data-split-base="150">' + title + "</h1>" +
       (home.badge ? '<p class="badge reveal" style="--d:6"><span class="dot dot--live"></span>' + esc(home.badge) + "</p>" : "") +
       (home.intro ? '<p class="hero__intro reveal" style="--d:7">' + esc(home.intro) + "</p>" : "") +
@@ -249,9 +239,34 @@
     if (edu.newestFirst) sems.reverse();
     var timeline = sems.map(function (s, i) {
       var id = "sem-" + i;
-      var courses = arr(s.courses).map(function (c) {
-        return '<li class="course"><span class="course__code">' + esc(c.code) + '</span><span class="course__name">' + esc(c.name) +
-          "</span>" + (c.note || c.grade ? '<span class="course__note">' + esc(c.note || c.grade) + "</span>" : "<span></span>") + "</li>";
+      var skillsLabel = s.inProgress ? "Skills I'm building" : "Skills I gained";
+      var courses = arr(s.courses).map(function (c, k) {
+        var cid = id + "-c" + k;
+        var skills = arr(c.skills).filter(Boolean);
+        var hasHours = c.hours != null && c.hours !== "";
+        var head =
+          '<span class="course__code">' + esc(c.code) + "</span>" +
+          '<span class="course__name">' + esc(c.name) + "</span>" +
+          '<span class="course__meta">' +
+          (c.note ? '<span class="course__note">' + esc(c.note) + "</span>" : "") +
+          (hasHours ? "<span>" + esc(c.hours) + " hr" + (Number(c.hours) === 1 ? "" : "s") + "</span>" : "") +
+          "</span>";
+        // No description or skills → a plain, non-clickable row.
+        if (!c.description && !skills.length) {
+          return '<li class="course"><div class="course__head">' + head + "<span></span></div></li>";
+        }
+        return (
+          '<li class="course">' +
+          '<button class="course__head" type="button" aria-expanded="false" aria-controls="' + cid + '">' + head +
+          '<span class="toggle-icon toggle-icon--sm" aria-hidden="true"></span></button>' +
+          '<div class="course__body" id="' + cid + '" inert><div class="course__inner"><div class="course__content">' +
+          (c.description ? '<div><span class="label">What it covers</span><p class="course__desc">' + esc(c.description) + "</p></div>" : "") +
+          (skills.length
+            ? '<div><span class="label">' + skillsLabel + '</span><ul class="skills">' +
+              skills.map(function (k2) { return '<li class="skill">' + esc(k2) + "</li>"; }).join("") + "</ul></div>"
+            : "") +
+          "</div></div></div></li>"
+        );
       }).join("");
       return (
         '<li class="semester card is-open reveal">' +
@@ -260,7 +275,8 @@
         '<span><span class="semester__term">' + esc(s.term) + "</span>" +
         (s.label ? '<span class="label semester__label">' + esc(s.label) + "</span>" : "") + "</span>" +
         '<span class="semester__chips">' +
-        (arr(s.courses).length ? '<span class="chip"><b>' + arr(s.courses).length + "</b> courses</span>" : "") +
+        (s.inProgress ? '<span class="chip chip--live"><span class="dot dot--live"></span>In progress</span>' : "") +
+        (arr(s.courses).length ? '<span class="chip"><b>' + arr(s.courses).length + "</b> course" + (arr(s.courses).length === 1 ? "" : "s") + "</span>" : "") +
         (s.hours ? '<span class="chip"><b>' + esc(s.hours) + "</b> hrs</span>" : "") +
         (s.gpa ? '<span class="chip">GPA <b>' + esc(s.gpa) + "</b></span>" : "") +
         "</span>" +
@@ -419,7 +435,7 @@
       (arr(SITE.links)[0] ? '<a class="btn btn--ghost" href="' + esc(safeUrl(SITE.links[0].url)) + '" target="_blank" rel="noopener">' + esc(SITE.links[0].label) + "</a>" : "") +
       "</div></div>" +
       '<div class="footer__bottom">' +
-      '<a class="footer__brand" href="#/">' + ICON.star + esc(BRAND) + "</a>" +
+      '<a class="footer__brand" href="#/">' + esc(BRAND) + "</a>" +
       '<nav class="footer__links" aria-label="Footer">' + linksHtml + "</nav>" +
       '<span>© ' + new Date().getFullYear() + " " + esc(SITE.name || "") + "</span>" +
       '<button class="to-top" type="button" data-to-top>Back to top ' + ICON.up + "</button>" +
@@ -678,6 +694,21 @@
     });
   }
 
+  // Collapsed panels are inert so hidden content is skipped by keyboard and screen readers.
+  function setInert(el, on) {
+    if (!el) return;
+    if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert");
+  }
+
+  // Keep the timeline line in step while a panel animates open or closed.
+  function trackTimeline(ms) {
+    var until = performance.now() + ms;
+    (function tick(now) {
+      updateTimeline();
+      if (now < until) requestAnimationFrame(tick);
+    })(performance.now());
+  }
+
   function openDropdown() {
     dropdown.classList.add("is-open");
     dropdown.querySelector("button").setAttribute("aria-expanded", "true");
@@ -749,12 +780,23 @@
   document.addEventListener("click", function (e) {
     var t = e.target;
 
+    var courseHead = t.closest("button.course__head");
+    if (courseHead) {
+      var course = courseHead.closest(".course");
+      var courseOpen = course.classList.toggle("is-open");
+      courseHead.setAttribute("aria-expanded", String(courseOpen));
+      setInert(course.querySelector(".course__body"), !courseOpen);
+      trackTimeline(520);
+      return;
+    }
+
     var semHead = t.closest(".semester__head");
     if (semHead) {
       var sem = semHead.closest(".semester");
       var open = sem.classList.toggle("is-open");
       semHead.setAttribute("aria-expanded", String(open));
-      setTimeout(updateTimeline, 600);
+      setInert(sem.querySelector(".semester__body"), !open);
+      trackTimeline(620);
       return;
     }
 

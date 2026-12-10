@@ -2,11 +2,13 @@
 
 A static, no-build portfolio site: plain HTML, CSS and JavaScript. It runs on GitHub Pages as-is, or straight from your disk.
 
-- **Dark theme** (default): deep-space look with a twinkling starfield, an indigo accent and light display type.
-- **Light theme**: clean studio look with a white background, tight type, a blue accent and black pill buttons.
+The accent colour is UT burnt orange (`#BF5700`), and the background is a field of small particles drifting upward.
+
+- **Dark theme** (default): warm near-black with light display type.
+- **Light theme**: clean warm white with tight type and pill buttons.
   Visitors switch with the sun/moon button in the nav, and the choice is remembered.
 
-All content on the site is **mock data** for now. Replace it in `content.js`.
+The **Education** tab holds real content. Everything still labelled "Mock" is placeholder data: replace it in `content.js`.
 
 ## Preview it locally
 
@@ -28,7 +30,7 @@ Then open http://localhost:8000.
 | --- | --- | --- |
 | Home / About | `home` | `badge`, `headline` (lines), `intro`, `ctas`, `about.paragraphs`, `about.facts` |
 | Page headings | `pages` | `eyebrow`, `heading`, `intro` per tab; `pages.projects.tabs` holds the three tab labels and blurbs |
-| Education | `education.schools`, `education.semesters` | summary card (`name`, `degree`, `minor`, `stats`, `summary`, `highlights`) plus one entry per semester (`term`, `label`, `gpa`, `hours`, `summary`, `courses`, `highlights`) |
+| Education | `education.schools`, `education.semesters` | summary card (`name`, `degree`, `minor`, `stats`, `summary`, `highlights`) plus one entry per semester (`term`, `label`, `hours`, `summary`, `courses`, optional `gpa`, `inProgress`). Each course is `{ code, name, hours, note, description, skills }`; clicking it opens the description and skills |
 | Experience | `experience[]` | `company`, `role`, `type` (Internship / Full-time / Part-time / Contract / Volunteer), `start`, `end`, `location`, `description`, `contributions`, `tags`, `people` |
 | Projects | `projects.school[]`, `projects.software[]`, `projects.embedded[]` | `name`, `start`, `end`, `for`, `description`, `contributions`, `tags`, `links`, `people`, `slideshows` |
 | Teaching | `teaching[]` | `organization`, `role`, `start`, `end`, `description`, `contributions`, `people` |
@@ -78,7 +80,7 @@ content.js            ← all your content
 assets/css/styles.css themes, layout, animations
 assets/js/app.js      router (#/education, #/projects/embedded, …) and page rendering
 assets/js/slideshow.js slideshow component
-assets/js/starfield.js animated background
+assets/js/particles.js animated background (particles floating up)
 assets/fonts/         Space Grotesk, Inter, JetBrains Mono (self-hosted, SIL OFL)
 media/                your images and videos
 ```

@@ -2,7 +2,8 @@
    PORTFOLIO CONTENT
    ---------------------------------------------------------------------
    This is the only file you need to edit to fill in the site.
-   Everything below is MOCK data so you can see how each section looks.
+   Education is real. Everything still labelled "Mock" is placeholder
+   data so you can see how each section looks.
 
    Tips
    - Any field you leave out (or set to "") is simply not shown.
@@ -54,7 +55,7 @@ window.PORTFOLIO = {
       // Quick facts shown in the card beside the paragraphs
       facts: [
         { label: "Based in", value: "City, State" },
-        { label: "Studying", value: "Major @ University" },
+        { label: "Studying", value: "Electrical & Computer Engineering @ UT Austin" },
         { label: "Focus", value: "Embedded systems · Robotics · Software" },
         { label: "Currently", value: "Mock role at Mock Company" },
       ],
@@ -69,7 +70,7 @@ window.PORTFOLIO = {
     education: {
       eyebrow: "Education",
       heading: "Where I've learned",
-      intro: "Mock summary of your academic path: degree, focus areas, and anything that ties your coursework together.",
+      intro: "Electrical and Computer Engineering at The University of Texas at Austin, with a minor in Business Foundations.",
     },
     experience: {
       eyebrow: "Experience",
@@ -99,55 +100,464 @@ window.PORTFOLIO = {
      - schools:   the summary card(s) at the top
      - semesters: the semester-by-semester history (shown newest first
                   if newestFirst is true, otherwise in the order written)
+
+     Each course:
+       { code, name, hours, note, description, skills: [] }
+     Clicking a course opens its description ("What it covers") and its
+     skills ("Skills I gained"). Leave both out for a plain row.
+     Optional per semester: gpa: "3.90"  (shown as a chip if you add it)
+                            inProgress: true  (adds an "In progress" chip)
+
+     Course descriptions below are condensed from the UT Austin course
+     catalog (catalog.utexas.edu). The skills are drafted from those
+     descriptions, so edit them to match what you actually took away.
+     Entries marked CONFIRM are not described in the catalog and were
+     written from the course title alone.
      ------------------------------------------------------------------ */
   education: {
     schools: [
       {
-        name: "Example State University",
-        degree: "B.S. Electrical & Computer Engineering",
-        minor: "Minor in Computer Science",
-        location: "City, State",
-        start: "Aug 2024",
-        end: "May 2028 (expected)",
+        name: "The University of Texas at Austin",
+        degree: "B.S. Electrical and Computer Engineering",
+        minor: "Minor in Business Foundations",
+        location: "Austin, TX",
+        start: "Aug 2023",
+        end: "Present",
         stats: [
-          { label: "GPA", value: "3.95" },
-          { label: "Credit hours", value: "64" },
-          { label: "Semesters", value: "4 / 8" },
+          { label: "GPA", value: "3.72" },
+          { label: "UT credit hours completed", value: "115" },
+          { label: "Classification", value: "Senior" },
         ],
         summary:
-          "Mock summary: concentration/technical core, honors programs, and the throughline of your coursework.",
-        highlights: ["Dean's List", "Honors Program", "Mock Scholarship"],
+          "Studying Electrical and Computer Engineering in the Cockrell School of Engineering, with coursework concentrated in embedded systems, computer architecture, signal processing and software design. A minor in Business Foundations adds accounting, finance, marketing, management, information systems and business law.",
+        highlights: ["Embedded Systems", "Computer Architecture", "Signal Processing", "Software Design", "Business Foundations"],
       },
     ],
     newestFirst: true,
     semesters: [
+      /* ---------------- Fall 2023 ---------------- */
+      {
+        term: "Fall 2023",
+        label: "Year 1",
+        hours: 13,
+        summary:
+          "First semester at UT: ECE fundamentals in circuits and computing, on top of 12 hours of calculus and physics credit by exam.",
+        courses: [
+          {
+            code: "ECE 302",
+            name: "Introduction to Electrical Engineering",
+            hours: 3,
+            description:
+              "What electrical engineers do and how they work: problem-solving techniques, analysis and design methods, and professional ethics, alongside the analysis of resistive circuits (Thevenin/Norton equivalents, mesh and nodal analysis) and the DC response of operational amplifiers.",
+            skills: ["Nodal & mesh analysis", "Thevenin / Norton equivalents", "Op-amp circuits", "Engineering problem solving"],
+          },
+          {
+            code: "ECE 306",
+            name: "Introduction to Computing",
+            hours: 3,
+            description:
+              "Computing from the bits up: number formats, arithmetic and logic operations, digital logic, and the Von Neumann model of memory, registers and instruction execution. Covers machine and assembly language programming, structured programming and debugging, I/O through device registers, subroutines, traps and stacks.",
+            skills: ["Assembly language programming", "Digital logic fundamentals", "How a processor executes instructions", "Structured debugging"],
+          },
+          {
+            code: "M 408D",
+            name: "Sequences, Series, and Multivariable Calculus",
+            hours: 4,
+            description:
+              "Second semester of the accelerated calculus sequence: methods of integration, parametric equations, sequences and infinite series, power series, functions of several variables, partial derivatives and multiple integrals.",
+            skills: ["Infinite & power series", "Partial derivatives", "Multiple integrals"],
+          },
+          {
+            // CONFIRM: the catalog only describes the umbrella "First-Year Signature Course".
+            code: "UGS 303",
+            name: "First-Year Signature Course: Indigenous Latin America Today",
+            hours: 3,
+            description:
+              "A First-Year Signature Course: a lecture and discussion class that introduces scholarly, interdisciplinary analysis of a contemporary issue and the university's research resources. This section focused on Indigenous peoples of Latin America today.",
+            skills: ["Interdisciplinary analysis", "Academic research & writing", "Seminar discussion"],
+          },
+          {
+            code: "UGS 016",
+            name: "First-Year Interest Group Seminar: Engineering",
+            hours: 0,
+            description:
+              "A weekly seminar for a first-year interest group of engineering students, exploring basic issues across interdisciplinary fields of study.",
+          },
+          {
+            code: "M 408C",
+            name: "Differential and Integral Calculus",
+            hours: 4,
+            note: "Credit by exam",
+            description:
+              "The theory and applications of single-variable calculus: limits, continuity, differentiation, the mean value theorem, integration, the fundamental theorem of calculus and transcendental functions.",
+            skills: ["Differentiation", "Integration", "Mathematical modeling"],
+          },
+          {
+            code: "PHY 303K",
+            name: "Engineering Physics I",
+            hours: 3,
+            note: "Credit by exam",
+            description: "A general survey of physics, primarily the laws of motion, heat and wave phenomena.",
+            skills: ["Mechanics", "Heat & waves", "Physical problem solving"],
+          },
+          {
+            code: "PHY 303L",
+            name: "Engineering Physics II",
+            hours: 3,
+            note: "Credit by exam",
+            description: "Electricity and magnetism, optics and atomic phenomena.",
+            skills: ["Electricity & magnetism", "Optics"],
+          },
+          {
+            code: "PHY 105M",
+            name: "Laboratory for Engineering Physics I",
+            hours: 1,
+            note: "Credit by exam",
+            description: "The introductory mechanics laboratory that accompanies Engineering Physics I.",
+          },
+          {
+            code: "PHY 105N",
+            name: "Laboratory for Engineering Physics II",
+            hours: 1,
+            note: "Credit by exam",
+            description: "The introductory electricity, magnetism and optics laboratory that accompanies Engineering Physics II.",
+          },
+        ],
+      },
+
+      /* ---------------- Spring 2024 ---------------- */
+      {
+        term: "Spring 2024",
+        label: "Year 1",
+        hours: 13,
+        summary: "Honors embedded systems and software design, with differential equations.",
+        courses: [
+          {
+            code: "ECE 319H",
+            name: "Introduction to Embedded Systems: Honors",
+            hours: 3,
+            description:
+              "Embedded systems from the ground up: machine language execution, assembly and C programming, local variables and subroutines, input/output synchronization, analog-to-digital and digital-to-analog conversion, debugging and interrupts.",
+            skills: ["Embedded C & assembly", "Interrupt-driven I/O", "ADC / DAC interfacing", "Debugging on hardware"],
+          },
+          {
+            code: "ECE 312H",
+            name: "Software Design and Implementation I: Honors",
+            hours: 3,
+            description:
+              "Problem solving, design and implementation techniques for imperative programming in C/C++, along with software design principles (modularity, coupling and cohesion), software engineering tools, elementary data structures and asymptotic analysis.",
+            skills: ["C / C++ programming", "Elementary data structures", "Modular software design", "Asymptotic analysis"],
+          },
+          {
+            code: "M 427J",
+            name: "Differential Equations with Linear Algebra",
+            hours: 4,
+            description:
+              "Ordinary differential equations, vector spaces, linear operators and eigenvalues, systems of linear differential equations, and an introduction to partial differential equations and Fourier series.",
+            skills: ["Solving differential equations", "Eigenvalue methods", "Fourier series"],
+          },
+          {
+            code: "ANT 305",
+            name: "Expressive Culture",
+            hours: 3,
+            description:
+              "How cultural assumptions shape the way we tell and respond to stories, from fairy tales to movies to televised news.",
+            skills: ["Cultural analysis", "Critical media literacy", "Analytical writing"],
+          },
+        ],
+      },
+
+      /* ---------------- Fall 2024 ---------------- */
       {
         term: "Fall 2024",
-        label: "Year 1 · Semester 1",
-        gpa: "4.00",
-        hours: 16,
-        summary: "Mock note about this semester: what you focused on or what stood out.",
+        label: "Year 2",
+        hours: 18,
+        summary: "Circuits, probability and a heavy dose of math, plus the first Business Foundations course.",
         courses: [
-          { code: "ECE 101", name: "Introduction to Electrical Engineering" },
-          { code: "ECE 110", name: "Introduction to Computing" },
-          { code: "MATH 151", name: "Differential & Integral Calculus" },
-          { code: "PHYS 121", name: "Engineering Physics I" },
+          {
+            code: "ECE 411",
+            name: "Circuit Theory",
+            hours: 4,
+            description:
+              "Capacitance and inductance; first- and second-order transient response, including op-amp circuits; sinusoidal steady-state analysis; Bode plots; complex power in single- and three-phase systems; transformers; two-port networks; and computer-aided analysis and design.",
+            skills: ["Transient & AC steady-state analysis", "Bode plots & frequency response", "Op-amp circuit design", "Circuit simulation"],
+          },
+          {
+            code: "ECE 351K",
+            name: "Probability and Random Processes",
+            hours: 3,
+            description:
+              "Probability, random variables, statistics and random processes: conditioning, expectation, distributions, the law of large numbers and central limit theorem, confidence intervals, hypothesis testing, estimation, stationary processes and Markov chains.",
+            skills: ["Probabilistic modeling", "Statistical estimation & hypothesis testing", "Random processes & Markov chains"],
+          },
+          {
+            code: "M 340L",
+            name: "Matrices and Matrix Calculations",
+            hours: 3,
+            description: "Techniques of matrix calculation and the applications of linear algebra.",
+            skills: ["Matrix computation", "Solving linear systems", "Applied linear algebra"],
+          },
+          {
+            code: "M 325K",
+            name: "Discrete Mathematics",
+            hours: 3,
+            description:
+              "A transition from computational calculus to rigorous, proof-based mathematics, covering logic, set theory, relations and functions, combinatorics, and graph theory and graph algorithms.",
+            skills: ["Proof writing", "Combinatorics", "Graph theory & graph algorithms", "Formal logic"],
+          },
+          {
+            code: "ACC 310F",
+            name: "Foundations of Accounting",
+            hours: 3,
+            description:
+              "An introduction to financial and managerial accounting, emphasizing the content, interpretation and uses of accounting reports: how net income and financial position are determined and reported, and how accounting supports planning and controlling a firm's operations.",
+            skills: ["Reading financial statements", "Managerial accounting", "Planning & cost control"],
+          },
+          {
+            code: "E S 260",
+            name: "Service Learning for Engineers",
+            hours: 2,
+            description: "Supervised participation in a service-learning project that helps meet a community need.",
+            skills: ["Community-focused engineering", "Project teamwork", "Stakeholder communication"],
+          },
         ],
-        highlights: ["Joined Mock Robotics Club"],
       },
+
+      /* ---------------- Spring 2025 ---------------- */
       {
         term: "Spring 2025",
-        label: "Year 1 · Semester 2",
-        gpa: "3.90",
-        hours: 17,
-        summary: "Mock note about this semester.",
+        label: "Year 2",
+        hours: 11,
+        summary: "Digital logic design and engineering communication, with marketing and a second service-learning project.",
         courses: [
-          { code: "ECE 210", name: "Software Design & Implementation I" },
-          { code: "ECE 220", name: "Intro to Embedded Systems" },
-          { code: "MATH 152", name: "Sequences, Series & Multivariable Calculus" },
-          { code: "PHYS 122", name: "Engineering Physics II" },
+          {
+            code: "ECE 316",
+            name: "Digital Logic Design",
+            hours: 3,
+            description:
+              "Boolean algebra; analysis and design of combinational and sequential logic circuits; state machine design with state tables and graphs; circuit simulation; applications to computer design; and hardware description languages and FPGAs.",
+            skills: ["Combinational & sequential logic design", "Finite state machines", "HDL design & simulation", "FPGA implementation"],
+          },
+          {
+            code: "ECE 333T",
+            name: "Engineering Communication",
+            hours: 3,
+            description:
+              "Advanced engineering communication, with emphasis on technical documents, oral reports and graphics, including collaborative work involving online communication and research.",
+            skills: ["Technical writing", "Oral presentations", "Technical graphics", "Collaborative research"],
+          },
+          {
+            code: "MKT 320F",
+            name: "Foundations of Marketing",
+            hours: 3,
+            description:
+              "Basic marketing concepts and terminology: how marketing strategy is developed, marketing's role within the firm, the external influences on strategy, and the basic analytical tools for marketing decisions.",
+            skills: ["Marketing strategy", "Market analysis", "Marketing decision tools"],
+          },
+          {
+            code: "E S 260",
+            name: "Service Learning for Engineers",
+            hours: 2,
+            description: "Supervised participation in a service-learning project that helps meet a community need.",
+            skills: ["Community-focused engineering", "Project teamwork", "Stakeholder communication"],
+          },
         ],
-        highlights: ["Dean's List"],
+      },
+
+      /* ---------------- Summer 2025 ---------------- */
+      {
+        term: "Summer 2025",
+        label: "Summer",
+        hours: 14,
+        summary: "A software-heavy summer: algorithms and object-oriented design in Java.",
+        courses: [
+          {
+            code: "ECE 360C",
+            name: "Algorithms",
+            hours: 3,
+            description:
+              "Advanced problem-solving methods and algorithm design principles, complexity analysis, the nature and handling of intractability, and the common classes of algorithms and their applications.",
+            skills: ["Algorithm design", "Complexity analysis", "Reasoning about intractability", "Applying classic algorithm families"],
+          },
+          {
+            code: "ECE 422C",
+            name: "Software Design and Implementation II",
+            hours: 4,
+            description:
+              "Engineering software with a focus on abstraction: specifying, designing, implementing and testing object-oriented programs in Java. Covers abstract data types, inheritance, polymorphism, generics, common data structures, exception handling, algorithm analysis and teamwork models.",
+            skills: ["Object-oriented design in Java", "Data structures & generics", "Testing & exception handling", "Team software development"],
+          },
+          {
+            code: "MIS 302F",
+            name: "Foundations of Information Technology Management",
+            hours: 3,
+            description:
+              "How information technology creates competitive advantage and improves decision making, business processes, operations and organizational design, viewed across management, finance, marketing, human resources and operations.",
+            skills: ["IT strategy", "Business process analysis", "Technology-driven decision making"],
+          },
+          {
+            code: "R S 353E",
+            name: "Beyond the New Testament",
+            hours: 3,
+            description:
+              "A study of early Christian writings left out of the Christian Bible, examining narrative, religion and violence, gendered expectations, fantasy literature and religious authority, with an emphasis on disciplined methods of interpretation.",
+            skills: ["Close reading & textual analysis", "Historical interpretation", "Analytical writing"],
+          },
+          {
+            code: "PED 106C",
+            name: "Beginning Pickleball",
+            hours: 1,
+            description:
+              "Learning to play pickleball: the basic shots, scoring, rules, serve order, safety and etiquette, practiced through singles and doubles matches.",
+            skills: ["Pickleball fundamentals", "Doubles strategy"],
+          },
+        ],
+      },
+
+      /* ---------------- Fall 2025 ---------------- */
+      {
+        term: "Fall 2025",
+        label: "Year 3",
+        hours: 17,
+        summary: "Computer architecture, signals and systems, and vector calculus, plus business law and an international internship.",
+        courses: [
+          {
+            code: "ECE 460N",
+            name: "Computer Architecture",
+            hours: 4,
+            description:
+              "Instruction set architecture and microarchitecture: physical and virtual memory, caches, interrupts and exceptions, integer and floating-point arithmetic, I/O and buses, and performance techniques such as pipelining, out-of-order execution and branch prediction. Includes a lab designing a microarchitecture at the behavioral level.",
+            skills: ["Pipelining & out-of-order execution", "Cache & virtual memory design", "Microarchitecture simulation", "Performance trade-off analysis"],
+          },
+          {
+            code: "ECE 313",
+            name: "Linear Systems and Signals",
+            hours: 3,
+            description:
+              "Representation of signals and systems; system properties; sampling; Laplace and z-transforms; transfer functions and frequency response; convolution; stability; the Fourier transform; and feedback and control applications, with computer analysis in MATLAB or Python.",
+            skills: ["Fourier, Laplace & z-transforms", "Convolution & frequency response", "Stability & feedback analysis", "MATLAB / Python signal analysis"],
+          },
+          {
+            code: "M 427L",
+            name: "Advanced Calculus for Applications II",
+            hours: 4,
+            description:
+              "Vector calculus: matrices, the gradient, divergence and curl of a vector field, multiple integrals and chain rules, line and surface integrals, and Green's theorems in the plane and in space.",
+            skills: ["Vector calculus", "Line & surface integrals", "Multivariable modeling"],
+          },
+          {
+            code: "LEB 320F",
+            name: "Foundations of Business Law and Ethics",
+            hours: 3,
+            description: "An introduction to the legal problems that confront businesses in the global environment.",
+            skills: ["Business law fundamentals", "Ethical decision making", "Legal risk awareness"],
+          },
+          {
+            // CONFIRM: not listed in the current catalog; written from the course title.
+            code: "L A 321",
+            name: "International Internship",
+            hours: 3,
+            description: "Academic credit for an internship completed abroad, pairing the work experience with structured coursework.",
+            skills: ["Cross-cultural collaboration", "Professional communication", "Adapting to a new work environment"],
+          },
+        ],
+      },
+
+      /* ---------------- Spring 2026 ---------------- */
+      {
+        term: "Spring 2026",
+        label: "Year 3",
+        hours: 14,
+        summary: "Signal processing in theory and in real time, alongside embedded systems design and finance.",
+        courses: [
+          {
+            code: "ECE 445L",
+            name: "Embedded Systems Design Laboratory",
+            hours: 4,
+            description:
+              "The design of microcontroller-based embedded systems, interfacing from both the hardware and the software side, with applications in audio, data acquisition and communication systems.",
+            skills: ["Microcontroller system design", "Hardware / software interfacing", "Data acquisition & audio I/O", "Debugging on real hardware"],
+          },
+          {
+            code: "ECE 445S",
+            name: "Real-Time Digital Signal Processing Laboratory",
+            hours: 4,
+            description:
+              "Digital signal processing algorithms and their simulation and real-time implementation in audio and communication systems: filters, pulse shaping and matched filtering, modulation and demodulation, adaptive filters, carrier recovery, symbol synchronization, equalization, quantization and data conversion.",
+            skills: ["Real-time DSP implementation", "Digital modulation & demodulation", "Matched & adaptive filtering", "Carrier recovery & symbol sync"],
+          },
+          {
+            code: "ECE 351M",
+            name: "Digital Signal Processing",
+            hours: 3,
+            description:
+              "Sampling, aliasing and truncation effects; discrete and fast Fourier transform methods; convolution and deconvolution; FIR and IIR filter design; Wiener, Kalman and other filters; and spectral estimation.",
+            skills: ["FFT-based analysis", "FIR / IIR filter design", "Sampling & aliasing analysis", "Spectral estimation"],
+          },
+          {
+            code: "FIN 320F",
+            name: "Foundations of Finance",
+            hours: 3,
+            description:
+              "Principles of effective financial management, including planning, organization and control; financial intermediaries; securities markets; and evaluating alternative assets, debt and capital structures.",
+            skills: ["Financial planning & control", "Asset valuation", "Capital structure analysis"],
+          },
+        ],
+      },
+
+      /* ---------------- Summer 2026 ---------------- */
+      {
+        term: "Summer 2026",
+        label: "Summer",
+        hours: 3,
+        summary: "Business Foundations coursework in management and organizational behavior.",
+        courses: [
+          {
+            code: "MAN 320F",
+            name: "Foundations of Management and Organizational Behavior",
+            hours: 3,
+            description:
+              "An introduction to the management of organizations, approached from the perspectives of strategy and planning, organizational behavior and operations management.",
+            skills: ["Strategy & planning", "Organizational behavior", "Operations management"],
+          },
+        ],
+      },
+
+      /* ---------------- Fall 2026 ---------------- */
+      {
+        term: "Fall 2026",
+        label: "Year 4",
+        hours: 10,
+        inProgress: true,
+        summary: "Senior year: engineering design, wireless communications and multithreaded programming.",
+        courses: [
+          {
+            code: "ECE 364D",
+            name: "Introduction to Engineering Design",
+            hours: 3,
+            description:
+              "An introduction to the engineering design process: assessing and documenting engineering problems and customer needs, gathering and verifying requirements, high-level system design, and writing and presenting design specifications, with attention to economic, environmental, ethical, safety and social issues and to effective teamwork.",
+            skills: ["Requirements gathering & verification", "System-level design", "Design specifications", "Team project execution"],
+          },
+          {
+            code: "ECE 471C",
+            name: "Wireless Communications Laboratory",
+            hours: 4,
+            description:
+              "The fundamentals of wireless communication from a digital signal processing perspective: linear modulation and demodulation, orthogonal frequency division multiplexing, synchronization, channel estimation and equalization, communication in fading channels, and wireless standards.",
+            skills: ["Modulation & demodulation", "OFDM", "Channel estimation & equalization", "Synchronization"],
+          },
+          {
+            // CONFIRM: a special-topics course; the catalog only lists the umbrella
+            // "Topics in Electrical Engineering". Written from the course title.
+            code: "ECE 379K",
+            name: "Multithreaded Programming, Architecture and Tools",
+            hours: 3,
+            description:
+              "A special-topics course on multithreaded programming: writing correct, fast parallel code, how multicore architectures execute it, and the tools used to debug and profile it.",
+            skills: ["Multithreaded programming", "Synchronization & race-condition debugging", "Multicore architecture", "Performance profiling tools"],
+          },
+        ],
       },
     ],
   },
