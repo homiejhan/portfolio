@@ -751,6 +751,9 @@
           if (match) n++;
         });
         sem.hidden = n === 0;
+        // Matches may have just moved into view: show them now rather than
+        // leaving them waiting for their scroll-in animation.
+        sem.classList.add("is-in");
         if (n) semShown++;
         shown += n;
         total += all;
