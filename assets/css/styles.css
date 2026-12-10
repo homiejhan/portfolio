@@ -906,7 +906,6 @@ a.card:hover { transform: translateY(-4px); }
   font-variant-numeric: tabular-nums;
   opacity: 0.65;
 }
-.filter__sublabel { margin-top: 6px; }
 .filter__status { min-height: 1.5em; font-size: 14.5px; color: var(--muted); }
 
 /* Semester timeline */
@@ -1072,11 +1071,6 @@ button.course__head:hover { background: var(--surface-hover); }
   border-radius: 999px;
   border: 1px solid var(--border);
   color: var(--muted);
-}
-.course__tag--project {
-  color: var(--accent);
-  border-color: rgba(var(--accent-rgb), 0.35);
-  background: var(--accent-soft);
 }
 .course__body {
   display: grid;
