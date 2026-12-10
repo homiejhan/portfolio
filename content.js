@@ -102,11 +102,16 @@ window.PORTFOLIO = {
                   if newestFirst is true, otherwise in the order written)
 
      Each course:
-       { code, name, hours, note, domains: [], description, skills: [] }
+       { code, name, hours, note, domains: [], tags: [], description, skills: [] }
      Clicking a course opens its description ("What it covers") and its
      skills ("Skills I gained"). Leave both out for a plain row.
      `note` is a small tag on the row, e.g. "Audited".
      `domains` drive the filter bar above the timeline.
+     `tags` (optional) mark the course type, e.g. ["Project", "Elective"]:
+     they show on the row and drive the second row of filter chips.
+     Project  = built around a lab or project, per the catalog.
+     Elective = upper-division technical course not required of every ECE
+                major. Adjust both lists to match your degree plan.
      Optional per semester: gpa: "3.90"  (shown as a chip if you add it)
                             inProgress: true  (adds an "In progress" chip)
                             upcoming: true    (adds an "Upcoming" chip)
@@ -131,6 +136,12 @@ window.PORTFOLIO = {
       "Business",
       "Design & Communication",
       "General Education",
+    ],
+    // Course types for the second row of filter chips. A course opts in with
+    // `tags: ["Project"]` and shows the tag on its row; `label` is the chip text.
+    courseTags: [
+      { tag: "Project", label: "Project courses" },
+      { tag: "Elective", label: "Electives" },
     ],
     schools: [
       {
@@ -300,6 +311,7 @@ window.PORTFOLIO = {
             code: "E S 260",
             name: "Service Learning for Engineers",
             domains: ["Design & Communication"],
+            tags: ["Project"],
             hours: 2,
             description: "Supervised participation in a service-learning project that helps meet a community need.",
             skills: ["Community-focused engineering", "Project teamwork", "Stakeholder communication"],
@@ -345,6 +357,7 @@ window.PORTFOLIO = {
             code: "E S 260",
             name: "Service Learning for Engineers",
             domains: ["Design & Communication"],
+            tags: ["Project"],
             hours: 2,
             description: "Supervised participation in a service-learning project that helps meet a community need.",
             skills: ["Community-focused engineering", "Project teamwork", "Stakeholder communication"],
@@ -363,6 +376,7 @@ window.PORTFOLIO = {
             code: "ECE 360C",
             name: "Algorithms",
             domains: ["Software"],
+            tags: ["Elective"],
             hours: 3,
             description:
               "Advanced problem-solving methods and algorithm design principles, complexity analysis, the nature and handling of intractability, and the common classes of algorithms and their applications.",
@@ -372,6 +386,7 @@ window.PORTFOLIO = {
             code: "ECE 422C",
             name: "Software Design and Implementation II",
             domains: ["Software"],
+            tags: ["Elective"],
             hours: 4,
             description:
               "Engineering software with a focus on abstraction: specifying, designing, implementing and testing object-oriented programs in Java. Covers abstract data types, inheritance, polymorphism, generics, common data structures, exception handling, algorithm analysis and teamwork models.",
@@ -418,6 +433,7 @@ window.PORTFOLIO = {
             code: "ECE 460N",
             name: "Computer Architecture",
             domains: ["Computer Architecture"],
+            tags: ["Elective"],
             hours: 4,
             description:
               "Instruction set architecture and microarchitecture: physical and virtual memory, caches, interrupts and exceptions, integer and floating-point arithmetic, I/O and buses, and performance techniques such as pipelining, out-of-order execution and branch prediction. Includes a lab designing a microarchitecture at the behavioral level.",
@@ -472,6 +488,7 @@ window.PORTFOLIO = {
             code: "ECE 445L",
             name: "Embedded Systems Design Laboratory",
             domains: ["Embedded Systems"],
+            tags: ["Project", "Elective"],
             hours: 4,
             description:
               "The design of microcontroller-based embedded systems, interfacing from both the hardware and the software side, with applications in audio, data acquisition and communication systems.",
@@ -481,6 +498,7 @@ window.PORTFOLIO = {
             code: "ECE 445S",
             name: "Real-Time Digital Signal Processing Laboratory",
             domains: ["Signal Processing"],
+            tags: ["Project", "Elective"],
             hours: 4,
             description:
               "Digital signal processing algorithms and their simulation and real-time implementation in audio and communication systems: filters, pulse shaping and matched filtering, modulation and demodulation, adaptive filters, carrier recovery, symbol synchronization, equalization, quantization and data conversion.",
@@ -490,6 +508,7 @@ window.PORTFOLIO = {
             code: "ECE 351M",
             name: "Digital Signal Processing",
             domains: ["Signal Processing"],
+            tags: ["Elective"],
             hours: 3,
             description:
               "Sampling, aliasing and truncation effects; discrete and fast Fourier transform methods; convolution and deconvolution; FIR and IIR filter design; Wiener, Kalman and other filters; and spectral estimation.",
@@ -539,6 +558,7 @@ window.PORTFOLIO = {
             code: "ECE 364D",
             name: "Introduction to Engineering Design",
             domains: ["Design & Communication"],
+            tags: ["Project"],
             hours: 3,
             description:
               "An introduction to the engineering design process: assessing and documenting engineering problems and customer needs, gathering and verifying requirements, high-level system design, and writing and presenting design specifications, with attention to economic, environmental, ethical, safety and social issues and to effective teamwork.",
@@ -548,6 +568,7 @@ window.PORTFOLIO = {
             code: "ECE 471C",
             name: "Wireless Communications Laboratory",
             domains: ["Signal Processing"],
+            tags: ["Project", "Elective"],
             hours: 4,
             description:
               "The fundamentals of wireless communication from a digital signal processing perspective: linear modulation and demodulation, orthogonal frequency division multiplexing, synchronization, channel estimation and equalization, communication in fading channels, and wireless standards.",
@@ -559,6 +580,7 @@ window.PORTFOLIO = {
             code: "ECE 379K",
             name: "Multithreaded Programming, Architecture and Tools",
             domains: ["Software", "Computer Architecture"],
+            tags: ["Elective"],
             hours: 3,
             description:
               "A special-topics course on multithreaded programming: writing correct, fast parallel code, how multicore architectures execute it, and the tools used to debug and profile it.",
@@ -570,6 +592,7 @@ window.PORTFOLIO = {
             code: "INF 385T",
             name: "Building LLM Applications",
             domains: ["AI", "Software"],
+            tags: ["Elective"],
             note: "Audited",
             description:
               "A graduate special-topics course in the School of Information on designing and building applications powered by large language models.",
@@ -591,6 +614,7 @@ window.PORTFOLIO = {
             code: "ECE 464",
             name: "Senior Design Project",
             domains: ["Design & Communication"],
+            tags: ["Project"],
             hours: 4,
             description:
               "The second half of senior design: implementing the engineering system designed in the previous course, including design review, prototyping, project testing and design modifications; addressing economic, environmental, ethical, safety and social issues; documenting the work; publicly presenting the results; and working effectively in a team.",
@@ -600,6 +624,7 @@ window.PORTFOLIO = {
             code: "ECE 361Q",
             name: "Requirements Engineering",
             domains: ["Software", "Design & Communication"],
+            tags: ["Elective"],
             hours: 3,
             description:
               "Methods and technology for acquiring, representing, documenting, verifying, validating and maintaining requirements: text-based, graphical and computational requirements models; analysis to reconcile conflicting stakeholder viewpoints; requirements traceability and evolution; and change management.",

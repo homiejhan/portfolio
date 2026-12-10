@@ -244,12 +244,14 @@
         var cid = id + "-c" + k;
         var skills = arr(c.skills).filter(Boolean);
         var domains = arr(c.domains).filter(Boolean);
-        var domainAttr = ' data-domains="' + esc(domains.join("|")) + '"';
+        var ctags = arr(c.tags).filter(Boolean);
+        var domainAttr = ' data-domains="' + esc(domains.join("|")) + '" data-tags="' + esc(ctags.join("|")) + '"';
         var hasHours = c.hours != null && c.hours !== "";
         var head =
           '<span class="course__code">' + esc(c.code) + "</span>" +
           '<span class="course__name">' + esc(c.name) + "</span>" +
           '<span class="course__meta">' +
+          ctags.map(function (tg) { return '<span class="course__note course__tag course__tag--' + slug(tg) + '">' + esc(tg) + "</span>"; }).join("") +
           (c.note ? '<span class="course__note">' + esc(c.note) + "</span>" : "") +
           (hasHours ? "<span>" + esc(c.hours) + " hr" + (Number(c.hours) === 1 ? "" : "s") + "</span>" : "") +
           "</span>";
@@ -302,17 +304,21 @@
 
     // Filter chips: one per domain that has at least one course, in content.js order.
     var counts = {};
+    var tagCounts = {};
     var totalCourses = 0;
+    filterState = { domain: "", tag: "" };
     sems.forEach(function (sm) {
       arr(sm.courses).forEach(function (c) {
         totalCourses++;
         arr(c.domains).forEach(function (d) { if (d) counts[d] = (counts[d] || 0) + 1; });
+        arr(c.tags).forEach(function (tg) { if (tg) tagCounts[tg] = (tagCounts[tg] || 0) + 1; });
       });
     });
+    var typeChips = arr(edu.courseTags).filter(function (ct) { return ct && ct.tag && tagCounts[ct.tag]; });
     var order = arr(edu.domains).filter(function (d) { return counts[d]; });
     Object.keys(counts).forEach(function (d) { if (order.indexOf(d) < 0) order.push(d); });
-    var filterBar = order.length < 2 ? "" :
-      '<div class="filter reveal" role="group" aria-label="Filter courses by domain">' +
+    var filterBar = order.length < 2 && !typeChips.length ? "" :
+      '<div class="filter reveal" role="group" aria-label="Filter courses">' +
       '<span class="label">Filter by domain</span>' +
       '<div class="filter__chips">' +
       '<button class="filter-chip is-active" type="button" data-domain="" aria-pressed="true">All<span class="filter-chip__count">' + totalCourses + "</span></button>" +
@@ -321,6 +327,13 @@
           '<span class="filter-chip__count">' + counts[d] + "</span></button>";
       }).join("") +
       "</div>" +
+      (typeChips.length
+        ? '<span class="label filter__sublabel">Course type</span><div class="filter__chips">' +
+          typeChips.map(function (ct) {
+            return '<button class="filter-chip" type="button" data-tag="' + esc(ct.tag) + '" data-tag-label="' + esc(ct.label || ct.tag) + '" aria-pressed="false">' +
+              esc(ct.label || ct.tag) + '<span class="filter-chip__count">' + tagCounts[ct.tag] + "</span></button>";
+          }).join("") + "</div>"
+        : "") +
       '<p class="filter__status" data-filter-status aria-live="polite"></p>' +
       "</div>";
 
@@ -729,24 +742,31 @@
     });
   }
 
-  // Show only the courses in one domain ("" = all). Semesters with no match are hidden.
+  // Filter the timeline by domain and/or course type (both empty = everything).
+  // Semesters with no matching course are hidden.
+  var filterState = { domain: "", tag: "" };
   var filterTimer = 0;
-  function applyDomainFilter(domain, scrollToBar) {
+  function applyCourseFilter(scrollToBar) {
     var tl = app.querySelector(".timeline");
     var bar = app.querySelector(".filter");
     if (!tl || !bar) return;
+    var domain = filterState.domain, tag = filterState.tag;
+    var tagLabel = "";
     bar.querySelectorAll(".filter-chip").forEach(function (b) {
-      var on = b.getAttribute("data-domain") === domain;
+      var on = b.hasAttribute("data-tag") ? b.getAttribute("data-tag") === tag : b.getAttribute("data-domain") === domain;
+      if (on && b.hasAttribute("data-tag")) tagLabel = b.getAttribute("data-tag-label") || tag;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", String(on));
     });
+    var filtering = !!(domain || tag);
+    var has = function (el, attr, value) { return !value || (el.getAttribute(attr) || "").split("|").indexOf(value) >= 0; };
     var run = function () {
       var shown = 0, total = 0, semShown = 0;
       tl.querySelectorAll(".semester").forEach(function (sem) {
         var n = 0, all = 0;
         sem.querySelectorAll(".course").forEach(function (c) {
           all++;
-          var match = !domain || (c.getAttribute("data-domains") || "").split("|").indexOf(domain) >= 0;
+          var match = has(c, "data-domains", domain) && has(c, "data-tags", tag);
           c.hidden = !match;
           if (match) n++;
         });
@@ -758,15 +778,16 @@
         shown += n;
         total += all;
         var count = sem.querySelector("[data-course-count]");
-        if (count) count.innerHTML = domain ? "<b>" + n + "</b> of " + all + " courses" : "<b>" + all + "</b> course" + (all === 1 ? "" : "s");
+        if (count) count.innerHTML = filtering ? "<b>" + n + "</b> of " + all + " courses" : "<b>" + all + "</b> course" + (all === 1 ? "" : "s");
         var hrs = sem.querySelector("[data-hours-chip]");
-        if (hrs) hrs.hidden = !!domain; // semester hours would mislead next to a partial list
+        if (hrs) hrs.hidden = filtering; // semester hours would mislead next to a partial list
       });
       var status = bar.querySelector("[data-filter-status]");
       if (status) {
-        status.textContent = domain
-          ? "Showing " + shown + " of " + total + " courses in " + domain + ", across " + semShown + " semester" + (semShown === 1 ? "" : "s") + "."
-          : "";
+        var what = tagLabel && domain ? tagLabel + " in " + domain : tagLabel || domain;
+        status.textContent = !filtering ? ""
+          : shown ? "Showing " + shown + " of " + total + " courses: " + what + ", across " + semShown + " semester" + (semShown === 1 ? "" : "s") + "."
+          : "No courses match " + what + ". Try another combination.";
       }
       tl.classList.remove("is-filtering");
       updateTimeline();
@@ -866,12 +887,20 @@
 
     var filterChip = t.closest(".filter-chip");
     if (filterChip) {
-      applyDomainFilter(filterChip.getAttribute("data-domain") || "");
+      if (filterChip.hasAttribute("data-tag")) {
+        // Course-type chips toggle, and combine with the chosen domain.
+        var tg = filterChip.getAttribute("data-tag");
+        filterState.tag = filterState.tag === tg ? "" : tg;
+      } else {
+        filterState.domain = filterChip.getAttribute("data-domain") || "";
+      }
+      applyCourseFilter();
       return;
     }
     var domainJump = t.closest("[data-domain-jump]");
     if (domainJump) {
-      applyDomainFilter(domainJump.getAttribute("data-domain-jump"), true);
+      filterState.domain = domainJump.getAttribute("data-domain-jump");
+      applyCourseFilter(true);
       return;
     }
 
