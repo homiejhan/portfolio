@@ -4,8 +4,9 @@ A static, no-build portfolio site: plain HTML, CSS and JavaScript. It runs on Gi
 
 The accent colour is UT burnt orange (`#BF5700`), and the background is a field of small particles drifting upward.
 
-- **Dark theme** (default): warm near-black with light display type.
-- **Light theme**: clean warm white with tight type and pill buttons.
+- **Dark theme** (default): warm near-black.
+- **Light theme**: clean warm white with pill buttons.
+- **Type**: one simple sans-serif, Figtree, for headings, body and labels.
   Visitors switch with the sun/moon button in the nav, and the choice is remembered.
 
 The **Education** tab holds real content. Everything still labelled "Mock" is placeholder data: replace it in `content.js`.
@@ -81,7 +82,7 @@ assets/css/styles.css themes, layout, animations
 assets/js/app.js      router (#/education, #/projects/embedded, …) and page rendering
 assets/js/slideshow.js slideshow component
 assets/js/particles.js animated background (particles floating up)
-assets/fonts/         Space Grotesk, Inter, JetBrains Mono (self-hosted, SIL OFL)
+assets/fonts/         Figtree (self-hosted, SIL OFL)
 media/                your images and videos
 ```
 

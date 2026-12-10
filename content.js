@@ -140,8 +140,7 @@ window.PORTFOLIO = {
         term: "Fall 2023",
         label: "Year 1",
         hours: 13,
-        summary:
-          "First semester at UT: ECE fundamentals in circuits and computing, on top of 12 hours of calculus and physics credit by exam.",
+        summary: "First semester at UT: ECE fundamentals in circuits and computing, alongside multivariable calculus.",
         courses: [
           {
             code: "ECE 302",
@@ -175,52 +174,6 @@ window.PORTFOLIO = {
             description:
               "A First-Year Signature Course: a lecture and discussion class that introduces scholarly, interdisciplinary analysis of a contemporary issue and the university's research resources. This section focused on Indigenous peoples of Latin America today.",
             skills: ["Interdisciplinary analysis", "Academic research & writing", "Seminar discussion"],
-          },
-          {
-            code: "UGS 016",
-            name: "First-Year Interest Group Seminar: Engineering",
-            hours: 0,
-            description:
-              "A weekly seminar for a first-year interest group of engineering students, exploring basic issues across interdisciplinary fields of study.",
-          },
-          {
-            code: "M 408C",
-            name: "Differential and Integral Calculus",
-            hours: 4,
-            note: "Credit by exam",
-            description:
-              "The theory and applications of single-variable calculus: limits, continuity, differentiation, the mean value theorem, integration, the fundamental theorem of calculus and transcendental functions.",
-            skills: ["Differentiation", "Integration", "Mathematical modeling"],
-          },
-          {
-            code: "PHY 303K",
-            name: "Engineering Physics I",
-            hours: 3,
-            note: "Credit by exam",
-            description: "A general survey of physics, primarily the laws of motion, heat and wave phenomena.",
-            skills: ["Mechanics", "Heat & waves", "Physical problem solving"],
-          },
-          {
-            code: "PHY 303L",
-            name: "Engineering Physics II",
-            hours: 3,
-            note: "Credit by exam",
-            description: "Electricity and magnetism, optics and atomic phenomena.",
-            skills: ["Electricity & magnetism", "Optics"],
-          },
-          {
-            code: "PHY 105M",
-            name: "Laboratory for Engineering Physics I",
-            hours: 1,
-            note: "Credit by exam",
-            description: "The introductory mechanics laboratory that accompanies Engineering Physics I.",
-          },
-          {
-            code: "PHY 105N",
-            name: "Laboratory for Engineering Physics II",
-            hours: 1,
-            note: "Credit by exam",
-            description: "The introductory electricity, magnetism and optics laboratory that accompanies Engineering Physics II.",
           },
         ],
       },
