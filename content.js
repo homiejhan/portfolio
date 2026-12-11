@@ -743,7 +743,10 @@ window.PORTFOLIO = {
           "Shipped Focus Overlay, an Electron app for Mac that floats the timers and today's tasks above every window.",
         ],
         tags: ["JavaScript", "PWA", "Firebase", "Plaid", "Cloudflare Workers", "Electron", "GitHub Actions", "Python"],
-        links: [{ label: "Open Focus", url: "https://homiejhan.github.io/worky/" }],
+        links: [
+          { label: "Open Focus", url: "https://homiejhan.github.io/worky/" },
+          { label: "GitHub", url: "https://github.com/homiejhan/worky" },
+        ],
         people: [],
         slideshows: [
           {
@@ -771,7 +774,10 @@ window.PORTFOLIO = {
           "Built the search page: keyword search, five tabs of results, sorting, a guided tour, and a shareable card of saved deals.",
         ],
         tags: ["Python", "FastAPI", "JavaScript", "GitHub Actions", "GitHub Pages", "pytest"],
-        links: [{ label: "Open Slomp", url: "https://homiejhan.github.io/slomp/" }],
+        links: [
+          { label: "Open Slomp", url: "https://homiejhan.github.io/slomp/" },
+          { label: "GitHub", url: "https://github.com/homiejhan/slomp" },
+        ],
         people: [],
         slideshows: [
           {
@@ -818,7 +824,10 @@ window.PORTFOLIO = {
           "Turned each session into a printable worksheet, compiled to PDF with LaTeX, with graphs, geometry figures and tables drawn by a parser and layout of my own.",
         ],
         tags: ["TypeScript", "React", "Vite", "Cloudflare Workers", "DeepSpace SDK", "Claude", "LaTeX"],
-        links: [{ label: "Open Practice Room", url: "https://practiceroom.app.space" }],
+        links: [
+          { label: "Open Practice Room", url: "https://practiceroom.app.space" },
+          { label: "GitHub", url: "https://github.com/homiejhan/practiceroom" },
+        ],
         people: [],
         // No screenshots yet: add a `slideshows` block here once you have some.
       },
