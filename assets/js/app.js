@@ -397,98 +397,95 @@
     return '<span class="entry__logo"' + bg + '><img src="' + esc(src) + '" alt="' + esc(name) + ' logo" loading="lazy" decoding="async" /></span>';
   }
 
-  /* One entry card. opts:
-       titleKey / roleKey / contribLabel / peopleLabel
-       fold: true gives the compact card used on Experience: logo, name, role,
-             dates and skills are always shown; the rest opens on click.
-       h:    heading tag for the title (default "h2") */
+  /* One compact, click-to-open card (Experience and Additional Experiences).
+     Always shown: logo, name, role, dates and tags. The rest opens on click.
+     opts: titleKey / roleKey / contribLabel / peopleLabel, and h, the heading
+     tag for the title (default "h2"). */
   var foldId = 0;
-  function entry(e, i, opts) {
+  function entry(e, opts) {
     var name = e[opts.titleKey];
     var h = opts.h || "h2";
-    var dates = e.start || e.end ? '<span class="entry__dates">' + range(e.start, e.end) + "</span>" : "";
-    var extra =
-      (e.type ? '<span class="type-badge type--' + slug(e.type) + '"><span class="dot"></span>' + esc(e.type) + "</span>" : "") +
-      (e.location ? '<span class="entry__loc meta-item">' + ICON.pin + esc(e.location) + "</span>" : "");
-    var title = "<" + h + ' class="entry__title">' + esc(name) + "</" + h + ">";
-    var role = e[opts.roleKey] ? '<p class="entry__role">' + esc(e[opts.roleKey]) + "</p>" : "";
-    var intro =
+    var id = "entry-" + (++foldId);
+    var detail =
+      (e.type || e.location
+        ? '<div class="entry__meta">' +
+          (e.type ? '<span class="type-badge type--' + slug(e.type) + '"><span class="dot"></span>' + esc(e.type) + "</span>" : "") +
+          (e.location ? '<span class="entry__loc meta-item">' + ICON.pin + esc(e.location) + "</span>" : "") +
+          "</div>"
+        : "") +
       (e.description ? '<p class="entry__desc">' + esc(e.description) + "</p>" : "") +
-      contributions(e.contributions, opts.contribLabel);
-    var outro =
+      contributions(e.contributions, opts.contribLabel) +
       people(e.people, opts.peopleLabel) +
       links(e.links) +
       (arr(e.slideshows).length ? '<div class="entry__block">' + slideshows(e.slideshows, name) + "</div>" : "");
-
-    if (opts.fold) {
-      var id = "entry-" + (++foldId);
-      var hasDetail = !!(extra || intro || outro);
-      return (
-        '<article class="card entry entry--fold reveal">' +
-        '<div class="entry__head"' + (hasDetail ? " data-entry-toggle" : "") + ">" +
-        logoTile(e, name) +
-        '<div class="entry__heading">' + title + role + "</div>" +
-        dates +
-        (hasDetail
-          ? '<button class="entry__toggle" type="button" aria-expanded="false" aria-controls="' + id + '" aria-label="Details for ' + esc(name) + '">' +
-            '<span class="toggle-icon" aria-hidden="true"></span></button>'
-          : "") +
-        tags(e.tags) +
-        "</div>" +
-        (hasDetail
-          ? '<div class="entry__body" id="' + id + '" inert><div class="entry__inner"><div class="entry__content">' +
-            (extra ? '<div class="entry__meta">' + extra + "</div>" : "") + intro + outro +
-            "</div></div></div>"
-          : "") +
-        "</article>"
-      );
-    }
     return (
       '<article class="card entry reveal">' +
-      '<div class="entry__aside"><span class="entry__index">' + pad(i + 1) + "</span>" + dates + extra + "</div>" +
-      '<div class="entry__main">' + title + role + intro + tags(e.tags) + outro + "</div></article>"
+      '<div class="entry__head"' + (detail ? " data-entry-toggle" : "") + ">" +
+      logoTile(e, name) +
+      '<div class="entry__heading">' +
+      "<" + h + ' class="entry__title">' + esc(name) + "</" + h + ">" +
+      (e[opts.roleKey] ? '<p class="entry__role">' + esc(e[opts.roleKey]) + "</p>" : "") +
+      "</div>" +
+      (e.start || e.end ? '<span class="entry__dates">' + range(e.start, e.end) + "</span>" : "") +
+      (detail
+        ? '<button class="entry__toggle" type="button" aria-expanded="false" aria-controls="' + id + '" aria-label="Details for ' + esc(name) + '">' +
+          '<span class="toggle-icon" aria-hidden="true"></span></button>'
+        : "") +
+      tags(e.tags) +
+      "</div>" +
+      (detail
+        ? '<div class="entry__body" id="' + id + '" inert><div class="entry__inner"><div class="entry__content">' + detail + "</div></div></div>"
+        : "") +
+      "</article>"
     );
   }
 
-  /* Experience sorts itself: roles whose end is "Present" come first, side by
-     side under "Current roles"; the rest follow newest first. Set
-     pages.experience.sort to false in content.js to keep the written order.
-     Every card starts compact and opens on click (see the click handler). */
-  function viewExperience() {
-    var page = PAGES.experience || {};
-    var list = arr(DATA.experience);
+  /* Experience and Additional Experiences share one layout, and both sort
+     themselves: entries whose end is "Present" come first, side by side
+     under the "current" heading; the rest follow newest first. Set  sort: false
+     on the page (in content.js → pages) to keep the written order.
+     o: titleKey, contribLabel, currentLabel, previousLabel, count(n), empty */
+  function viewEntries(key, list, o) {
+    var page = PAGES[key] || {};
     var auto = page.sort !== false;
     if (auto) list = byRecency(list);
     var current = auto ? list.filter(isCurrent) : [];
     var past = auto ? list.filter(function (e) { return !isCurrent(e); }) : list;
     var sectioned = current.length > 0 && past.length > 0;
-    function card(e, i) {
-      return entry(e, i, { titleKey: "company", roleKey: "role", contribLabel: "My impact", peopleLabel: "Worked with",
-                           fold: true, h: sectioned ? "h3" : "h2" });
+    function card(e) {
+      return entry(e, { titleKey: o.titleKey, roleKey: "role", contribLabel: o.contribLabel, peopleLabel: "Worked with", h: sectioned ? "h3" : "h2" });
     }
-    var head = pageHead("experience", links(page.links).replace("project-links", "project-links page-links reveal"));
-    if (!list.length) return head + '<section class="container"><div class="entries">' + empty("Add roles in content.js → experience") + "</div></section>";
+    var head = pageHead(key, links(page.links).replace("project-links", "project-links page-links reveal"));
+    if (!list.length) return head + '<section class="container"><div class="entries">' + empty(o.empty) + "</div></section>";
 
     var out = head;
     if (current.length) {
-      var side = current.length > 1;
       out +=
         '<section class="container">' +
         (sectioned
-          ? '<div class="subhead subhead--first reveal"><h2><span class="dot dot--live"></span>' + esc(page.currentLabel || "Current roles") + "</h2>" +
-            '<span class="label">' + current.length + " role" + (current.length === 1 ? "" : "s") + "</span></div>"
+          ? '<div class="subhead subhead--first reveal"><h2><span class="dot dot--live"></span>' + esc(page.currentLabel || o.currentLabel) + "</h2>" +
+            '<span class="label">' + esc(o.count(current.length)) + "</span></div>"
           : "") +
-        '<div class="entries' + (side ? " entries--side" : "") + '">' + current.map(card).join("") + "</div></section>";
+        '<div class="entries' + (current.length > 1 ? " entries--side" : "") + '">' + current.map(card).join("") + "</div></section>";
     }
     if (past.length) {
       out +=
         '<section class="container">' +
         (sectioned
-          ? '<div class="subhead reveal"><h2>' + esc(page.previousLabel || "Previous roles") + '</h2><span class="label">Newest first</span></div>'
+          ? '<div class="subhead reveal"><h2>' + esc(page.previousLabel || o.previousLabel) + '</h2><span class="label">Newest first</span></div>'
           : "") +
         '<div class="entries">' + past.map(card).join("") + "</div></section>";
     }
     return out;
+  }
+
+  function viewExperience() {
+    return viewEntries("experience", arr(DATA.experience), {
+      titleKey: "company", contribLabel: "My impact",
+      currentLabel: "Current roles", previousLabel: "Previous roles",
+      count: function (n) { return n + " role" + (n === 1 ? "" : "s"); },
+      empty: "Add roles in content.js → experience",
+    });
   }
 
   // "additional" in content.js; the older "teaching" name is still read.
@@ -496,16 +493,13 @@
   function additionalPage() { return PAGES.additional || PAGES.teaching || {}; }
 
   function viewAdditional() {
-    var list = additionalList();
     if (!PAGES.additional && PAGES.teaching) PAGES.additional = PAGES.teaching;
-    return (
-      pageHead("additional") +
-      '<section class="container"><div class="entries">' +
-      (list.length
-        ? list.map(function (e, i) { return entry(e, i, { titleKey: "organization", roleKey: "role", contribLabel: "Personal contributions", peopleLabel: "Worked with" }); }).join("")
-        : empty("Add entries in content.js → additional")) +
-      "</div></section>"
-    );
+    return viewEntries("additional", additionalList(), {
+      titleKey: "organization", contribLabel: "Personal contributions",
+      currentLabel: "Current", previousLabel: "Previous",
+      count: function (n) { return n + " ongoing"; },
+      empty: "Add entries in content.js → additional",
+    });
   }
 
   /* ------------------------------------------------------------------

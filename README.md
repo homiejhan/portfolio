@@ -34,13 +34,13 @@ Then open http://localhost:8000.
 | Education | `education.schools`, `education.semesters` | summary card (`name`, `degree`, `minor`, `stats`, `summary`, `highlights`) plus one entry per semester (`term`, `label`, `hours`, `summary`, `courses`, optional `gpa`, `inProgress`). Each course is `{ code, name, hours, note, domains, description, skills }`; clicking it opens the description and skills. `education.domains` sets the filter chips above the timeline, and a course can sit in more than one domain |
 | Experience | `experience[]` | `company`, `logo`, `logoBg`, `role`, `type` (Internship / Full-time / Part-time / Contract / Volunteer), `start`, `end`, `location`, `description`, `contributions`, `tags`, `people`, `links` |
 | Projects | `projects.school[]`, `projects.software[]`, `projects.embedded[]` | `name`, `start`, `end`, `for`, `description`, `contributions`, `tags`, `links`, `people`, `slideshows` |
-| Additional Experiences | `additional[]` | `organization`, `role`, `start`, `end`, `description`, `contributions`, `people` |
+| Additional Experiences | `additional[]` | same as Experience, with `organization` in place of `company` |
 
 `people` is a list of `{ name, role, url }`. `role` and `url` are optional.
 
-### Experience: order and logos
+### Experience and Additional Experiences: order and logos
 
-The Experience page sorts itself, so the order in `content.js` doesn't matter. Roles whose `end` is `"Present"` come first, side by side under "Current roles". Everything else follows under "Previous roles", newest first. Dates can be written as `"Oct 2026"`, `"October 2026"`, `"Fall 2025"` or just `"2024"`. To keep the order you wrote instead, set `sort: false` in `pages.experience`.
+Both pages use the same compact cards and sort themselves, so the order in `content.js` doesn't matter. Roles whose `end` is `"Present"` come first, side by side under "Current roles". Everything else follows under "Previous roles", newest first. Dates can be written as `"Oct 2026"`, `"October 2026"`, `"Fall 2025"` or just `"2024"`. To keep the order you wrote instead, set `sort: false` on the page (`pages.experience` or `pages.additional`).
 
 Every card starts compact, showing the logo, company, role, dates and `tags` (your skills). Clicking a card opens the rest: role type, location, description, contributions, people and links.
 

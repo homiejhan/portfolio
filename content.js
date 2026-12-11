@@ -37,12 +37,12 @@ window.PORTFOLIO = {
      HOME / ABOUT ME
      ------------------------------------------------------------------ */
   home: {
-    badge: "Open to Summer 2027 internships",   // small pill above the intro
+    badge: "Open to Full-Time Roles (New grad 2027)",   // small pill under the headline
     // Each string is one line of the big headline. The last line gets
     // the accent-coloured period automatically.
-    headline: ["Engineer who builds", "things that move"],
+    headline: ["AI/ML, Systems,", "Firmware"],
     intro:
-      "Mock intro: a one-to-two sentence summary of who you are, what you study, and the kind of problems you like working on. Keep it short and specific.",
+      "I love all things AI/ML, systems and hardware, and using them to solve real-world problems.",
     ctas: [
       { label: "View projects", href: "#/projects/school", primary: true },
       { label: "About me", href: "#about" },
@@ -57,7 +57,7 @@ window.PORTFOLIO = {
       facts: [
         { label: "Based in", value: "City, State" },
         { label: "Studying", value: "Electrical & Computer Engineering @ UT Austin" },
-        { label: "Focus", value: "Embedded systems · Robotics · Software" },
+        { label: "Focus", value: "AI/ML · Systems · Firmware" },
         { label: "Currently", value: "Mock role at Mock Company" },
       ],
     },
@@ -99,8 +99,8 @@ window.PORTFOLIO = {
       },
     },
     additional: {
-      eyebrow: "Additional Experiences",
-      heading: "What else I've done",
+      heading: "Additional Experiences",
+      card: "Teaching, mentorship and more",
       intro: "Mock intro: teaching, mentorship, leadership and anything else that doesn't fit under Experience.",
     },
   },
@@ -1008,6 +1008,10 @@ window.PORTFOLIO = {
      ADDITIONAL EXPERIENCES
      Teaching, mentorship, leadership, volunteering and anything else
      that doesn't fit under Experience.
+     Same compact cards and automatic ordering as Experience, and the same
+     fields, with `organization` in place of `company`: logo, logoBg, role,
+     type, start, end, location, description, contributions, tags, people,
+     links. With no logo the tile shows the organization's initials.
      ------------------------------------------------------------------ */
   additional: [
     {
@@ -1020,6 +1024,7 @@ window.PORTFOLIO = {
         "Mock contribution: ran weekly lab sections for N students.",
         "Mock contribution: wrote new debugging guides for the lab manual.",
       ],
+      tags: ["Mock skill", "Teaching"],
       people: [
         { name: "Dr. Example", role: "Professor" },
         { name: "Jamie Fox", role: "Co-TA" },
@@ -1035,6 +1040,7 @@ window.PORTFOLIO = {
         "Mock contribution: mentored a team of N high-school students through a competition season.",
         "Mock contribution: built a beginner curriculum for microcontrollers.",
       ],
+      tags: ["Mock skill", "Mentorship"],
       people: [{ name: "Avery Johnson", role: "Program lead" }],
     },
   ],
