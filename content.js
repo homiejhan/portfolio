@@ -65,17 +65,21 @@ window.PORTFOLIO = {
 
   /* ------------------------------------------------------------------
      PAGE HEADINGS
-     The small label, big heading and intro line at the top of each tab.
+     The big heading and intro line at the top of each tab.
+       heading: the big title
+       eyebrow: optional small label above the heading (leave it out, or
+                make it the same as the heading, and no label is shown)
+       card:    the line under this tab's name on the home page cards
      ------------------------------------------------------------------ */
   pages: {
     education: {
-      eyebrow: "Education",
-      heading: "Where I've learned",
+      heading: "Education",
+      card: "Coursework, semester by semester",
       intro: "Electrical and Computer Engineering at The University of Texas at Austin, with a minor in Business Foundations.",
     },
     experience: {
-      eyebrow: "Experience",
-      heading: "Where I've worked",
+      heading: "Experience",
+      card: "Roles and impact",
       intro: "Startup work, internships and part-time roles. Current roles come first, then everything else from newest to oldest.",
       // Buttons under the intro
       links: [
@@ -84,8 +88,8 @@ window.PORTFOLIO = {
       // sort: false,   // uncomment to list roles in the order written below
     },
     projects: {
-      eyebrow: "Projects",
-      heading: "Things I've built",
+      heading: "Projects",
+      card: "School, software and embedded builds",
       intro: "Mock intro: a short line about how you approach building things.",
       // Labels + one-line blurbs for the three project tabs
       tabs: {

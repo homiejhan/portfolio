@@ -73,10 +73,13 @@
      ------------------------------------------------------------------ */
   function pageHead(key, extra) {
     var p = PAGES[key] || {};
+    var heading = p.heading || p.eyebrow || key;
+    // The small label only shows when it says something the heading doesn't.
+    var label = p.eyebrow && String(p.eyebrow).toLowerCase() !== String(heading).toLowerCase() ? p.eyebrow : "";
     return (
       '<header class="page-head container">' +
-      '<p class="eyebrow reveal">' + esc(p.eyebrow || key) + "</p>" +
-      '<h1 class="page-title split" data-split>' + esc(p.heading || p.eyebrow || key) + "</h1>" +
+      (label ? '<p class="eyebrow reveal">' + esc(label) + "</p>" : "") +
+      '<h1 class="page-title split" data-split>' + esc(heading) + "</h1>" +
       (p.intro ? '<p class="page-sub reveal" style="--d:3">' + esc(p.intro) + "</p>" : "") +
       (extra || "") +
       "</header>"
@@ -169,11 +172,18 @@
     var projects = DATA.projects || {};
     var projectCount = PROJECT_TABS.reduce(function (n, k) { return n + arr(projects[k]).length; }, 0);
     var edu = DATA.education || {};
+    // Line under each card title: pages.<tab>.card, else the page heading when
+    // it differs from the title, else a default.
+    function cardText(page, title, fallback) {
+      page = page || {};
+      if (page.card) return page.card;
+      return page.heading && page.heading.toLowerCase() !== title.toLowerCase() ? page.heading : fallback;
+    }
     var cards = [
-      { href: "#/education", title: "Education", text: (PAGES.education || {}).heading || "Academic background", count: arr(edu.semesters).length, unit: "semester" },
-      { href: "#/experience", title: "Experience", text: (PAGES.experience || {}).heading || "Roles and impact", count: arr(DATA.experience).length, unit: "role" },
-      { href: "#/projects/school", title: "Projects", text: (PAGES.projects || {}).heading || "Things I've built", count: projectCount, unit: "project" },
-      { href: "#/additional-experiences", title: "Additional Experiences", text: additionalPage().heading || "What else I've done", count: additionalList().length, unit: "experience" },
+      { href: "#/education", title: "Education", text: cardText(PAGES.education, "Education", "Academic background"), count: arr(edu.semesters).length, unit: "semester" },
+      { href: "#/experience", title: "Experience", text: cardText(PAGES.experience, "Experience", "Roles and impact"), count: arr(DATA.experience).length, unit: "role" },
+      { href: "#/projects/school", title: "Projects", text: cardText(PAGES.projects, "Projects", "School and personal projects"), count: projectCount, unit: "project" },
+      { href: "#/additional-experiences", title: "Additional Experiences", text: cardText(additionalPage(), "Additional Experiences", "Teaching, mentorship and more"), count: additionalList().length, unit: "experience" },
     ].map(function (c, i) {
       return (
         '<a class="card explore-card reveal" style="--d:' + i + '" href="' + c.href + '">' +
