@@ -341,37 +341,131 @@
   /* ------------------------------------------------------------------
      EXPERIENCE & ADDITIONAL EXPERIENCES (shared entry layout)
      ------------------------------------------------------------------ */
+  /* Dates are free text ("Oct 2026", "September 2026", "Fall 2025", "2024",
+     "Present"). when() turns one into a number that can be compared:
+     months since year 0, or Infinity for an ongoing role. */
+  var MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
+                 spring: 1, summer: 5, fall: 8, autumn: 8, winter: 11 };
+  function when(s) {
+    var t = String(s || "").toLowerCase();
+    if (!t) return null;
+    if (/\b(present|current|ongoing|now)\b/.test(t)) return Infinity;
+    var y = t.match(/\b(19|20)\d{2}\b/);
+    if (!y) return null;
+    var words = t.match(/[a-z]+/g) || [], m = 0;
+    for (var i = 0; i < words.length; i++) {
+      var k = MONTHS[words[i]] !== undefined ? words[i] : words[i].slice(0, 3);
+      if (MONTHS[k] !== undefined) { m = MONTHS[k]; break; }
+    }
+    return +y[0] * 12 + m;
+  }
+  function isCurrent(e) { return when(e.end) === Infinity; }
+  // Newest first: by end date (ongoing roles first), then by start date.
+  // Entries with no readable date go last, in the order they were written.
+  function byRecency(list) {
+    function cmp(a, b) {
+      a = a === null ? -Infinity : a; b = b === null ? -Infinity : b;
+      return a === b ? 0 : a > b ? 1 : -1;
+    }
+    return list
+      .map(function (e, i) { return { e: e, i: i, end: when(e.end || e.start), start: when(e.start) }; })
+      .sort(function (a, b) { return cmp(b.end, a.end) || cmp(b.start, a.start) || a.i - b.i; })
+      .map(function (x) { return x.e; });
+  }
+
+  // "The Global Career Accelerator" → "GCA", "ChurchSearch" → "CS"
+  function monogram(name) {
+    var words = String(name || "").replace(/([a-z])([A-Z])/g, "$1 $2").split(/[^A-Za-z0-9]+/)
+      .filter(function (w) { return w && !/^(the|of|and|for|a|an|at)$/i.test(w); });
+    return words.slice(0, 3).map(function (w) { return w.charAt(0).toUpperCase(); }).join("") || "?";
+  }
+  // Square logo tile. With no `logo` it shows the name's initials instead.
+  function logoTile(e, name) {
+    if (!e.logo) return '<span class="entry__logo entry__logo--mono" aria-hidden="true">' + esc(monogram(name)) + "</span>";
+    var bg = /^[#a-z0-9(),.%\s-]+$/i.test(e.logoBg || "") ? ' style="--logo-bg:' + esc(e.logoBg) + '"' : "";
+    var src = /^\s*(javascript|vbscript):/i.test(e.logo) ? "" : String(e.logo);   // image paths and data: images are fine
+    return '<span class="entry__logo"' + bg + '><img src="' + esc(src) + '" alt="' + esc(name) + ' logo" loading="lazy" decoding="async" /></span>';
+  }
+
+  /* One entry card. opts:
+       titleKey / roleKey / contribLabel / peopleLabel
+       logo:  true shows the logo tile in place of the 01/02 number
+       stack: true gives the compact layout used when cards sit side by side
+       h:     heading tag for the title (default "h2") */
   function entry(e, i, opts) {
-    return (
-      '<article class="card entry reveal">' +
-      '<div class="entry__aside">' +
-      '<span class="entry__index">' + pad(i + 1) + "</span>" +
+    var name = e[opts.titleKey];
+    var h = opts.h || "h2";
+    var mark = opts.logo ? logoTile(e, name) : '<span class="entry__index">' + pad(i + 1) + "</span>";
+    var meta =
       (e.start || e.end ? '<span class="entry__dates">' + range(e.start, e.end) + "</span>" : "") +
       (e.type ? '<span class="type-badge type--' + slug(e.type) + '"><span class="dot"></span>' + esc(e.type) + "</span>" : "") +
-      (e.location ? '<span class="entry__loc meta-item">' + ICON.pin + esc(e.location) + "</span>" : "") +
-      "</div>" +
-      '<div class="entry__main">' +
-      '<h2 class="entry__title">' + esc(e[opts.titleKey]) + "</h2>" +
-      (e[opts.roleKey] ? '<p class="entry__role">' + esc(e[opts.roleKey]) + "</p>" : "") +
+      (e.location ? '<span class="entry__loc meta-item">' + ICON.pin + esc(e.location) + "</span>" : "");
+    var title = "<" + h + ' class="entry__title">' + esc(name) + "</" + h + ">";
+    var role = e[opts.roleKey] ? '<p class="entry__role">' + esc(e[opts.roleKey]) + "</p>" : "";
+    var body =
       (e.description ? '<p class="entry__desc">' + esc(e.description) + "</p>" : "") +
       contributions(e.contributions, opts.contribLabel) +
       tags(e.tags) +
       people(e.people, opts.peopleLabel) +
-      (arr(e.slideshows).length ? '<div class="entry__block">' + slideshows(e.slideshows, e[opts.titleKey]) + "</div>" : "") +
-      "</div></article>"
+      links(e.links) +
+      (arr(e.slideshows).length ? '<div class="entry__block">' + slideshows(e.slideshows, name) + "</div>" : "");
+
+    if (opts.stack) {
+      return (
+        '<article class="card entry entry--stack reveal">' +
+        '<header class="entry__top">' + mark + '<div class="entry__heading">' + title + role + "</div></header>" +
+        (meta ? '<div class="entry__meta">' + meta + "</div>" : "") +
+        body +
+        "</article>"
+      );
+    }
+    return (
+      '<article class="card entry reveal">' +
+      '<div class="entry__aside">' + mark + meta + "</div>" +
+      '<div class="entry__main">' + title + role + body + "</div></article>"
     );
   }
 
+  /* Experience sorts itself: roles whose end is "Present" come first, side by
+     side under "Current roles"; the rest follow newest first. Set
+     pages.experience.sort to false in content.js to keep the written order. */
   function viewExperience() {
+    var page = PAGES.experience || {};
     var list = arr(DATA.experience);
-    return (
-      pageHead("experience") +
-      '<section class="container"><div class="entries">' +
-      (list.length
-        ? list.map(function (e, i) { return entry(e, i, { titleKey: "company", roleKey: "role", contribLabel: "My impact", peopleLabel: "Worked with" }); }).join("")
-        : empty("Add roles in content.js → experience")) +
-      "</div></section>"
-    );
+    var auto = page.sort !== false;
+    if (auto) list = byRecency(list);
+    var current = auto ? list.filter(isCurrent) : [];
+    var past = auto ? list.filter(function (e) { return !isCurrent(e); }) : list;
+    var sectioned = current.length > 0 && past.length > 0;
+    function card(stack) {
+      return function (e, i) {
+        return entry(e, i, { titleKey: "company", roleKey: "role", contribLabel: "My impact", peopleLabel: "Worked with",
+                             logo: true, stack: stack, h: sectioned ? "h3" : "h2" });
+      };
+    }
+    var head = pageHead("experience", links(page.links).replace("project-links", "project-links page-links reveal"));
+    if (!list.length) return head + '<section class="container"><div class="entries">' + empty("Add roles in content.js → experience") + "</div></section>";
+
+    var out = head;
+    if (current.length) {
+      var side = current.length > 1;
+      out +=
+        '<section class="container">' +
+        (sectioned
+          ? '<div class="subhead subhead--first reveal"><h2><span class="dot dot--live"></span>' + esc(page.currentLabel || "Current roles") + "</h2>" +
+            '<span class="label">' + current.length + " role" + (current.length === 1 ? "" : "s") + "</span></div>"
+          : "") +
+        '<div class="entries' + (side ? " entries--side" : "") + '">' + current.map(card(side)).join("") + "</div></section>";
+    }
+    if (past.length) {
+      out +=
+        '<section class="container">' +
+        (sectioned
+          ? '<div class="subhead reveal"><h2>' + esc(page.previousLabel || "Previous roles") + '</h2><span class="label">Newest first</span></div>'
+          : "") +
+        '<div class="entries">' + past.map(card(false)).join("") + "</div></section>";
+    }
+    return out;
   }
 
   // "additional" in content.js; the older "teaching" name is still read.
@@ -705,7 +799,7 @@
      ------------------------------------------------------------------ */
   var TONE_UNITS = [
     ".hero__title .line", ".badge", ".hero__intro", ".hero__ctas", ".scroll-cue",
-    ".eyebrow", ".page-title", ".page-sub", ".tabs", ".tab-blurb",
+    ".eyebrow", ".page-title", ".page-sub", ".tabs", ".tab-blurb", ".page-links",
     ".section-title", ".section-sub", ".about-copy p", ".subhead",
     ".filter > .label", ".filter__chips", ".filter__status",
     ".footer__bottom", ".empty", ".lost .btn",

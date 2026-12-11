@@ -2,7 +2,8 @@
    PORTFOLIO CONTENT
    ---------------------------------------------------------------------
    This is the only file you need to edit to fill in the site.
-   Education is real. Everything still labelled "Mock" is placeholder
+   Education, Experience and the Personal Software projects are real.
+   Everything still labelled "Mock" is placeholder
    data so you can see how each section looks.
 
    Tips
@@ -75,7 +76,12 @@ window.PORTFOLIO = {
     experience: {
       eyebrow: "Experience",
       heading: "Where I've worked",
-      intro: "Mock intro: the kinds of teams you've worked on and the impact you like to have.",
+      intro: "Startup work, internships and part-time roles. Current roles come first, then everything else from newest to oldest.",
+      // Buttons under the intro
+      links: [
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/justinhan7/" },
+      ],
+      // sort: false,   // uncomment to list roles in the order written below
     },
     projects: {
       eyebrow: "Projects",
@@ -612,47 +618,128 @@ window.PORTFOLIO = {
 
   /* ------------------------------------------------------------------
      EXPERIENCE
-     type: "Internship" | "Full-time" | "Part-time" | "Contract" | anything
+     The page sorts itself, so the order here doesn't matter:
+       - roles whose end is "Present" go first, side by side under
+         "Current roles"
+       - everything else follows under "Previous roles", newest first
+     (Set  sort: false  in pages.experience above to keep this order.)
+
+     type:   "Internship" | "Full-time" | "Part-time" | "Contract" | anything
+     logo:   image shown in the square tile beside the company name.
+             Put the file in media/logos/. Leave it out and the tile
+             shows the company's initials instead.
+     logoBg: tile colour behind the logo (default white)
+     links:  [{ label, url }]  buttons at the bottom of the card
+     people: [{ name, role, url }]
      ------------------------------------------------------------------ */
   experience: [
     {
-      company: "Acme Robotics",
-      role: "Embedded Software Intern",
-      type: "Internship",
-      start: "May 2025",
-      end: "Aug 2025",
-      location: "City, State",
+      company: "Periphery",
+      logo: "media/logos/periphery.svg",
+      role: "Backend Developer / Market Analyzer",
+      type: "Part-time",
+      start: "Oct 2026",
+      end: "Present",
       description:
-        "Mock description: what the team does and what your role was responsible for, in one or two sentences.",
+        "Periphery is a two-person startup. Describe a change to your product in one sentence and it reads the code and history, walks every kind of user through the change, and shows where it breaks before anything is built. I'm the engineering half.",
       contributions: [
-        "Mock impact: built X, which reduced Y by Z%.",
-        "Mock impact: owned the bring-up of a new sensor board end to end.",
-        "Mock impact: wrote test tooling adopted by the rest of the team.",
+        "Building a change-impact tool that checks feature plans and pull requests against a product's code, history and past decisions, then replays realistic user states to catch regressions before merge.",
+        "Own the backend: Next.js and TypeScript API routes, role-based access control, GitHub repository ingestion, and multi-provider LLM routing with fallback (OpenAI, Gemini, Mistral and others).",
+        "Designed the data layer on PostgreSQL (a JSONB document store with GIN indexing, plus rate limiting) and a Playwright pipeline in GitHub Actions that records scenario videos.",
+        "Built sign-in, private workspaces and the security around them, and tied every finding back to the file, pull request or issue behind it.",
       ],
-      tags: ["C", "FreeRTOS", "STM32", "Python"],
+      tags: ["Next.js", "TypeScript", "PostgreSQL", "Playwright", "GitHub Actions", "LLM routing"],
       people: [
-        { name: "Jane Doe", role: "Manager" },
-        { name: "Alex Kim", role: "Mentor" },
-        { name: "Sam Rivera", role: "Fellow intern" },
+        { name: "Shraddha Patil", role: "Product and design", url: "https://www.tryperiphery.io/team" },
+      ],
+      links: [
+        { label: "tryperiphery.io", url: "https://www.tryperiphery.io/" },
       ],
     },
     {
-      company: "Nimbus Software Co.",
-      role: "Software Engineer (Part-time)",
+      company: "Handshake AI",
+      logo: "media/logos/handshake.svg",
+      logoBg: "#D3FB52",
+      role: "AI Fellow, EE Expert",
       type: "Part-time",
-      start: "Jan 2025",
-      end: "Present",
+      start: "Sep 2026",
+      end: "Nov 2026",
       location: "Remote",
-      description: "Mock description of the company, team, and scope of your work.",
+      description:
+        "Handshake AI brings in subject-matter experts to test and improve frontier AI models. I was the electrical engineering expert, judging how well models reason through EE problems.",
       contributions: [
-        "Mock impact: shipped a feature used by N users.",
-        "Mock impact: cut API latency from A ms to B ms.",
+        "Evaluated frontier AI model outputs on electrical engineering problems and wrote expert feedback to improve technical reasoning and accuracy.",
+        "Authored and verified tasks spanning digital logic, embedded systems, circuit analysis, and signal processing and control.",
+        "Reviewed responses for technical correctness, safety and reliability against engineering standards.",
       ],
-      tags: ["TypeScript", "React", "PostgreSQL"],
-      people: [
-        { name: "Priya Patel", role: "Tech lead" },
-        { name: "Morgan Lee", role: "Designer" },
+      tags: ["AI evaluation", "Digital logic", "Embedded systems", "Circuit analysis", "Signal processing"],
+    },
+    {
+      company: "Autodesk",
+      logo: "media/logos/autodesk.svg",
+      role: "Design and Make Ambassador",
+      type: "Part-time",
+      start: "Jun 2025",
+      end: "Present",
+      location: "Austin, TX",
+      description:
+        "Student ambassador for Autodesk at UT Austin, introducing other students to Autodesk Fusion and CAD through workshops, demos and outreach.",
+      contributions: [
+        "Led workshops and campus outreach events promoting Autodesk Fusion and CAD tools.",
+        "Grew Autodesk Fusion adoption on campus by about 100 new student downloads in one semester.",
+        "Represented Autodesk at tabling events, technical demos and peer training sessions.",
       ],
+      tags: ["Autodesk Fusion", "CAD", "Workshops", "Outreach"],
+    },
+    {
+      company: "SailPoint",
+      logo: "media/logos/sailpoint.png",
+      role: "Growth Strategy Intern",
+      type: "Internship",
+      start: "Jun 2026",
+      end: "Aug 2026",
+      location: "Austin, TX",
+      description:
+        "SailPoint is an identity security company based in Austin. I spent the summer on the Growth Strategy team, building AI agents and internal tools for market research and reporting.",
+      contributions: [
+        "Built AI agents for deep research, competitive data scraping and real-time monitoring of market events, giving the Growth Strategy team insight into which opportunities to pursue.",
+        "Developed a local software application that automates business case presentations and product performance reports, improving efficiency by 250%.",
+        "Integrated REST APIs and applied prompt engineering techniques to support agent design and software functionality.",
+      ],
+      tags: ["AI agents", "REST APIs", "Prompt engineering", "Market research"],
+    },
+    {
+      company: "The Global Career Accelerator",
+      // logo: "media/logos/global-career-accelerator.png",   // add the file, then uncomment
+      role: "SQL and Python Trainee",
+      type: "Part-time",
+      start: "Aug 2025",
+      end: "Nov 2025",
+      location: "Remote",
+      description:
+        "A remote data program where I trained in SQL and Python by working through real-world datasets from several industries.",
+      contributions: [
+        "Analyzed real-world datasets using Python and SQL in Jupyter Notebook.",
+        "Built interactive visualizations with Plotly to communicate insights.",
+        "Identified behavioral patterns and trends across multiple industry datasets.",
+      ],
+      tags: ["Python", "SQL", "Jupyter Notebook", "Plotly"],
+    },
+    {
+      company: "ChurchSearch",
+      // logo: "media/logos/churchsearch.png",   // add the file, then uncomment
+      role: "Web Development Intern",
+      type: "Internship",
+      start: "Jul 2024",
+      end: "Aug 2024",
+      location: "Austin, TX",
+      description:
+        "ChurchSearch is a website for finding a church. I worked on its front end as a summer intern.",
+      contributions: [
+        "Developed a size filtering feature for the church search.",
+        "Built the visuals and routing for the site's \"About Us\" page.",
+      ],
+      tags: ["TypeScript", "Git", "GitHub"],
     },
   ],
 

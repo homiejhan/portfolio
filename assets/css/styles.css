@@ -887,6 +887,11 @@ a.card:hover { transform: translateY(-4px); }
   flex-wrap: wrap;
 }
 .subhead .label { white-space: nowrap; }
+.subhead h2 .dot { display: inline-block; width: 9px; height: 9px; margin-right: 14px; vertical-align: 0.14em; }
+/* First subhead on a page sits straight under the page head, so it needs less room above. */
+.subhead--first { margin-top: 0; }
+/* Row of link buttons under a page intro (e.g. LinkedIn on Experience) */
+.page-links { justify-content: center; margin-top: 26px; }
 .subhead h2 {
   font-family: var(--font-display);
   font-size: clamp(26px, 3.4vw, 36px);
@@ -1232,6 +1237,33 @@ button.tag:hover { color: var(--accent); border-color: rgba(var(--accent-rgb), 0
   letter-spacing: -0.012em;
   line-height: 1;
 }
+/* Company logo tile (Experience). Shows initials when an entry has no logo.
+   Set `logoBg` on the entry for a tile colour other than white. */
+.entry__logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  padding: 11px;
+  border-radius: 16px;
+  background: var(--logo-bg, #fff);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+[data-theme="light"] .entry__logo { border-color: var(--border-strong); box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.3); }
+.entry__logo img { width: 100%; height: 100%; object-fit: contain; }
+.entry__logo--mono {
+  padding: 0;
+  border-color: transparent;
+  background: var(--accent-grad);
+  color: var(--btn-text);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
 .entry__dates { font-family: var(--font-label); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text); }
 .entry__loc { font-size: 14px; color: var(--muted); }
 
@@ -1280,6 +1312,23 @@ button.tag:hover { color: var(--accent); border-color: rgba(var(--accent-rgb), 0
 .entry__block { margin-top: 28px; }
 .entry__block > .label { display: block; margin-bottom: 12px; }
 .entry .tags { margin-top: 24px; }
+.entry .project-links { margin-top: 26px; }
+
+/* Current roles sit side by side; each card stacks its parts instead of
+   using the two-column layout of the full-width entries below. */
+.entries--side { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: stretch; }
+.entry--stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: clamp(24px, 3vw, 36px);
+}
+.entry__top { display: flex; align-items: center; gap: 18px; }
+.entry__heading { min-width: 0; }
+.entry--stack .entry__title { font-size: clamp(26px, 2.9vw, 36px); line-height: 1.08; }
+.entry--stack .entry__role { margin-top: 6px; font-size: clamp(15px, 1.5vw, 17px); }
+.entry__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 22px; }
+.entry--stack .entry__desc { margin-top: 18px; }
 
 .contrib { display: grid; gap: 10px; }
 .contrib li {

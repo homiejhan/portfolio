@@ -32,11 +32,19 @@ Then open http://localhost:8000.
 | Home / About | `home` | `badge`, `headline` (lines), `intro`, `ctas`, `about.paragraphs`, `about.facts` |
 | Page headings | `pages` | `eyebrow`, `heading`, `intro` per tab; `pages.projects.tabs` holds the three tab labels and blurbs |
 | Education | `education.schools`, `education.semesters` | summary card (`name`, `degree`, `minor`, `stats`, `summary`, `highlights`) plus one entry per semester (`term`, `label`, `hours`, `summary`, `courses`, optional `gpa`, `inProgress`). Each course is `{ code, name, hours, note, domains, description, skills }`; clicking it opens the description and skills. `education.domains` sets the filter chips above the timeline, and a course can sit in more than one domain |
-| Experience | `experience[]` | `company`, `role`, `type` (Internship / Full-time / Part-time / Contract / Volunteer), `start`, `end`, `location`, `description`, `contributions`, `tags`, `people` |
+| Experience | `experience[]` | `company`, `logo`, `logoBg`, `role`, `type` (Internship / Full-time / Part-time / Contract / Volunteer), `start`, `end`, `location`, `description`, `contributions`, `tags`, `people`, `links` |
 | Projects | `projects.school[]`, `projects.software[]`, `projects.embedded[]` | `name`, `start`, `end`, `for`, `description`, `contributions`, `tags`, `links`, `people`, `slideshows` |
 | Additional Experiences | `additional[]` | `organization`, `role`, `start`, `end`, `description`, `contributions`, `people` |
 
 `people` is a list of `{ name, role, url }`. `role` and `url` are optional.
+
+### Experience: order and logos
+
+The Experience page sorts itself, so the order in `content.js` doesn't matter. Roles whose `end` is `"Present"` come first, side by side under "Current roles". Everything else follows under "Previous roles", newest first. Dates can be written as `"Oct 2026"`, `"October 2026"`, `"Fall 2025"` or just `"2024"`. To keep the order you wrote instead, set `sort: false` in `pages.experience`.
+
+Each role has a square logo tile. Put the image in `media/logos/` and point `logo` at it (a square mark works best; SVG or PNG). Use `logoBg` for a tile colour other than white. A role with no `logo` shows the company's initials instead. Company logos are trademarks of their owners and are used here only to show where I worked.
+
+`pages.experience.links` adds buttons under the page intro (the LinkedIn button), and `links` on a role adds buttons at the bottom of its card.
 
 ### Images, videos and slideshows
 
