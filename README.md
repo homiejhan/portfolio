@@ -2,7 +2,7 @@
 
 A static, no-build portfolio site: plain HTML, CSS and JavaScript. It runs on GitHub Pages as-is, or straight from your disk.
 
-The accent colour is UT burnt orange (`#BF5700`), and the background is a field of small particles drifting upward.
+The accent is a green-to-blue gradient (`--accent-grad` in `assets/css/styles.css`), with solid teal for small accent text. The background is a field of small green, blue and white particles drifting upward.
 
 - **Dark theme** (default): a backdrop that fades from black at the top of the screen to white at the bottom. Cards are solid dark panels, and text outside them switches between light and dark as it crosses the middle. The gradient is `--backdrop` in `assets/css/styles.css`.
 - **Light theme**: clean warm white with pill buttons.

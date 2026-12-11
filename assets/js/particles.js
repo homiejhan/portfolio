@@ -2,7 +2,7 @@
    Background: particles floating upward
    - small dots drift up at different speeds with a gentle sideways sway
    - they fade in near the bottom and out near the top, then recycle
-   - a share of them are tinted with the theme accent colour
+   - a share of them are tinted with the theme's two accent colours
    - draws a single static frame when reduced motion is requested
    ====================================================================== */
 (function () {
@@ -17,9 +17,10 @@
   var parts = [];
   var pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   var neutral = "255, 255, 255";
-  var accent = "255, 150, 70";
-  var neutralT = null, accentT = null;       // the two colours above, as numbers
-  var neutralLow = null, accentLow = null;   // colours over the light half of a gradient backdrop
+  var accent = "70, 232, 176";
+  var accent2 = null;                        // second accent colour, if the theme has one
+  var neutralT = null, accentT = null, accent2T = null;        // those colours, as numbers
+  var neutralLow = null, accentLow = null, accent2Low = null;   // colours over the light half of a gradient backdrop
   var toneLine = 0;                          // where the backdrop turns light (fraction of the height); 0 = it doesn't
   var alphaScale = 1;
   var running = false;
@@ -46,12 +47,15 @@
     var cs = getComputedStyle(document.documentElement);
     neutral = (cs.getPropertyValue("--particle-rgb") || neutral).trim();
     accent = (cs.getPropertyValue("--particle-accent-rgb") || accent).trim();
+    accent2 = (cs.getPropertyValue("--particle-accent2-rgb") || "").trim() || accent;
     alphaScale = parseFloat(cs.getPropertyValue("--particle-alpha")) || 1;
     toneLine = parseFloat(cs.getPropertyValue("--tone-line")) || 0;
     neutralT = triple(neutral);
     accentT = triple(accent);
+    accent2T = triple(accent2);
     neutralLow = toneLine ? triple(cs.getPropertyValue("--particle-rgb-low")) : null;
     accentLow = toneLine ? triple(cs.getPropertyValue("--particle-accent-rgb-low")) : null;
+    accent2Low = toneLine ? (triple(cs.getPropertyValue("--particle-accent2-rgb-low")) || accentLow) : null;
   }
 
   function spawn(p, anywhere) {
@@ -65,7 +69,7 @@
     p.freq = rand(0.15, 0.55);
     p.phase = Math.random() * Math.PI * 2;
     p.base = 0.16 + depth * 0.46;
-    p.accent = Math.random() < 0.5;
+    p.accent = Math.random() < 0.55 ? (Math.random() < 0.5 ? 1 : 2) : 0;   // 0 neutral, 1 first accent, 2 second
     p.glow = p.r > 1.8;
     return p;
   }
@@ -106,7 +110,9 @@
       var y = p.y - pointer.y * 10 * p.depth;
       var a = p.base * edgeFade(p.y) * alphaScale;
       if (a <= 0.004) continue;
-      var rgb = p.accent ? colourAt(accent, accentT, accentLow, y) : colourAt(neutral, neutralT, neutralLow, y);
+      var rgb = p.accent === 1 ? colourAt(accent, accentT, accentLow, y)
+        : p.accent === 2 ? colourAt(accent2, accent2T, accent2Low, y)
+        : colourAt(neutral, neutralT, neutralLow, y);
 
       if (p.glow) {
         var g = ctx.createRadialGradient(x, y, 0, x, y, p.r * 3);
