@@ -3,6 +3,7 @@
    - auto-advances every `interval` ms (default 3000) with a swipe animation
    - seamless infinite loop, swipe/drag, arrow keys, progress bars
    - pauses on hover, keyboard focus, when off-screen, or via its button
+   - click a slide (or its expand button) to see it full size in a lightbox
    - no auto-advance when the visitor prefers reduced motion
    ====================================================================== */
 window.Slideshow = (function () {
@@ -17,6 +18,9 @@ window.Slideshow = (function () {
   var ICON_NEXT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ICON_PAUSE = '<svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"/></svg>';
   var ICON_PLAY = '<svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4c0 .4.4.6.7.4l6.6-4.2c.3-.2.3-.6 0-.8L3.7 1.4c-.3-.2-.7 0-.7.4z" fill="currentColor"/></svg>';
+
+  var ICON_ZOOM = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICON_CLOSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
   function esc(v) {
     return String(v == null ? "" : v)
@@ -68,7 +72,8 @@ window.Slideshow = (function () {
       out += '<div class="slide' + (i === 0 ? " is-current" : "") + '" role="group" aria-roledescription="slide" aria-label="' +
         (i + 1) + " of " + n + '" data-caption="' + esc(s.caption || "") + '">' + mediaHtml(s) + "</div>";
     });
-    out += "</div>";
+    out += "</div>" +
+      '<button class="ss-zoom" type="button" data-ss-zoom aria-label="Enlarge">' + ICON_ZOOM + "</button>";
 
     if (n > 1) {
       out += '<button class="ss-btn ss-btn--prev" type="button" data-ss-prev aria-controls="' + id + '" aria-label="Previous slide">' + ICON_PREV + "</button>" +
@@ -108,7 +113,8 @@ window.Slideshow = (function () {
     this.pauseBtn = el.querySelector("[data-ss-pause]");
     this.pos = 0;
     this.real = 0;
-    this.flags = { hover: false, focus: false, offscreen: true, user: false, drag: false };
+    this.flags = { hover: false, focus: false, offscreen: true, user: false, drag: false, zoom: false };
+    this.bindZoom();
 
     if (this.n < 2) return;
 
@@ -182,7 +188,7 @@ window.Slideshow = (function () {
 
   Show.prototype.sync = function () {
     var f = this.flags;
-    var paused = f.hover || f.focus || f.offscreen || f.user || f.drag || document.hidden;
+    var paused = f.hover || f.focus || f.offscreen || f.user || f.drag || f.zoom || document.hidden;
     this.el.classList.toggle("is-paused", paused);
     this.el.classList.toggle("is-user-paused", f.user);
     this.track.setAttribute("aria-live", this.autoplay && !paused ? "off" : "polite");
@@ -249,6 +255,7 @@ window.Slideshow = (function () {
       if (!start.active) {
         if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
         start.active = true;
+        el.classList.add("is-dragging");
         self.flags.drag = true; self.sync();
         try { vp.setPointerCapture(e.pointerId); } catch (err) {}
         if (self.pos >= self.n) { self.pos -= self.n; }
@@ -261,6 +268,9 @@ window.Slideshow = (function () {
       if (!start || e.pointerId !== start.id) return;
       var s = start; start = null;
       if (!s.active) return;
+      el.classList.remove("is-dragging");
+      self.dragged = true;                      // the click that ends a swipe opens nothing
+      setTimeout(function () { self.dragged = false; }, 80);
       self.flags.drag = false;
       var dx = e.clientX - s.x;
       var fast = Math.abs(dx) / (performance.now() - s.t) > 0.5;
@@ -276,6 +286,18 @@ window.Slideshow = (function () {
     vp.addEventListener("pointercancel", end);
   };
 
+  // Click a slide, or its expand button, to open it full size.
+  Show.prototype.bindZoom = function () {
+    var self = this;
+    this.dragged = false;
+    this.viewport.addEventListener("click", function (e) {
+      if (self.dragged) return;
+      var btn = e.target.closest("button");
+      if (btn && !btn.hasAttribute("data-ss-zoom")) return;   // arrows and pause do their own thing
+      Lightbox.open(self);
+    });
+  };
+
   // Restart the active progress bar so a manual action gives a full interval.
   Show.prototype.restartBar = function () {
     var b = this.bars[this.real];
@@ -285,6 +307,132 @@ window.Slideshow = (function () {
     void fill.offsetWidth;
     fill.style.animation = "";
   };
+
+  /* ----------------------------------------------------------------
+     Lightbox: one shared <dialog> that shows a slideshow's media full
+     size, with its caption and arrows through that slideshow. A modal
+     dialog gives focus trapping and Escape-to-close for free.
+     ---------------------------------------------------------------- */
+  var Lightbox = (function () {
+    var dlg = null, media, captionEl, countEl, prevBtn, nextBtn;
+    var show = null, index = 0, swiped = false;
+
+    function lockScroll(on) {
+      var root = document.documentElement;
+      if (on) {
+        var bar = window.innerWidth - root.clientWidth;
+        root.style.overflow = "hidden";
+        if (bar > 0) root.style.paddingRight = bar + "px";
+      } else {
+        root.style.overflow = "";
+        root.style.paddingRight = "";
+      }
+    }
+
+    function render() {
+      var slide = show.slides[index];
+      var src = slide.querySelector("img, video");
+      var item;
+      if (src.tagName === "VIDEO") {
+        item = document.createElement("video");
+        item.controls = true; item.autoplay = true; item.muted = true; item.loop = true; item.playsInline = true;
+      } else {
+        item = document.createElement("img");
+        item.alt = src.alt || "";
+        item.decoding = "async";
+      }
+      item.src = src.currentSrc || src.src;
+      media.textContent = "";
+      media.appendChild(item);
+      captionEl.textContent = slide.getAttribute("data-caption") || "";
+      countEl.textContent = show.n > 1 ? pad(index + 1) + " / " + pad(show.n) : "";
+      prevBtn.hidden = nextBtn.hidden = show.n < 2;
+    }
+
+    function step(d) {
+      if (!show || show.n < 2) return;
+      index = (index + d + show.n) % show.n;
+      render();
+    }
+
+    function close() {
+      if (dlg && dlg.open) dlg.close();
+    }
+
+    function onClose() {
+      media.textContent = "";                      // stops any video
+      lockScroll(false);
+      var inst = show;
+      show = null;
+      if (!inst) return;
+      inst.flags.zoom = false;
+      if (inst.n > 1) {
+        if (index !== inst.real) inst.goTo(index);  // leave the slideshow on what was last viewed
+        inst.restartBar();
+        inst.sync();
+      }
+    }
+
+    function build() {
+      dlg = document.createElement("dialog");
+      dlg.className = "lightbox";
+      dlg.setAttribute("aria-label", "Enlarged view");
+      dlg.innerHTML =
+        '<div class="lightbox__bar"><span class="lightbox__count" aria-live="polite"></span>' +
+        '<button class="lightbox__btn" type="button" data-lb-close aria-label="Close">' + ICON_CLOSE + "</button></div>" +
+        '<button class="lightbox__btn lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Previous">' + ICON_PREV + "</button>" +
+        '<figure class="lightbox__figure"><div class="lightbox__media"></div><figcaption class="lightbox__caption"></figcaption></figure>' +
+        '<button class="lightbox__btn lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Next">' + ICON_NEXT + "</button>";
+      document.body.appendChild(dlg);
+      media = dlg.querySelector(".lightbox__media");
+      captionEl = dlg.querySelector(".lightbox__caption");
+      countEl = dlg.querySelector(".lightbox__count");
+      prevBtn = dlg.querySelector("[data-lb-prev]");
+      nextBtn = dlg.querySelector("[data-lb-next]");
+
+      dlg.addEventListener("click", function (e) {
+        if (swiped) return;
+        if (e.target.closest("[data-lb-prev]")) step(-1);
+        else if (e.target.closest("[data-lb-next]")) step(1);
+        else if (e.target.closest("[data-lb-close]")) close();
+        else if (!e.target.closest(".lightbox__media > *, .lightbox__caption, .lightbox__count")) close();   // anywhere off the picture
+      });
+      dlg.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+      });
+      dlg.addEventListener("close", onClose);
+
+      // Swipe left / right on touch screens
+      var from = null;
+      dlg.addEventListener("pointerdown", function (e) { from = { x: e.clientX, y: e.clientY }; });
+      dlg.addEventListener("pointerup", function (e) {
+        if (!from) return;
+        var dx = e.clientX - from.x, dy = e.clientY - from.y;
+        from = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          swiped = true;
+          setTimeout(function () { swiped = false; }, 80);
+          step(dx < 0 ? 1 : -1);
+        }
+      });
+    }
+
+    function open(inst) {
+      if (!inst || !inst.slides.length) return;
+      if (!dlg) build();
+      if (dlg.open) return;
+      show = inst;
+      index = inst.real || 0;
+      inst.flags.zoom = true;
+      if (inst.n > 1) inst.sync();
+      render();
+      lockScroll(true);
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    }
+
+    return { open: open, close: close };
+  })();
 
   /* ---------------------------------------------------------------- */
 
@@ -313,6 +461,7 @@ window.Slideshow = (function () {
   }
 
   function destroyAll() {
+    Lightbox.close();
     if (observer) observer.disconnect();
     instances.forEach(function (i) { if (i.el) i.el._show = null; });
     instances = [];

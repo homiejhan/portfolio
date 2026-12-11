@@ -662,6 +662,7 @@ window.PORTFOLIO = {
      slideshows: a project can have any number of slideshows, and each
      slideshow can have any number of slides. Slides auto-advance every
      `interval` ms (default 3000 = 3 seconds) and pause while hovered.
+     Clicking a slide opens it full size.
 
        slideshows: [
          {

@@ -1418,9 +1418,9 @@ a.person:hover { border-color: var(--accent); }
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
-  cursor: grab;
+  cursor: zoom-in;
 }
-.slideshow__viewport:active { cursor: grabbing; }
+.slideshow.is-dragging .slideshow__viewport { cursor: grabbing; }
 .slideshow__track {
   display: flex;
   height: 100%;
@@ -1472,6 +1472,30 @@ a.person:hover { border-color: var(--accent); }
 @media (hover: none) {
   .ss-btn { opacity: 1; transform: translateY(-50%) scale(1); width: 34px; height: 34px; }
 }
+/* Expand button: opens the slide full size */
+.ss-zoom {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s var(--ease-out), background-color 0.2s;
+}
+.ss-zoom svg { width: 14px; height: 14px; }
+.ss-zoom:hover { background: rgba(0, 0, 0, 0.7); transform: scale(1.08); }
+.slideshow__viewport:hover .ss-zoom,
+.slideshow:focus-within .ss-zoom { opacity: 1; }
+@media (hover: none) { .ss-zoom { opacity: 1; } }
+
 .ss-pause {
   position: absolute;
   right: 12px;
@@ -1540,6 +1564,105 @@ a.person:hover { border-color: var(--accent); }
 }
 .slideshow.is-paused .bar.is-active .bar__fill { animation-play-state: paused; }
 @keyframes fill { to { transform: scaleX(1); } }
+
+/* ======================================================================
+   LIGHTBOX — a slide at full size
+   ====================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  overflow: hidden;
+}
+.lightbox[open] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: center;
+  animation: lb-in 0.25s var(--ease-std);
+}
+.lightbox::backdrop {
+  background: rgba(6, 5, 4, 0.93);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.lightbox[open]::backdrop { animation: lb-in 0.25s var(--ease-std); }
+.lightbox__bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px 6px;
+}
+.lightbox__count { font-size: 14px; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, 0.7); }
+.lightbox__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition: background-color 0.2s, transform 0.25s var(--ease-out);
+}
+.lightbox__btn:hover { background: rgba(255, 255, 255, 0.22); }
+.lightbox__btn:active { transform: scale(0.94); }
+.lightbox__btn svg { width: 18px; height: 18px; }
+.lightbox__nav { margin: 0 16px; }
+.lightbox__figure {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding-bottom: 22px;
+  cursor: zoom-out;
+}
+.lightbox__media { display: flex; align-items: center; justify-content: center; min-height: 0; }
+.lightbox__media > * {
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  max-height: calc(100dvh - 150px);
+  border-radius: 10px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+  cursor: default;
+  animation: lb-swap 0.3s var(--ease-out);
+}
+.lightbox__caption {
+  max-width: 72ch;
+  padding: 0 12px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.84);
+  cursor: default;
+}
+.lightbox__caption:empty { display: none; }
+@keyframes lb-in { from { opacity: 0; } }
+@keyframes lb-swap { from { opacity: 0; transform: scale(0.985); } }
+@media (max-width: 700px) {
+  .lightbox[open] { grid-template-columns: minmax(0, 1fr); }
+  .lightbox__figure { grid-column: 1; padding: 0 10px 84px; }
+  .lightbox__media > * { max-height: calc(100dvh - 230px); }
+  .lightbox__nav { position: absolute; bottom: 20px; margin: 0; }
+  .lightbox__nav--prev { left: calc(50% - 56px); }
+  .lightbox__nav--next { right: calc(50% - 56px); }
+}
 
 /* ======================================================================
    EMPTY / 404

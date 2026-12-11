@@ -64,6 +64,7 @@ How slideshows behave:
 - They advance every 3 seconds and loop seamlessly.
 - They pause while hovered or keyboard-focused, and when scrolled off screen.
 - Each one has arrows, progress bars, swipe/drag, and ←/→ keys.
+- Clicking a slide, or its expand button, opens it full size with its caption; arrows, swipe and ←/→ move through that slideshow, and Esc or a click outside closes it.
 - Visitors who turn on "reduce motion" in their OS don't get auto-advance, but can still press play.
 
 The images in `media/placeholders/` are only for the mock data. Delete them once you've replaced every slide.
