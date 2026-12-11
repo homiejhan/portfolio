@@ -753,8 +753,11 @@ window.PORTFOLIO = {
             position: "top",
             slides: [
               { src: "media/projects/focus/home.webp", alt: "Focus home page with timers, alerts and today's tasks", caption: "Home: the day at a glance, with timers down the side" },
+              { src: "media/projects/focus/overlay.webp", alt: "Focus Overlay panel with timers and today's tasks", caption: "Focus Overlay for Mac: timers and today's tasks, floating above your other windows" },
               { src: "media/projects/focus/lists.webp", alt: "Focus task lists grouped by day", caption: "Lists: dated tasks, day by day" },
               { src: "media/projects/focus/calendar.webp", alt: "Focus week calendar with shifts and study blocks", caption: "Calendar: shifts, study blocks and what they pay" },
+              { src: "media/projects/focus/templates.webp", alt: "Focus template picker", caption: "Templates: starting setups for timers, daily lists and calendar blocks" },
+              { src: "media/projects/focus/bank.webp", alt: "Focus bank accounts settings with balances and transactions", caption: "Budget: bank balances and transactions read through Plaid (sandbox data shown)" },
               { src: "media/projects/focus/phones.webp", alt: "Focus on a phone: home, calendar and budget screens", caption: "The same app on a phone: home, calendar and budget" },
             ],
           },
@@ -781,7 +784,15 @@ window.PORTFOLIO = {
         people: [],
         slideshows: [
           {
-            slides: [{ src: "media/projects/slomp/logo.webp", alt: "Slomp logo" }],
+            position: "top",
+            slides: [
+              { src: "media/projects/slomp/home.webp", alt: "Slomp search form with city, distance and categories", caption: "Search by city, distance and what you're shopping for" },
+              { src: "media/projects/slomp/near.webp", alt: "Slomp results: store deals near Austin with photos and discounts", caption: "Near you: this week's store-ad deals within 25 miles of Austin" },
+              { src: "media/projects/slomp/details.webp", alt: "Slomp deal details with price, dates and links", caption: "A deal's details: price, dates, distance and a link to the ad" },
+              { src: "media/projects/slomp/regulars.webp", alt: "Slomp weekly specials listed by day", caption: "Regulars: weekly specials by day, marked when the company's own site confirms them" },
+              { src: "media/projects/slomp/stores.webp", alt: "Slomp online stores with current sales", caption: "Stores: online stores with a sale on right now" },
+              { src: "media/projects/slomp/your-card.webp", alt: "Slomp share card listing saved deals", caption: "Your card: saved deals as one picture to share or save" },
+            ],
           },
         ],
       },
@@ -806,6 +817,10 @@ window.PORTFOLIO = {
             slides: [
               { src: "media/projects/tutorassist/desk.webp", alt: "TutorAssist with a student selected", caption: "A student's session: documents as tiles, the chat, and a worksheet open for editing" },
               { src: "media/projects/tutorassist/worksheet.webp", alt: "First page of a guided worksheet on factoring", caption: "The first page of a guided worksheet it wrote" },
+              { src: "media/projects/tutorassist/session.webp", alt: "TutorAssist session view before prep", caption: "A session before prep: the five documents to make, and a chat for requesting changes" },
+              { src: "media/projects/tutorassist/students.webp", alt: "TutorAssist student record with topics to cover", caption: "A student's record: what to cover next, in order, with strengths and weaknesses" },
+              { src: "media/projects/tutorassist/library.webp", alt: "TutorAssist library of textbooks and book keys", caption: "Library: the tutor's textbooks, with a default book for each subject" },
+              { src: "media/projects/tutorassist/setup.webp", alt: "TutorAssist first-run setup card", caption: "First-run setup: name, time zone, calendar link and when the morning prep runs" },
             ],
           },
         ],
@@ -829,7 +844,15 @@ window.PORTFOLIO = {
           { label: "GitHub", url: "https://github.com/homiejhan/practiceroom" },
         ],
         people: [],
-        // No screenshots yet: add a `slideshows` block here once you have some.
+        // Only the public landing page so far: add board screenshots here.
+        slideshows: [
+          {
+            position: "top",
+            slides: [
+              { src: "media/projects/practiceroom/landing.webp", alt: "Practice Room landing page with a still of the board", caption: "The landing page, with a still of the board: a question, handwritten work and the check" },
+            ],
+          },
+        ],
       },
     ],
 
