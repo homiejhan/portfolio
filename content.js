@@ -88,10 +88,10 @@ window.PORTFOLIO = {
         embedded: { label: "Personal Embedded", blurb: "Mock blurb: hardware, firmware, and robots built on my own time." },
       },
     },
-    teaching: {
-      eyebrow: "Teaching",
-      heading: "Teaching & mentorship",
-      intro: "Mock intro: why you teach and who you've worked with.",
+    additional: {
+      eyebrow: "Additional Experiences",
+      heading: "What else I've done",
+      intro: "Mock intro: teaching, mentorship, leadership and anything else that doesn't fit under Experience.",
     },
   },
 
@@ -909,9 +909,11 @@ window.PORTFOLIO = {
   },
 
   /* ------------------------------------------------------------------
-     TEACHING / MENTORSHIP
+     ADDITIONAL EXPERIENCES
+     Teaching, mentorship, leadership, volunteering and anything else
+     that doesn't fit under Experience.
      ------------------------------------------------------------------ */
-  teaching: [
+  additional: [
     {
       organization: "Example State University — ECE Department",
       role: "Undergraduate Teaching Assistant",

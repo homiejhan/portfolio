@@ -34,7 +34,7 @@ Then open http://localhost:8000.
 | Education | `education.schools`, `education.semesters` | summary card (`name`, `degree`, `minor`, `stats`, `summary`, `highlights`) plus one entry per semester (`term`, `label`, `hours`, `summary`, `courses`, optional `gpa`, `inProgress`). Each course is `{ code, name, hours, note, domains, description, skills }`; clicking it opens the description and skills. `education.domains` sets the filter chips above the timeline, and a course can sit in more than one domain |
 | Experience | `experience[]` | `company`, `role`, `type` (Internship / Full-time / Part-time / Contract / Volunteer), `start`, `end`, `location`, `description`, `contributions`, `tags`, `people` |
 | Projects | `projects.school[]`, `projects.software[]`, `projects.embedded[]` | `name`, `start`, `end`, `for`, `description`, `contributions`, `tags`, `links`, `people`, `slideshows` |
-| Teaching | `teaching[]` | `organization`, `role`, `start`, `end`, `description`, `contributions`, `people` |
+| Additional Experiences | `additional[]` | `organization`, `role`, `start`, `end`, `description`, `contributions`, `people` |
 
 `people` is a list of `{ name, role, url }`. `role` and `url` are optional.
 
@@ -88,4 +88,4 @@ assets/fonts/         Figtree (self-hosted, SIL OFL)
 media/                your images and videos
 ```
 
-Routes: `#/` (home), `#/about`, `#/education`, `#/experience`, `#/projects/school`, `#/projects/software`, `#/projects/embedded`, `#/teaching`.
+Routes: `#/` (home), `#/about`, `#/education`, `#/experience`, `#/projects/school`, `#/projects/software`, `#/projects/embedded`, `#/additional-experiences`.

@@ -6,7 +6,7 @@
      #/education
      #/experience
      #/projects/school | software | embedded
-     #/teaching
+     #/additional-experiences   (#/teaching still works and lands here)
    ====================================================================== */
 (function () {
   "use strict";
@@ -173,7 +173,7 @@
       { href: "#/education", title: "Education", text: (PAGES.education || {}).heading || "Academic background", count: arr(edu.semesters).length, unit: "semester" },
       { href: "#/experience", title: "Experience", text: (PAGES.experience || {}).heading || "Roles and impact", count: arr(DATA.experience).length, unit: "role" },
       { href: "#/projects/school", title: "Projects", text: (PAGES.projects || {}).heading || "Things I've built", count: projectCount, unit: "project" },
-      { href: "#/teaching", title: "Teaching", text: (PAGES.teaching || {}).heading || "Teaching & mentorship", count: arr(DATA.teaching).length, unit: "role" },
+      { href: "#/additional-experiences", title: "Additional Experiences", text: additionalPage().heading || "What else I've done", count: additionalList().length, unit: "experience" },
     ].map(function (c, i) {
       return (
         '<a class="card explore-card reveal" style="--d:' + i + '" href="' + c.href + '">' +
@@ -339,7 +339,7 @@
   }
 
   /* ------------------------------------------------------------------
-     EXPERIENCE & TEACHING (shared entry layout)
+     EXPERIENCE & ADDITIONAL EXPERIENCES (shared entry layout)
      ------------------------------------------------------------------ */
   function entry(e, i, opts) {
     return (
@@ -374,14 +374,19 @@
     );
   }
 
-  function viewTeaching() {
-    var list = arr(DATA.teaching);
+  // "additional" in content.js; the older "teaching" name is still read.
+  function additionalList() { return arr(DATA.additional || DATA.teaching); }
+  function additionalPage() { return PAGES.additional || PAGES.teaching || {}; }
+
+  function viewAdditional() {
+    var list = additionalList();
+    if (!PAGES.additional && PAGES.teaching) PAGES.additional = PAGES.teaching;
     return (
-      pageHead("teaching") +
+      pageHead("additional") +
       '<section class="container"><div class="entries">' +
       (list.length
         ? list.map(function (e, i) { return entry(e, i, { titleKey: "organization", roleKey: "role", contribLabel: "Personal contributions", peopleLabel: "Worked with" }); }).join("")
-        : empty("Add teaching roles in content.js → teaching")) +
+        : empty("Add entries in content.js → additional")) +
       "</div></section>"
     );
   }
@@ -492,11 +497,12 @@
       var tab = PROJECT_TABS.indexOf(parts[1]) >= 0 ? parts[1] : "school";
       return { page: "projects", tab: tab };
     }
-    if (["home", "education", "experience", "teaching"].indexOf(page) >= 0) return { page: page };
+    if (page === "additional-experiences" || page === "additional" || page === "teaching") return { page: "additional" };
+    if (["home", "education", "experience"].indexOf(page) >= 0) return { page: page };
     return { page: "404" };
   }
 
-  var TITLES = { home: "", education: "Education", experience: "Experience", projects: "Projects", teaching: "Teaching", "404": "Not found" };
+  var TITLES = { home: "", education: "Education", experience: "Experience", projects: "Projects", additional: "Additional Experiences", "404": "Not found" };
   var current = null;
   var firstRender = true;
   var leaveTimer = 0;
@@ -532,7 +538,7 @@
         : r.page === "education" ? viewEducation()
         : r.page === "experience" ? viewExperience()
         : r.page === "projects" ? viewProjects(r.tab)
-        : r.page === "teaching" ? viewTeaching()
+        : r.page === "additional" ? viewAdditional()
         : viewLost();
       app.classList.remove("is-leaving");
       current = r;
