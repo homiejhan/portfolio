@@ -4,7 +4,7 @@ A static, no-build portfolio site: plain HTML, CSS and JavaScript. It runs on Gi
 
 The accent colour is UT burnt orange (`#BF5700`), and the background is a field of small particles drifting upward.
 
-- **Dark theme** (default): warm near-black.
+- **Dark theme** (default): a backdrop that fades from black at the top of the screen to white at the bottom. Cards are solid dark panels, and text outside them switches between light and dark as it crosses the middle. The gradient is `--backdrop` in `assets/css/styles.css`.
 - **Light theme**: clean warm white with pill buttons.
 - **Type**: one simple sans-serif, Figtree, for headings, body and labels.
   Visitors switch with the sun/moon button in the nav, and the choice is remembered.

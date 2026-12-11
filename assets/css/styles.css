@@ -62,7 +62,18 @@
   --particle-rgb: 255, 240, 224;
   --particle-accent-rgb: 255, 150, 70;
   --particle-alpha: 1;
+  /* over the light half of the backdrop, particles switch to these */
+  --particle-rgb-low: 46, 38, 30;
+  --particle-accent-rgb-low: 191, 87, 0;
   --glow: radial-gradient(60% 45% at 50% -5%, rgba(191, 87, 0, 0.22), transparent 70%);
+  /* The backdrop: black at the top of the screen, white at the bottom. It moves
+     quickest through the mid-greys, where neither light nor dark text reads
+     well. --tone-line is where it crosses mid-grey, as a fraction of the screen
+     height: text below that line turns dark (see "Tone" below). */
+  --backdrop: linear-gradient(to bottom,
+    #000000 0%, #0a0a0a 18%, #282828 34%, #555555 44%, #7a7a7a 50%,
+    #a5a5a5 56%, #d4d4d4 66%, #f3f3f3 82%, #ffffff 100%);
+  --tone-line: 0.5;
   --title-weight: 600;
 }
 
@@ -94,6 +105,7 @@
   --particle-rgb: 70, 50, 30;
   --particle-accent-rgb: 191, 87, 0;
   --particle-alpha: 0.55;
+  --backdrop: none;
   --glow: radial-gradient(60% 45% at 50% -5%, rgba(191, 87, 0, 0.09), transparent 70%);
   --title-weight: 600;
 }
@@ -165,6 +177,13 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 /* ---------- Background: floating particles + glow ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--backdrop);
+}
 .particles {
   position: fixed;
   inset: 0;
@@ -746,10 +765,10 @@ main:focus { outline: none; }
   transition: border-color 0.3s var(--ease-std), transform 0.5s var(--ease-out), box-shadow 0.4s;
   isolation: isolate;
 }
+/* Solid dark panels, so what is inside reads the same anywhere on the gradient. */
 [data-theme="dark"] .card {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.008));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  background: linear-gradient(180deg, rgba(24, 21, 18, 0.95), rgba(13, 11, 9, 0.95));
+  box-shadow: 0 22px 50px -28px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 [data-theme="light"] .card { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); }
 .card::before,
@@ -779,6 +798,31 @@ main:focus { outline: none; }
 .card:hover::after { opacity: 1; }
 a.card:hover { transform: translateY(-4px); }
 [data-theme="light"] a.card:hover { box-shadow: var(--shadow); }
+
+/* ======================================================================
+   TONE — text that sits straight on the gradient backdrop (dark theme)
+   app.js marks each such block data-tone="dark" or "light" by where it is on
+   the screen: above the backdrop's mid-grey line it keeps the light text, below
+   it gets dark text. Cards are never marked: they are dark panels throughout.
+   ====================================================================== */
+:where([data-tone]) { color: var(--text); }
+[data-theme="dark"] [data-tone="dark"] {
+  --muted: #cdc8c1;
+  --faint: #a59f97;
+}
+[data-theme="dark"] [data-tone="light"] {
+  --text: #14110f;
+  --muted: #3b3631;
+  --faint: #5a534c;
+  --border: rgba(0, 0, 0, 0.14);
+  --border-strong: rgba(0, 0, 0, 0.26);
+  --accent: #a84b00;
+  --accent-rgb: 168, 75, 0;
+  --accent-soft: rgba(168, 75, 0, 0.1);
+  --surface: rgba(255, 255, 255, 0.7);
+  --surface-hover: rgba(255, 255, 255, 0.9);
+  --btn2-bg: rgba(255, 255, 255, 0.82);
+}
 
 /* ======================================================================
    INNER PAGE HEADER

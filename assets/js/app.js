@@ -691,14 +691,50 @@
     window.Slideshow.mount(root);
     moveTabThumb();
     updateTimeline();
+    collectToneUnits();
   }
 
   /* ------------------------------------------------------------------
      NAV behaviour
      ------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------
+     TONE — keeping text readable on the black-to-white backdrop
+     Blocks of text that sit straight on the backdrop (not inside a card) get
+     data-tone="dark" while above the backdrop's mid-grey line and "light" below
+     it; styles.css swaps their colours. Only the dark theme has the gradient.
+     ------------------------------------------------------------------ */
+  var TONE_UNITS = [
+    ".hero__title .line", ".badge", ".hero__intro", ".hero__ctas", ".scroll-cue",
+    ".eyebrow", ".page-title", ".page-sub", ".tabs", ".tab-blurb",
+    ".section-title", ".section-sub", ".about-copy p", ".subhead",
+    ".filter > .label", ".filter__chips", ".filter__status",
+    ".footer__bottom", ".empty", ".lost .btn",
+  ].join(",");
+  var toneUnits = [];
+  var toneLine = 0.5;
+
+  function collectToneUnits() {
+    toneLine = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--tone-line")) || 0;
+    toneUnits = Array.prototype.filter.call(document.querySelectorAll(TONE_UNITS), function (el) {
+      return !el.closest(".card");
+    });
+    updateTones();
+  }
+
+  function updateTones() {
+    var line = window.innerHeight * toneLine;
+    for (var i = 0; i < toneUnits.length; i++) {
+      var el = toneUnits[i];
+      var r = el.getBoundingClientRect();
+      var tone = toneLine && r.top + r.height / 2 > line ? "light" : "dark";
+      if (el._tone !== tone) { el._tone = tone; el.setAttribute("data-tone", tone); }
+    }
+  }
+
   function onScroll() {
     nav.classList.toggle("is-scrolled", window.scrollY > 24);
     updateTimeline();
+    updateTones();
   }
 
   var hoverTarget = null;
@@ -783,6 +819,7 @@
       }
       tl.classList.remove("is-filtering");
       updateTimeline();
+      updateTones();
       if (scrollToBar) bar.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
     };
     clearTimeout(filterTimer);
@@ -802,6 +839,7 @@
     var until = performance.now() + ms;
     (function tick(now) {
       updateTimeline();
+      updateTones();
       if (now < until) requestAnimationFrame(tick);
     })(performance.now());
   }
@@ -848,6 +886,7 @@
       var btn = document.querySelector("[data-theme-toggle]");
       btn.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
       document.dispatchEvent(new CustomEvent("themechange"));
+      collectToneUnits();
     };
     if (!document.startViewTransition || reduceMotion.matches || !origin) { apply(); return; }
     var x = origin.left + origin.width / 2;

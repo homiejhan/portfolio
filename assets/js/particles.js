@@ -18,6 +18,9 @@
   var pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   var neutral = "255, 255, 255";
   var accent = "255, 150, 70";
+  var neutralT = null, accentT = null;       // the two colours above, as numbers
+  var neutralLow = null, accentLow = null;   // colours over the light half of a gradient backdrop
+  var toneLine = 0;                          // where the backdrop turns light (fraction of the height); 0 = it doesn't
   var alphaScale = 1;
   var running = false;
   var rafId = 0;
@@ -25,11 +28,30 @@
 
   function rand(a, b) { return a + Math.random() * (b - a); }
 
+  function triple(v) {
+    var p = String(v || "").split(",").map(function (n) { return parseFloat(n); });
+    return p.length === 3 && p.every(function (n) { return n === n; }) ? p : null;
+  }
+  // The colour at height y: the usual one above the tone line, the "low" one
+  // below it, blended across a short band so a rising particle doesn't blink.
+  function colourAt(rgb, from, low, y) {
+    if (!low || !from) return rgb;
+    var m = (y / h - (toneLine - 0.05)) / 0.1;
+    if (m <= 0) return rgb;
+    if (m > 1) m = 1;
+    return Math.round(from[0] + (low[0] - from[0]) * m) + "," + Math.round(from[1] + (low[1] - from[1]) * m) + "," + Math.round(from[2] + (low[2] - from[2]) * m);
+  }
+
   function readTheme() {
     var cs = getComputedStyle(document.documentElement);
     neutral = (cs.getPropertyValue("--particle-rgb") || neutral).trim();
     accent = (cs.getPropertyValue("--particle-accent-rgb") || accent).trim();
     alphaScale = parseFloat(cs.getPropertyValue("--particle-alpha")) || 1;
+    toneLine = parseFloat(cs.getPropertyValue("--tone-line")) || 0;
+    neutralT = triple(neutral);
+    accentT = triple(accent);
+    neutralLow = toneLine ? triple(cs.getPropertyValue("--particle-rgb-low")) : null;
+    accentLow = toneLine ? triple(cs.getPropertyValue("--particle-accent-rgb-low")) : null;
   }
 
   function spawn(p, anywhere) {
@@ -84,7 +106,7 @@
       var y = p.y - pointer.y * 10 * p.depth;
       var a = p.base * edgeFade(p.y) * alphaScale;
       if (a <= 0.004) continue;
-      var rgb = p.accent ? accent : neutral;
+      var rgb = p.accent ? colourAt(accent, accentT, accentLow, y) : colourAt(neutral, neutralT, neutralLow, y);
 
       if (p.glow) {
         var g = ctx.createRadialGradient(x, y, 0, x, y, p.r * 3);
