@@ -42,6 +42,8 @@ Then open http://localhost:8000.
 
 The Experience page sorts itself, so the order in `content.js` doesn't matter. Roles whose `end` is `"Present"` come first, side by side under "Current roles". Everything else follows under "Previous roles", newest first. Dates can be written as `"Oct 2026"`, `"October 2026"`, `"Fall 2025"` or just `"2024"`. To keep the order you wrote instead, set `sort: false` in `pages.experience`.
 
+Every card starts compact, showing the logo, company, role, dates and `tags` (your skills). Clicking a card opens the rest: role type, location, description, contributions, people and links.
+
 Each role has a square logo tile. Put the image in `media/logos/` and point `logo` at it (a square mark works best; SVG or PNG). Use `logoBg` for a tile colour other than white. A role with no `logo` shows the company's initials instead. Company logos are trademarks of their owners and are used here only to show where I worked.
 
 `pages.experience.links` adds buttons under the page intro (the LinkedIn button), and `links` on a role adds buttons at the bottom of its card.

@@ -1314,21 +1314,96 @@ button.tag:hover { color: var(--accent); border-color: rgba(var(--accent-rgb), 0
 .entry .tags { margin-top: 24px; }
 .entry .project-links { margin-top: 26px; }
 
-/* Current roles sit side by side; each card stacks its parts instead of
-   using the two-column layout of the full-width entries below. */
+/* ----------------------------------------------------------------------
+   Compact, click-to-open cards (Experience)
+   Always visible: logo, name, role, dates and skills. The rest (role type,
+   location, description, impact, people, links) opens when the card is
+   clicked. Current roles sit side by side; previous roles stack.
+   ---------------------------------------------------------------------- */
 .entries--side { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: stretch; }
-.entry--stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  padding: clamp(24px, 3vw, 36px);
+/* Once one of the side-by-side cards is open, let each keep its own height. */
+.entries--side:has(.entry.is-open) { align-items: start; }
+
+.entry--fold { display: block; padding: 0; }
+.entry__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "logo heading dates toggle"
+    "logo tags    tags  tags";
+  column-gap: 20px;
+  row-gap: 14px;
+  align-items: center;
+  padding: clamp(20px, 2.4vw, 28px) clamp(20px, 2.8vw, 32px);
 }
-.entry__top { display: flex; align-items: center; gap: 18px; }
-.entry__heading { min-width: 0; }
-.entry--stack .entry__title { font-size: clamp(26px, 2.9vw, 36px); line-height: 1.08; }
-.entry--stack .entry__role { margin-top: 6px; font-size: clamp(15px, 1.5vw, 17px); }
-.entry__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 22px; }
-.entry--stack .entry__desc { margin-top: 18px; }
+.entry__head[data-entry-toggle] { cursor: pointer; }
+.entry__head > .entry__logo { grid-area: logo; align-self: start; width: 58px; height: 58px; padding: 10px; border-radius: 15px; }
+.entry__heading { grid-area: heading; min-width: 0; }
+.entry__head > .entry__dates { grid-area: dates; white-space: nowrap; color: var(--muted); }
+.entry__head > .tags { grid-area: tags; margin-top: 0; }
+.entry__toggle {
+  grid-area: toggle;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--muted);
+  transition: color 0.25s;
+}
+.entry__head:hover .entry__toggle,
+.entry.is-open .entry__toggle { color: var(--text); }
+.entry__head:hover .toggle-icon { border-color: var(--border-strong); }
+.entry.is-open .toggle-icon::after { transform: rotate(0deg); }
+.entry--fold .entry__title { font-size: clamp(23px, 2.5vw, 30px); line-height: 1.1; letter-spacing: -0.02em; }
+.entry--fold .entry__role { margin-top: 5px; font-size: clamp(15px, 1.5vw, 17px); }
+
+/* Narrow card (side by side, or any card on a small screen): dates drop under the role. */
+.entries--side .entry__head {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "logo heading toggle"
+    "logo dates   dates"
+    "tags tags    tags";
+  row-gap: 6px;
+}
+.entries--side .entry__head > .entry__logo { grid-row: 1 / 3; }
+.entries--side .entry__head > .tags { margin-top: 12px; }
+.entries--side .entry__toggle { align-self: start; }
+
+.entry__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease-out);
+}
+.entry.is-open > .entry__body { grid-template-rows: 1fr; }
+.entry__inner { overflow: hidden; }
+.entry__content {
+  margin: 0 clamp(20px, 2.8vw, 32px);
+  padding: clamp(20px, 2.4vw, 26px) 0 clamp(24px, 2.8vw, 32px);
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.35s var(--ease-std), transform 0.45s var(--ease-out);
+}
+.entry.is-open .entry__content { opacity: 1; transform: none; }
+.entry__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.entry__content > .entry__desc { margin-top: 16px; max-width: 72ch; }
+.entry__content > :first-child { margin-top: 0; }
+.entry__content .contrib { max-width: 80ch; }
+
+@media (max-width: 720px) {
+  .entry__head {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "logo heading toggle"
+      "logo dates   dates"
+      "tags tags    tags";
+    row-gap: 6px;
+    column-gap: 16px;
+  }
+  .entry__head > .entry__logo { grid-row: 1 / 3; width: 52px; height: 52px; padding: 9px; border-radius: 14px; }
+  .entry__head > .tags { margin-top: 12px; }
+  .entry__toggle { align-self: start; }
+}
 
 .contrib { display: grid; gap: 10px; }
 .contrib li {

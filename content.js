@@ -624,6 +624,10 @@ window.PORTFOLIO = {
        - everything else follows under "Previous roles", newest first
      (Set  sort: false  in pages.experience above to keep this order.)
 
+     Each card starts compact: logo, company, role, dates and tags (your
+     skills). Clicking it opens the rest: type, location, description,
+     contributions, people and links.
+
      type:   "Internship" | "Full-time" | "Part-time" | "Contract" | anything
      logo:   image shown in the square tile beside the company name.
              Put the file in media/logos/. Leave it out and the tile
@@ -710,7 +714,8 @@ window.PORTFOLIO = {
     },
     {
       company: "The Global Career Accelerator",
-      // logo: "media/logos/global-career-accelerator.png",   // add the file, then uncomment
+      logo: "media/logos/career-accelerator.png",
+      logoBg: "#262626",
       role: "SQL and Python Trainee",
       type: "Part-time",
       start: "Aug 2025",
@@ -727,7 +732,7 @@ window.PORTFOLIO = {
     },
     {
       company: "ChurchSearch",
-      // logo: "media/logos/churchsearch.png",   // add the file, then uncomment
+      logo: "media/logos/churchsearch.png",
       role: "Web Development Intern",
       type: "Internship",
       start: "Jul 2024",
