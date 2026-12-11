@@ -84,7 +84,7 @@ window.PORTFOLIO = {
       // Labels + one-line blurbs for the three project tabs
       tabs: {
         school: { label: "For School", blurb: "Mock blurb: coursework, labs, and capstone work." },
-        software: { label: "Personal Software", blurb: "Mock blurb: apps, tools, and experiments built on my own time." },
+        software: { label: "Personal Software", blurb: "Apps and tools I designed and built on my own time." },
         embedded: { label: "Personal Embedded", blurb: "Mock blurb: hardware, firmware, and robots built on my own time." },
       },
     },
@@ -669,6 +669,8 @@ window.PORTFOLIO = {
            interval: 3000,             // optional, ms between slides
            aspect: "16/10",            // optional frame shape, e.g. "4/3", "1/1"
            fit: "cover",               // optional: "cover" (crop) or "contain"
+           position: "top",            // optional: which part to keep when cropping
+                                       //   (good for screenshots; default "center")
            slides: [
              { src: "media/board.jpg", alt: "PCB top view", caption: "Rev B board" },
              { src: "media/demo.mp4", caption: "Video slides work too" },
@@ -727,53 +729,98 @@ window.PORTFOLIO = {
 
     software: [
       {
-        name: "Study Planner Web App",
-        start: "Jun 2025",
+        name: "Focus",
+        start: "Apr 2026",
         end: "Present",
         for: "Personal project",
-        description: "Mock description of a personal software project.",
-        contributions: ["Mock contribution: designed the scheduling algorithm.", "Mock contribution: built the full-stack app."],
-        tags: ["Next.js", "TypeScript", "Supabase"],
-        links: [
-          { label: "Live demo", url: "#" },
-          { label: "GitHub", url: "#" },
+        description:
+          "A one-page daily planner that runs in the browser and installs like an app: timers, task lists, daily routines, a calendar, a budget and an email digest, kept in sync across your devices.",
+        contributions: [
+          "Built the web app in plain JavaScript with no framework, as an installable PWA that keeps working offline.",
+          "Wrote the cross-device sync on Firebase, with a three-way merge so edits made on two devices at once are both kept, and fuzz tests that exercise it.",
+          "Added a budget that can read bank balances through Plaid, behind a small Cloudflare Workers relay that keeps the keys secret and stores nothing.",
+          "Set up a morning email digest: a scheduled GitHub Actions job reads Gmail, summarizes it with a small open model running on the runner, and delivers suggested tasks to every device.",
+          "Shipped Focus Overlay, an Electron app for Mac that floats the timers and today's tasks above every window.",
         ],
+        tags: ["JavaScript", "PWA", "Firebase", "Plaid", "Cloudflare Workers", "Electron", "GitHub Actions", "Python"],
+        links: [{ label: "Open Focus", url: "https://homiejhan.github.io/worky/" }],
         people: [],
         slideshows: [
           {
-            title: "Desktop",
+            position: "top",
             slides: [
-              { src: "media/placeholders/slide-2.svg", alt: "Placeholder", caption: "Mock caption" },
-              { src: "media/placeholders/slide-6.svg", alt: "Placeholder", caption: "Mock caption" },
-            ],
-          },
-          {
-            title: "Mobile",
-            slides: [
-              { src: "media/placeholders/slide-3.svg", alt: "Placeholder", caption: "Mock caption" },
-              { src: "media/placeholders/slide-1.svg", alt: "Placeholder", caption: "Mock caption" },
+              { src: "media/projects/focus/home.webp", alt: "Focus home page with timers, alerts and today's tasks", caption: "Home: the day at a glance, with timers down the side" },
+              { src: "media/projects/focus/lists.webp", alt: "Focus task lists grouped by day", caption: "Lists: dated tasks, day by day" },
+              { src: "media/projects/focus/calendar.webp", alt: "Focus week calendar with shifts and study blocks", caption: "Calendar: shifts, study blocks and what they pay" },
+              { src: "media/projects/focus/phones.webp", alt: "Focus on a phone: home, calendar and budget screens", caption: "The same app on a phone: home, calendar and budget" },
             ],
           },
         ],
       },
       {
-        name: "CLI Dev Tool",
-        start: "Mar 2025",
-        end: "Apr 2025",
-        for: "Hackathon",
-        description: "Mock description of a hackathon/personal tool.",
-        contributions: ["Mock contribution: wrote the parser and plugin system."],
-        tags: ["Rust"],
-        people: [{ name: "Riley Chen", role: "Co-builder" }],
+        name: "Slomp",
+        start: "Sep 2026",
+        end: "Present",
+        for: "Personal project",
+        description:
+          "A deal finder for Texas. Pick a city and what you're shopping for, and it lists the deals at nearby stores over the next 7 days, the biggest discounts online, and the sales running at online stores, all read from public sources.",
+        contributions: [
+          "Built the Python pipeline that reads retailers' weekly ads, restaurant promotions and deal-site feeds and turns them into dated, located deals across 13 industries and 1,256 Texas places.",
+          "Designed a serverless version for GitHub Pages: a scheduled job refreshes the data every 6 hours, and every search runs in the visitor's browser.",
+          "Checked accuracy against the original sources with 2,000 live tests over ten rounds, passing 98.4%, and added a regression test for each bug they found.",
+          "Built the search page: keyword search, five tabs of results, sorting, a guided tour, and a shareable card of saved deals.",
+        ],
+        tags: ["Python", "FastAPI", "JavaScript", "GitHub Actions", "GitHub Pages", "pytest"],
+        links: [{ label: "Open Slomp", url: "https://homiejhan.github.io/slomp/" }],
+        people: [],
         slideshows: [
           {
+            slides: [{ src: "media/projects/slomp/logo.webp", alt: "Slomp logo" }],
+          },
+        ],
+      },
+      {
+        name: "TutorAssist",
+        start: "Oct 2026",
+        for: "Personal project",
+        description:
+          "A tutoring-prep assistant that runs on your own computer. Before each session it reads the calendar, the student's record and the tutor's own textbooks, then writes a guided worksheet, a quiz and answer keys as typeset PDFs. Afterwards it grades the quiz and writes homework.",
+        contributions: [
+          "Built the local web app in Python with FastAPI: a schedule, a student roster, each session's documents as tiles, and a chat for requesting changes.",
+          "Used Claude Code as the engine that writes each document, with the tutor's textbooks indexed so topics and worked examples follow the book.",
+          "Typeset the worksheets with LaTeX, with every answer checked twice before it is written down.",
+          "Wrote a one-command installer that sets up Python, Claude Code and LaTeX without an admin password, plus a morning job that preps the day's sessions by itself.",
+        ],
+        tags: ["Python", "FastAPI", "Claude Code", "LaTeX", "PyMuPDF", "SymPy"],
+        links: [{ label: "GitHub", url: "https://github.com/homiejhan/TutorAssist" }],
+        people: [],
+        slideshows: [
+          {
+            position: "top",
             slides: [
-              { src: "media/placeholders/slide-5.svg", alt: "Placeholder", caption: "Mock caption" },
-              { src: "media/placeholders/slide-4.svg", alt: "Placeholder", caption: "Mock caption" },
-              { src: "media/placeholders/slide-6.svg", alt: "Placeholder", caption: "Mock caption" },
+              { src: "media/projects/tutorassist/desk.webp", alt: "TutorAssist with a student selected", caption: "A student's session: documents as tiles, the chat, and a worksheet open for editing" },
+              { src: "media/projects/tutorassist/worksheet.webp", alt: "First page of a guided worksheet on factoring", caption: "The first page of a guided worksheet it wrote" },
             ],
           },
         ],
+      },
+      {
+        name: "Practice Room",
+        start: "Nov 2026",
+        end: "Present",
+        for: "Personal project",
+        description:
+          "A live whiteboard for one-on-one tutoring. The tutor opens a room, the student joins from a link with just a name, and both write on the same board. Claude writes practice questions on request and grades the student's work when the tutor draws a box around it.",
+        contributions: [
+          "Built the shared whiteboard in React and TypeScript: pen, highlighter, eraser, a math keyboard, text labels, live cursors, pictures and PDF pages, with stylus support for tablets.",
+          "Let students join without an account: the server issues a signed guest pass for one room, so a name-only student can write there and nowhere else.",
+          "Designed the grading flow: the boxed region goes to Claude as an image of the handwriting plus the typed math as exact LaTeX, alongside an answer key only the tutor can read.",
+          "Turned each session into a printable worksheet, compiled to PDF with LaTeX, with graphs, geometry figures and tables drawn by a parser and layout of my own.",
+        ],
+        tags: ["TypeScript", "React", "Vite", "Cloudflare Workers", "DeepSpace SDK", "Claude", "LaTeX"],
+        links: [{ label: "Open Practice Room", url: "https://practiceroom.app.space" }],
+        people: [],
+        // No screenshots yet: add a `slideshows` block here once you have some.
       },
     ],
 

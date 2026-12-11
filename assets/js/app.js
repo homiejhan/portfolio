@@ -411,8 +411,10 @@
     var list = arr((DATA.projects || {})[tab]);
     if (!list.length) return empty("Add projects in content.js → projects." + tab);
     return list.map(function (p, i) {
+      var media = slideshows(p.slideshows, p.name);
       return (
-        '<article class="card project reveal">' +
+        // Projects with no visuals use a single text column.
+        '<article class="card project' + (media ? "" : " project--text") + ' reveal">' +
         '<div class="project__info">' +
         '<div class="project__meta"><span class="project__index">' + pad(i + 1) + "</span>" +
         (p.start || p.end ? '<span class="project__dates">' + range(p.start, p.end) + "</span>" : "") + "</div>" +
@@ -424,7 +426,7 @@
         people(p.people, "People involved") +
         links(p.links) +
         "</div>" +
-        slideshows(p.slideshows, p.name) +
+        media +
         "</article>"
       );
     }).join("");

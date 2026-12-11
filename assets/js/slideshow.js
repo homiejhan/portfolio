@@ -49,7 +49,8 @@ window.Slideshow = (function () {
     var label = [ownerLabel, show.title].filter(Boolean).join(" — ") || "Slideshow";
     var style = "--interval:" + interval + "ms;" +
       (show.aspect ? "--aspect:" + esc(String(show.aspect).replace(/:/, "/")) + ";" : "") +
-      (show.fit === "contain" ? "--fit:contain;" : "");
+      (show.fit === "contain" ? "--fit:contain;" : "") +
+      (show.position ? "--pos:" + String(show.position).replace(/[^a-z0-9 %.-]/gi, "") + ";" : "");
 
     var out = '<div class="slideshow" data-interval="' + interval + '" style="' + style + '" ' +
       'role="region" aria-roledescription="carousel" aria-label="' + esc(label) + '">';

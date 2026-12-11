@@ -9,7 +9,7 @@ The accent colour is UT burnt orange (`#BF5700`), and the background is a field 
 - **Type**: one simple sans-serif, Figtree, for headings, body and labels.
   Visitors switch with the sun/moon button in the nav, and the choice is remembered.
 
-The **Education** tab holds real content. Everything still labelled "Mock" is placeholder data: replace it in `content.js`.
+The **Education** tab and the **Personal Software** projects hold real content. Everything still labelled "Mock" is placeholder data: replace it in `content.js`.
 
 ## Preview it locally
 
@@ -49,6 +49,7 @@ slideshows: [
     interval: 3000,        // optional; ms between slides (default 3000)
     aspect: "4/3",         // optional frame shape (default 16/10)
     fit: "contain",        // optional; "cover" crops (default), "contain" letterboxes
+    position: "top",       // optional; which part to keep when cropping (default "center")
     slides: [
       { src: "media/robot-front.jpg", alt: "Robot, front view", caption: "Rev B chassis" },
       { src: "media/balance-test.mp4", caption: "Video slides autoplay muted" },
