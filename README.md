@@ -58,6 +58,7 @@ slideshows: [
     title: "Hardware",     // optional label
     interval: 3000,        // optional; ms between slides (default 3000)
     aspect: "4/3",         // optional frame shape (default 16/10)
+    width: 320,            // optional; caps the width in px and centres it (for portrait video)
     fit: "contain",        // optional; "cover" crops (default), "contain" letterboxes
     position: "top",       // optional; which part to keep when cropping (default "center")
     slides: [

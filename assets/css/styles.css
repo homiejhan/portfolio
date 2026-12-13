@@ -1562,7 +1562,8 @@ a.person:hover { border-color: var(--accent); }
 }
 
 /* ---------- Slideshow ---------- */
-.slideshow { position: relative; }
+/* `width` on a slideshow caps how wide it gets (handy for portrait video); it is then centred. */
+.slideshow { position: relative; width: 100%; max-width: var(--ss-width, none); margin-inline: auto; }
 .slideshow__head {
   display: flex;
   align-items: center;

@@ -765,12 +765,13 @@ window.PORTFOLIO = {
            title: "Hardware",          // optional label above the slideshow
            interval: 3000,             // optional, ms between slides
            aspect: "16/10",            // optional frame shape, e.g. "4/3", "1/1"
+           width: 320,                 // optional: cap the width in px (for portrait video)
            fit: "cover",               // optional: "cover" (crop) or "contain"
            position: "top",            // optional: which part to keep when cropping
                                        //   (good for screenshots; default "center")
            slides: [
              { src: "media/board.jpg", alt: "PCB top view", caption: "Rev B board" },
-             { src: "media/demo.mp4", caption: "Video slides work too" },
+             { src: "media/demo.mp4", poster: "media/demo.jpg", caption: "Video slides work too (they play muted, on a loop)" },
            ],
          },
        ]
@@ -868,6 +869,22 @@ window.PORTFOLIO = {
         tags: ["C", "TM4C123", "ST7735R LCD", "ADC", "Timer interrupts", "KiCad"],
         people: [
           { name: "Lucy", role: "Lab partner" },
+        ],
+        slideshows: [
+          {
+            title: "Demo",
+            aspect: "9/16",   // portrait phone video
+            width: 320,       // keeps the tall frame from filling the whole column
+            slides: [
+              {
+                type: "video",
+                src: "media/projects/alarm/demo.mp4",
+                poster: "media/projects/alarm/demo-poster.webp",
+                alt: "The alarm clock running on a breadboard with its colour LCD",
+                caption: "The menu and digital clock, the alarm going off with the keypad challenge to stop it, then the analog face",
+              },
+            ],
+          },
         ],
       },
       {

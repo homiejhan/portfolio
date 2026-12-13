@@ -53,6 +53,7 @@ window.Slideshow = (function () {
     var label = [ownerLabel, show.title].filter(Boolean).join(" — ") || "Slideshow";
     var style = "--interval:" + interval + "ms;" +
       (show.aspect ? "--aspect:" + esc(String(show.aspect).replace(/:/, "/")) + ";" : "") +
+      (Number(show.width) > 0 ? "--ss-width:" + Number(show.width) + "px;" : "") +
       (show.fit === "contain" ? "--fit:contain;" : "") +
       (show.position ? "--pos:" + String(show.position).replace(/[^a-z0-9 %.-]/gi, "") + ";" : "");
 
@@ -181,7 +182,8 @@ window.Slideshow = (function () {
     var self = this;
     this.track.querySelectorAll("video").forEach(function (v) {
       var slide = v.closest(".slide");
-      var on = (self.n < 2 || slide.classList.contains("is-current")) && !self.flags.offscreen;
+      // With "reduce motion" on, videos wait on their poster; the enlarged view has play controls.
+      var on = (self.n < 2 || slide.classList.contains("is-current")) && !self.flags.offscreen && !reduceMotion.matches;
       if (on) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
     });
   };
@@ -335,7 +337,8 @@ window.Slideshow = (function () {
       var item;
       if (src.tagName === "VIDEO") {
         item = document.createElement("video");
-        item.controls = true; item.autoplay = true; item.muted = true; item.loop = true; item.playsInline = true;
+        item.controls = true; item.autoplay = !reduceMotion.matches; item.muted = true; item.loop = true; item.playsInline = true;
+        if (src.poster) item.poster = src.poster;
       } else {
         item = document.createElement("img");
         item.alt = src.alt || "";
