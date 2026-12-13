@@ -9,7 +9,7 @@ The accent is a green-to-blue gradient (`--accent-grad` in `assets/css/styles.cs
 - **Type**: one simple sans-serif, Figtree, for headings, body and labels.
   Visitors switch with the sun/moon button in the nav, and the choice is remembered.
 
-The **Education** tab and the **Personal Software** projects hold real content. Everything still labelled "Mock" is placeholder data: replace it in `content.js`.
+The **Education** and **Experience** tabs and the **For School** and **Personal Software** projects hold real content, and so does the top of the home page. Everything still labelled "Mock" is placeholder data (the About section, the Personal Embedded projects and Additional Experiences): replace it in `content.js`.
 
 ## Preview it locally
 

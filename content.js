@@ -2,7 +2,7 @@
    PORTFOLIO CONTENT
    ---------------------------------------------------------------------
    This is the only file you need to edit to fill in the site.
-   Education, Experience and the Personal Software projects are real.
+   Education, Experience, and the School and Personal Software projects are real.
    Everything still labelled "Mock" is placeholder
    data so you can see how each section looks.
 
@@ -90,10 +90,10 @@ window.PORTFOLIO = {
     projects: {
       heading: "Projects",
       card: "School, software and embedded builds",
-      intro: "Mock intro: a short line about how you approach building things.",
+      intro: "Senior design, course projects and labs, plus things I build on my own time.",
       // Labels + one-line blurbs for the three project tabs
       tabs: {
-        school: { label: "For School", blurb: "Mock blurb: coursework, labs, and capstone work." },
+        school: { label: "For School", blurb: "Senior design, course projects and labs from my ECE classes." },
         software: { label: "Personal Software", blurb: "Apps and tools I designed and built on my own time." },
         embedded: { label: "Personal Embedded", blurb: "Mock blurb: hardware, firmware, and robots built on my own time." },
       },
@@ -776,50 +776,159 @@ window.PORTFOLIO = {
        ]
      ------------------------------------------------------------------ */
   projects: {
+    /* School projects. Sources for the text:
+         P.O.R.T.A.L.       the team's system design report (Dec 2026) and the browser prototype
+         3D Rasterization   the team's final report and the project repository
+         Alarm clock        the Lab 3 firmware
+         4-mode counter     the Lab 6 report
+         LC-3b labs         the Lab 5 and Lab 6 simulators and the Lab 5 design notes
+       Lab code and lab solutions are deliberately not linked or shown, and the
+       two LC-3b diagrams are original drawings, not the course's figures. */
     school: [
       {
-        name: "Handheld Game Console",
-        start: "Jan 2025",
-        end: "May 2025",
-        for: "ECE 220 — Intro to Embedded Systems",
-        description: "Mock description: what the project is, the goal, and the result.",
+        name: "P.O.R.T.A.L.",
+        start: "Aug 2026",
+        end: "Present",
+        for: "ECE 364D / ECE 464 — Senior Design Project",
+        description:
+          "P.O.R.T.A.L. is an artificial window for rooms that don't have a real one. A camera tracks where your head is, and the display redraws its image for that exact viewpoint, so near objects slide past far ones the way they do through glass. It will have two modes: a virtual 3D scene, and a live two-way video call in which each person's movement slides the other unit's camera along a motorized rail. This is a work in progress: the design is done and the proof of concept works, and the two physical units get built in spring 2027.",
         contributions: [
-          "Mock contribution: wrote the display driver and sprite engine.",
-          "Mock contribution: designed the audio DAC circuit.",
+          "Built the browser proof of concept the team used to test the idea: Three.js with an off-axis projection that follows the viewer's eyes, tracked by MediaPipe from a laptop webcam, plus a mouse mode for checking the geometry without a camera.",
+          "Wrote five test scenes with every object at a known distance behind the glass, and 154 unit tests covering the projection math, the tracking filters and the scenes.",
+          "Worked on the mechanical control firmware during the fall risk-reduction phase, and lead the stepper-motor driver and the first design of the camera slide for the spring build.",
+          "Co-wrote the system design and test plan against targets of 1280×720 at 60 frames per second and a 20 ms response to head movement.",
         ],
-        tags: ["C", "ARM Cortex-M", "SPI", "DAC"],
-        links: [{ label: "GitHub", url: "#" }],
-        people: [{ name: "Chris Park", role: "Lab partner" }],
+        tags: ["Three.js", "MediaPipe", "Computer vision", "Off-axis projection", "Stepper motors", "Jetson AGX Xavier"],
+        people: [
+          { name: "Samuel Tamayo", role: "Project lead, electronics and performance" },
+          { name: "Aaron Cheng", role: "Camera, tracking and enclosure" },
+          { name: "Arsen Iman", role: "Renderer and communication firmware" },
+        ],
         slideshows: [
           {
+            title: "Browser proof of concept",
             slides: [
-              { src: "media/placeholders/slide-1.svg", alt: "Placeholder", caption: "Mock caption for slide one" },
-              { src: "media/placeholders/slide-2.svg", alt: "Placeholder", caption: "Mock caption for slide two" },
-              { src: "media/placeholders/slide-3.svg", alt: "Placeholder", caption: "Mock caption for slide three" },
+              { src: "media/projects/portal/studio.webp", alt: "A tiled room behind the screen with hanging spheres, a pillar and a target", caption: "Studio: the room is drawn from the viewer's position, and the target sits in front of the glass" },
+              { src: "media/projects/portal/aquarium.webp", alt: "An aquarium scene with fish, grass and rocks", caption: "Aquarium: fish, grass and rocks at depths from 1 cm to 60 cm behind the glass" },
+              { src: "media/projects/portal/colonnade.webp", alt: "A long stone colonnade seen through a wall opening", caption: "Colonnade: identical columns every 4 m, running 60 m back" },
+              { src: "media/projects/portal/mountains.webp", alt: "A lake and mountain ranges seen through a window with a plant on the sill", caption: "Mountains: a plant on the sill, a wind chime, then a lake and ranges kilometres away" },
+              { src: "media/projects/portal/space.webp", alt: "Rocks, a satellite and a ringed planet seen through a porthole", caption: "Space: a porthole with rocks, a satellite and a ringed planet behind it" },
+              { src: "media/projects/portal/labels.webp", alt: "The studio scene with distance labels on each object and a readout panel", caption: "Distance labels show how far back each object sits and how much of your head movement it follows" },
             ],
           },
         ],
       },
       {
-        name: "Data Structures Visualizer",
-        start: "Sep 2024",
-        end: "Dec 2024",
-        for: "ECE 210 — Software Design",
-        description: "Mock description of a school software project.",
-        contributions: ["Mock contribution: implemented the rendering pipeline.", "Mock contribution: wrote the test suite."],
-        tags: ["C++", "Qt"],
+        name: "3D Rasterization Engine",
+        start: "Fall 2026",
+        for: "ECE 379K — Multithreaded Programming, Architecture and Tools",
+        description:
+          "Rasty is a 3D rasterization engine built from scratch: it loads a 3D model and draws it as a 2D image, with a camera you can orbit and zoom. It has two renderers that share the same math, one that runs on the CPU and one that runs on the GPU with CUDA. The goal was to show what parallel hardware buys you: draw a million-triangle model at full HD at least 20 times faster on the GPU than on a single CPU thread, with the two images indistinguishable.",
+        contributions: [
+          "Wrote the asset converter that prepares models for the renderers: it reads OBJ and PLY files, splits faces into triangles, merges duplicate vertices, fills in missing normals and writes a binary mesh that loads without parsing any text.",
+          "Designed the binary mesh layout shared by the converter and both renderers.",
+          "Worked on the CPU reference renderer that the GPU version is measured against.",
+          "Wrote the test suites for the converter and the CPU renderer, covering edge coverage with no gaps or overlaps, clipping, depth ordering and back-face culling.",
+        ],
+        tags: ["C++", "CUDA", "Python", "pybind11", "CMake", "GoogleTest"],
+        links: [
+          { label: "GitHub", url: "https://github.com/emouwugirl/3D-Rasterization-" },
+        ],
         people: [
-          { name: "Taylor Nguyen", role: "Teammate" },
-          { name: "Jordan Brooks", role: "Teammate" },
+          { name: "Esther Liu", role: "Math core and renderer interface" },
+          { name: "Arsen Iman", role: "GPU kernels and integration" },
+          { name: "Joy Chen", role: "GUI and GPU pipeline" },
         ],
         slideshows: [
           {
-            title: "Screenshots",
+            title: "The app, stage by stage",
+            aspect: "3/2",
             slides: [
-              { src: "media/placeholders/slide-4.svg", alt: "Placeholder", caption: "Mock caption" },
-              { src: "media/placeholders/slide-5.svg", alt: "Placeholder", caption: "Mock caption" },
+              { src: "media/projects/rasty/settings.png", alt: "Rasty settings page with a model path and CPU or GPU renderer choice", caption: "Start: pick a model file and choose the CPU or GPU renderer" },
+              { src: "media/projects/rasty/scene.png", alt: "A teapot model rendered in the Rasty viewer", caption: "The model opens in the viewer, with the frame time broken down by stage underneath" },
+              { src: "media/projects/rasty/orbit.png", alt: "The teapot seen from a different angle", caption: "Drag to orbit around the model" },
+              { src: "media/projects/rasty/zoom-timing.png", alt: "The teapot zoomed in, with a timing result below", caption: "Scroll to zoom; the timing button measures the current view at 1920×1080" },
+              { src: "media/projects/rasty/single-thread.png", alt: "The same view rendered on a single CPU thread with its timing", caption: "Unticking \"All CPU cores\" gives the single-thread reference the GPU is compared against" },
             ],
           },
+        ],
+      },
+      {
+        name: "Hard-to-Disable Alarm Clock",
+        start: "Feb 2026",
+        for: "ECE 445L — Embedded Systems Design Laboratory",
+        description:
+          "An alarm clock on a TM4C123 microcontroller that you can't silence half asleep. When the alarm goes off, the only way to stop it is to solve a randomly generated multiplication problem on an on-screen keypad. It shows the time on a colour LCD as a digital readout or an analog clock face, and everything is driven with a joystick and one button.",
+        contributions: [
+          "A menu on the LCD for setting the time, setting the alarm and choosing the digital or analog face, navigated with an analog joystick read through the ADC.",
+          "A 1 kHz timer interrupt keeps the time, while all LCD drawing stays in the main loop so the interrupt stays short.",
+          "The analog face is a bitmap with the second, minute and hour hands redrawn once a second.",
+          "The alarm drives a speaker through a MOSFET and keeps sounding until the right answer is entered; a wrong answer clears the entry and the alarm carries on.",
+        ],
+        tags: ["C", "TM4C123", "ST7735R LCD", "ADC", "Timer interrupts", "KiCad"],
+        people: [
+          { name: "Lucy", role: "Lab partner" },
+        ],
+      },
+      {
+        name: "Pipelined LC-3b",
+        start: "Fall 2025",
+        for: "ECE 460N — Computer Architecture (Lab 6)",
+        description:
+          "The goal of this lab was to turn the LC-3b computer into a five-stage pipeline (fetch, decode, execute, memory and store result) in a cycle-level simulator written in C, and to keep programs correct when the instructions in flight depend on each other. The pipeline has no forwarding, so every conflict is solved by making the right stages wait.",
+        contributions: [
+          "Data dependencies: decode compares the registers and condition codes an instruction needs against what the instructions ahead of it are about to write. On a match it holds fetch and decode and sends a bubble (an empty slot) down the pipeline until the value has been written.",
+          "Branches, jumps and traps: these resolve in the memory stage, so fetch stops bringing in new instructions while one is in flight, then loads the PC with the target once it is known.",
+          "Cache misses: a data-cache miss freezes the three stages behind it, and an instruction-cache miss sends a bubble into decode.",
+          "Went beyond the lab and added exceptions: an unknown opcode is caught in decode and an unaligned access in execute, then carried to the memory stage, which discards the younger instructions, saves the PC and status, and jumps through the vector table.",
+        ],
+        tags: ["C", "Computer architecture", "Pipelining", "Hazard handling", "Caches"],
+        slideshows: [
+          {
+            title: "System design",
+            slides: [
+              { src: "media/projects/lc3b/lab6-design.webp", alt: "Diagram of the five pipeline stages and the four situations that make them wait", caption: "The five stages, and how each kind of conflict is handled" },
+            ],
+          },
+        ],
+      },
+      {
+        name: "LC-3b with Virtual Memory, Interrupts and Exceptions",
+        start: "Fall 2025",
+        for: "ECE 460N — Computer Architecture (Lab 5)",
+        description:
+          "The goal of this lab was to give a simulated LC-3b computer what an operating system needs from its hardware: interrupts, exceptions, separate user and supervisor modes, and virtual memory, so that every address a program uses is translated through a page table. I designed the extra hardware, wrote the microcode for it and built it into a cycle-level simulator in C.",
+        contributions: [
+          "Address translation: the five places where the machine touches memory all divert into one shared routine. A new register remembers which state to return to, so the same microcode serves fetches, loads and stores.",
+          "Inside the routine: find the page table entry, check it, mark the page as referenced (and modified, on a write), then build the physical address from the frame number and the page offset.",
+          "Exceptions: an unaligned access is caught before translation starts. Protection violations and page faults are caught while checking the page table entry, with the next-state logic wired so protection always wins when both occur.",
+          "Interrupts and exceptions share one entry sequence: switch to the supervisor stack if coming from user mode, save the status register and PC, and jump through the vector table. A timer interrupt runs a handler that clears every page's referenced bit.",
+          "Kept the new registers off the shared bus so that several can update in the same cycle.",
+        ],
+        tags: ["C", "Computer architecture", "Microcode", "Virtual memory", "Interrupts and exceptions"],
+        slideshows: [
+          {
+            title: "System design",
+            slides: [
+              { src: "media/projects/lc3b/lab5-design.webp", alt: "Diagram of the address translation routine and the shared path for interrupts and exceptions", caption: "My design: one shared translation routine, and one path for every interrupt and exception" },
+            ],
+          },
+        ],
+      },
+      {
+        name: "4-Mode Counter",
+        start: "Apr 2025",
+        for: "ECE 316 — Digital Logic Design",
+        description:
+          "A four-mode counter in Verilog on a Basys 3 FPGA board. It counts in hundredths of a second on the four-digit seven-segment display, between 00.00 and 99.99. The four modes are counting up or down, starting either from the end of the range or from a value set on the board's switches.",
+        contributions: [
+          "Designed the state machine and datapath: four cascaded decimal digit counters with carry and borrow between them, selected by a two-bit mode.",
+          "Wrote the Verilog, including a clock divider for the 10 ms tick, edge detection so one button press starts or stops the count exactly once, and a time-multiplexed driver for the display.",
+          "Wrote the pin constraints and generated the bitstream for the board.",
+        ],
+        tags: ["Verilog", "FPGA", "Basys 3", "Vivado", "State machines"],
+        people: [
+          { name: "Ryan Kehtar-Navaz", role: "Lab partner" },
         ],
       },
     ],
