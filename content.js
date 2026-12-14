@@ -22,6 +22,10 @@ window.PORTFOLIO = {
   site: {
     brand: "Justin Han's Portfolio",   // top-left heading (links home)
     name: "Justin Han",
+    // template: true  shows a "Template" note on that part of the site.
+    // Delete the line once the content there is real.
+    template: true,                     // the contact details below are placeholders
+    contactLine: "Open to full-time roles starting in 2027.",   // line under "Let's build something" in the footer
     email: "hello@example.com",         // shown in footer / contact
     links: [
       { label: "GitHub", url: "https://github.com/" },
@@ -48,17 +52,18 @@ window.PORTFOLIO = {
       { label: "About me", href: "#about" },
     ],
     about: {
+      // Add  template: true,  here to show a "Template" note on this section.
       heading: "A little about me",
       paragraphs: [
-        "Mock paragraph: where you're from, what got you into engineering, and what you're focused on right now.",
-        "Mock paragraph: what you do outside of class (teams, clubs, side projects), and what you're looking for next.",
+        "I'm a senior at UT Austin studying Electrical and Computer Engineering, with a minor in Business Foundations. My coursework runs from computer architecture and embedded systems to signal processing and software.",
+        "Outside class I build things. I'm the engineering half of Periphery, a two-person startup, and my senior design team is building P.O.R.T.A.L., an artificial window that follows your head to show real depth. I'm looking for full-time roles starting in 2027.",
       ],
       // Quick facts shown in the card beside the paragraphs
       facts: [
-        { label: "Based in", value: "City, State" },
+        { label: "Based in", value: "Austin, TX" },
         { label: "Studying", value: "Electrical & Computer Engineering @ UT Austin" },
         { label: "Focus", value: "AI/ML · Systems · Firmware" },
-        { label: "Currently", value: "Mock role at Mock Company" },
+        { label: "Currently", value: "Senior @ UT Austin" },
       ],
     },
   },
@@ -95,10 +100,12 @@ window.PORTFOLIO = {
       tabs: {
         school: { label: "For School", blurb: "Senior design, course projects and labs from my ECE classes." },
         software: { label: "Personal Software", blurb: "Apps and tools I designed and built on my own time." },
-        embedded: { label: "Personal Embedded", blurb: "Mock blurb: hardware, firmware, and robots built on my own time." },
+        // template: true marks the tab as placeholder content; delete it once the projects are real
+        embedded: { label: "Personal Embedded", blurb: "Mock blurb: hardware, firmware, and robots built on my own time.", template: true },
       },
     },
     additional: {
+      template: true,   // still placeholder entries: delete this line once they're real
       heading: "Additional Experiences",
       card: "Teaching, mentorship and more",
       intro: "Mock intro: teaching, mentorship, leadership and anything else that doesn't fit under Experience.",

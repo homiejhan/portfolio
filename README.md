@@ -9,7 +9,7 @@ The accent is a green-to-blue gradient (`--accent-grad` in `assets/css/styles.cs
 - **Type**: one simple sans-serif, Figtree, for headings, body and labels.
   Visitors switch with the sun/moon button in the nav, and the choice is remembered.
 
-The **Education** and **Experience** tabs and the **For School** and **Personal Software** projects hold real content, and so does the top of the home page. Everything still labelled "Mock" is placeholder data (the About section, the Personal Embedded projects and Additional Experiences): replace it in `content.js`.
+The **Education** and **Experience** tabs and the **For School** and **Personal Software** projects hold real content, and so does the home page. Everything still labelled "Mock" is placeholder data (the Personal Embedded projects, Additional Experiences and the footer's contact details): replace it in `content.js`. Those parts show a yellow **Template** note on the site, switched on by `template: true` on `pages.projects.tabs.embedded`, `pages.additional` and `site` (it also works on `home.about`). Delete that line when the content is real, or set it to a sentence of your own to change the note's wording.
 
 ## Preview it locally
 

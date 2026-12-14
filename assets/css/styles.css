@@ -1218,6 +1218,45 @@ button.tag:hover { color: var(--accent); border-color: rgba(var(--accent-rgb), 0
 }
 
 /* ======================================================================
+   TEMPLATE NOTE — marks parts of the site that still hold placeholder
+   content (template: true in content.js). A solid panel, so it reads on
+   any part of the backdrop.
+   ====================================================================== */
+.template-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto clamp(24px, 4vw, 36px);
+  padding: 11px 20px 11px 12px;
+  border-radius: 16px;
+  border: 1px dashed rgba(251, 191, 36, 0.6);
+  background: #1a1608;
+  color: #f3e3b3;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+}
+.template-note__tag {
+  flex: none;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #fbbf24;
+  color: #1f1700;
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+[data-theme="light"] .template-note { background: #fff7df; color: #5f4500; border-color: rgba(180, 120, 0, 0.55); }
+.project-list > .template-note { margin-bottom: 0; }
+.cta .template-note { margin: 26px auto 0; }
+
+/* ======================================================================
    ENTRIES — Experience & Additional Experiences
    ====================================================================== */
 .entries { display: grid; gap: 20px; }

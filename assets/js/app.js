@@ -71,6 +71,17 @@
   /* ------------------------------------------------------------------
      Shared building blocks
      ------------------------------------------------------------------ */
+  /* A visible notice for parts of the site that still hold placeholder content.
+     Set  template: true  (or a sentence of your own) in content.js on a page,
+     a project tab, home.about or site; delete the line once the content is real. */
+  function templateNote(flag, fallback) {
+    if (!flag) return "";
+    return (
+      '<div class="template-note reveal" role="note"><span class="template-note__tag">Template</span>' +
+      "<span>" + esc(typeof flag === "string" ? flag : fallback) + "</span></div>"
+    );
+  }
+
   function pageHead(key, extra) {
     var p = PAGES[key] || {};
     var heading = p.heading || p.eyebrow || key;
@@ -206,6 +217,7 @@
       '<section class="section container" id="about">' +
       '<div class="section-head"><p class="eyebrow reveal">About me</p>' +
       '<h2 class="section-title reveal" style="--d:1">' + esc(about.heading || "About me") + "</h2></div>" +
+      templateNote(about.template, "This section hasn't been filled in yet. The text below is placeholder content.") +
       '<div class="about-grid">' +
       '<div class="about-copy reveal">' + arr(about.paragraphs).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>" +
       (facts ? '<dl class="card facts reveal" style="--d:2">' + facts + "</dl>" : "") +
@@ -459,6 +471,7 @@
     if (!list.length) return head + '<section class="container"><div class="entries">' + empty(o.empty) + "</div></section>";
 
     var out = head;
+    if (page.template) out += '<div class="container">' + templateNote(page.template, "This page hasn't been filled in yet. The entries below are placeholders.") + "</div>";
     if (current.length) {
       out +=
         '<section class="container">' +
@@ -526,7 +539,8 @@
   function projectList(tab) {
     var list = arr((DATA.projects || {})[tab]);
     if (!list.length) return empty("Add projects in content.js → projects." + tab);
-    return list.map(function (p, i) {
+    var note = templateNote((tabConfig()[tab] || {}).template, "This tab hasn't been filled in yet. The projects below are placeholders.");
+    return note + list.map(function (p, i) {
       var media = slideshows(p.slideshows, p.name);
       return (
         // Projects with no visuals use a single text column.
@@ -583,11 +597,13 @@
       '<div class="cta__orbit" aria-hidden="true"><span></span></div>' +
       '<p class="eyebrow">Contact</p>' +
       '<h2 class="section-title" style="margin-top:18px">Let\'s build something<span class="accent-dot">.</span></h2>' +
-      '<p class="section-sub">Open to internships, research, and interesting projects.</p>' +
+      '<p class="section-sub">' + esc(SITE.contactLine || "Open to internships, research, and interesting projects.") + "</p>" +
       '<div class="hero__ctas">' +
       (SITE.email ? '<a class="btn btn--primary" href="mailto:' + esc(SITE.email) + '">Email me ' + ICON.arrow + "</a>" : "") +
       (arr(SITE.links)[0] ? '<a class="btn btn--ghost" href="' + esc(safeUrl(SITE.links[0].url)) + '" target="_blank" rel="noopener">' + esc(SITE.links[0].label) + "</a>" : "") +
-      "</div></div>" +
+      "</div>" +
+      templateNote(SITE.template, "These contact details are placeholders.") +
+      "</div>" +
       '<div class="footer__bottom">' +
       '<a class="footer__brand" href="#/">' + esc(BRAND) + "</a>" +
       '<nav class="footer__links" aria-label="Footer">' + linksHtml + "</nav>" +
