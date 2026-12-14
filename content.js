@@ -26,10 +26,10 @@ window.PORTFOLIO = {
     // Delete the line once the content there is real.
     template: true,                     // the contact details below are placeholders
     contactLine: "Open to full-time roles starting in 2027.",   // line under "Let's build something" in the footer
-    email: "hello@example.com",         // shown in footer / contact
+    email: "justinhan7@utexas.edu",         // shown in footer / contact
     links: [
-      { label: "GitHub", url: "https://github.com/" },
-      { label: "LinkedIn", url: "https://www.linkedin.com/" },
+      { label: "GitHub", url: "https://github.com/homiejhan" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/justinhan7" },
       { label: "Resume", url: "#" },
     ],
     // "dark" (deep-space look) or "light" (clean white look).
