@@ -180,6 +180,20 @@
       return '<div class="fact"><dt class="label">' + esc(f.label) + "</dt><dd>" + esc(f.value) + "</dd></div>";
     }).join("");
 
+    // About sub-sections: a heading, a paragraph or two, and optional pictures.
+    var aboutSections = arr(about.sections).filter(function (x) { return x && (x.title || arr(x.paragraphs).length); });
+    var aboutSectionsHtml = aboutSections.length
+      ? '<div class="about-sections">' + aboutSections.map(function (x, i) {
+          return (
+            '<article class="card about-section reveal" style="--d:' + (i % 2) + '">' +
+            (x.title ? '<h3 class="about-section__title">' + esc(x.title) + "</h3>" : "") +
+            arr(x.paragraphs).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
+            (arr(x.slideshows).length ? '<div class="about-section__media">' + slideshows(x.slideshows, x.title) + "</div>" : "") +
+            "</article>"
+          );
+        }).join("") + "</div>"
+      : "";
+
     var projects = DATA.projects || {};
     var projectCount = PROJECT_TABS.reduce(function (n, k) { return n + arr(projects[k]).length; }, 0);
     var edu = DATA.education || {};
@@ -221,7 +235,9 @@
       '<div class="about-grid">' +
       '<div class="about-copy reveal">' + arr(about.paragraphs).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>" +
       (facts ? '<dl class="card facts reveal" style="--d:2">' + facts + "</dl>" : "") +
-      "</div></section>" +
+      "</div>" +
+      aboutSectionsHtml +
+      "</section>" +
 
       '<section class="section section--tight container">' +
       '<div class="section-head"><p class="eyebrow reveal">Explore</p>' +

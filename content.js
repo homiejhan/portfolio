@@ -54,9 +54,10 @@ window.PORTFOLIO = {
     about: {
       // Add  template: true,  here to show a "Template" note on this section.
       heading: "A little about me",
+      // Shown beside the quick facts
       paragraphs: [
         "I'm a senior at UT Austin studying Electrical and Computer Engineering, with a minor in Business Foundations. My coursework runs from computer architecture and embedded systems to signal processing and software.",
-        "Outside class I build things. I'm the engineering half of Periphery, a two-person startup, and my senior design team is building P.O.R.T.A.L., an artificial window that follows your head to show real depth. I'm looking for full-time roles starting in 2027.",
+        "Right now I'm the engineering half of Periphery, a two-person startup, and my senior design team is building P.O.R.T.A.L., an artificial window that follows your head to show real depth. I'm looking for full-time roles starting in 2027.",
       ],
       // Quick facts shown in the card beside the paragraphs
       facts: [
@@ -64,6 +65,37 @@ window.PORTFOLIO = {
         { label: "Studying", value: "Electrical & Computer Engineering @ UT Austin" },
         { label: "Focus", value: "AI/ML · Systems · Firmware" },
         { label: "Currently", value: "Senior @ UT Austin" },
+      ],
+      /* Sections shown as cards under the intro, two across.
+         Each one:  { title, paragraphs: ["...", "..."] }
+         To add pictures to a section, give it slideshows, written the same
+         way as on a project:
+           slideshows: [{ slides: [{ src: "media/about/hiking.jpg", caption: "..." }] }]  */
+      sections: [
+        {
+          title: "Building and learning",
+          paragraphs: [
+            "On the technical side, what I enjoy most is working on personal projects. I really value learning, so I make time to pick up new skills. The projects I've finished are on the Projects page.",
+          ],
+        },
+        {
+          title: "Outside of engineering",
+          paragraphs: [
+            "I play sports and I play music, mostly guitar, piano and drums. I like exploring new places, whether that's a café, a restaurant, a study spot or somewhere local I haven't been yet. I also love to travel, usually to big cities or national parks, and I've made it to nine parks so far.",
+          ],
+        },
+        {
+          title: "Faith and community",
+          paragraphs: [
+            "I'm very involved in my local church community, taking part in fellowship and in activities for spiritual growth. My current ministry is Lifeway ATX at Austin Korean Presbyterian Church.",
+          ],
+        },
+        {
+          title: "Teaching and mentoring",
+          paragraphs: [
+            "I enjoy teaching and mentoring, and helping people work through problems. I tutor as a side job, and I volunteer as a Bible study teacher and leader for our campus ministry.",
+          ],
+        },
       ],
     },
   },
