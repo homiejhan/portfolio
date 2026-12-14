@@ -24,12 +24,11 @@ window.PORTFOLIO = {
     name: "Justin Han",
     // template: true  shows a "Template" note on that part of the site.
     // Delete the line once the content there is real.
-    template: true,                     // the contact details below are placeholders
     contactLine: "Open to full-time roles starting in 2027.",   // line under "Let's build something" in the footer
     email: "justinhan7@utexas.edu",         // shown in footer / contact
     links: [
       { label: "GitHub", url: "https://github.com/homiejhan" },
-      { label: "LinkedIn", url: "https://www.linkedin.com/justinhan7" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/justinhan7/" },
       { label: "Resume", url: "#" },
     ],
     // "dark" (deep-space look) or "light" (clean white look).
@@ -137,10 +136,9 @@ window.PORTFOLIO = {
       },
     },
     additional: {
-      template: true,   // still placeholder entries: delete this line once they're real
       heading: "Additional Experiences",
       card: "Teaching, mentorship and more",
-      intro: "Mock intro: teaching, mentorship, leadership and anything else that doesn't fit under Experience.",
+      intro: "Teaching, tutoring, mentoring and volunteering, plus an ambassador role. Current roles come first, then everything else from newest to oldest.",
     },
   },
 
@@ -1179,34 +1177,98 @@ window.PORTFOLIO = {
      links. With no logo the tile shows the organization's initials.
      ------------------------------------------------------------------ */
   additional: [
+    /* Sources: the resume, and the notes sent with it. LinkedIn needs a
+       sign-in to read, so entries marked CONFIRM are missing details that
+       only it (or you) can fill in. */
     {
-      organization: "Example State University — ECE Department",
-      role: "Undergraduate Teaching Assistant",
-      start: "Aug 2025",
+      organization: "Autodesk",
+      logo: "media/logos/autodesk.svg",
+      role: "Design and Make Ambassador",
+      type: "Part-time",
+      start: "Jun 2025",
       end: "Present",
-      description: "Mock description: the course, how many students, and what the role involves.",
+      location: "Austin, TX",
+      description:
+        "Student ambassador for Autodesk at UT Austin, introducing other students to Autodesk Fusion and CAD through workshops, demos and outreach.",
       contributions: [
-        "Mock contribution: ran weekly lab sections for N students.",
-        "Mock contribution: wrote new debugging guides for the lab manual.",
+        "Led workshops and campus outreach events promoting Autodesk Fusion and CAD tools.",
+        "Grew Autodesk Fusion adoption on campus by about 100 new student downloads in one semester.",
+        "Represented Autodesk at tabling events, technical demos and peer training sessions.",
       ],
-      tags: ["Mock skill", "Teaching"],
-      people: [
-        { name: "Dr. Example", role: "Professor" },
-        { name: "Jamie Fox", role: "Co-TA" },
-      ],
+      tags: ["Autodesk Fusion", "CAD", "Workshops", "Outreach"],
     },
     {
-      organization: "Mock Robotics Outreach",
-      role: "Mentor",
-      start: "Sep 2024",
-      end: "May 2025",
-      description: "Mock description of a mentorship / outreach program.",
+      organization: "Superprof",
+      role: "Private Math Tutor",
+      type: "Part-time",
+      start: "Dec 2024",
+      end: "Present",
+      location: "Remote",
+      description:
+        "One-on-one math tutoring through Superprof, mostly calculus and higher-level math.",
       contributions: [
-        "Mock contribution: mentored a team of N high-school students through a competition season.",
-        "Mock contribution: built a beginner curriculum for microcontrollers.",
+        "Tutor 7 students right now, and more than 15 in total.",
+        "Every one of my past students finished with an A- or higher.",
+        "Earned Superprof's Tutor Ranking status from my results and student reviews.",
       ],
-      tags: ["Mock skill", "Mentorship"],
-      people: [{ name: "Avery Johnson", role: "Program lead" }],
+      tags: ["Calculus", "Math tutoring", "One-on-one teaching"],
+    },
+    {
+      // CONFIRM: the ministry's name. The resume lists it as "Campus Ministry".
+      organization: "Campus Ministry",
+      role: "Small Group Leader and Prayer Ministry Leader",
+      type: "Volunteer",
+      start: "Aug 2025",
+      end: "Present",
+      location: "Austin, TX",
+      description:
+        "Leadership roles in my college ministry: I lead a small group and help lead its prayer ministry.",
+      contributions: [
+        "Lead a small group of about 10 students.",
+        "Organize monthly praise and prayer nights for about 150 students.",
+      ],
+      tags: ["Leadership", "Small groups", "Event planning"],
+    },
+    {
+      // CONFIRM: which church's youth group, and the start date. The resume
+      // lists "Youth Group Mentor" under Campus Ministry, from Aug 2025.
+      organization: "Youth Group",
+      role: "Bible Study Teacher and Mentor",
+      type: "Volunteer",
+      start: "Aug 2025",
+      end: "Present",
+      location: "Austin, TX",
+      description:
+        "I teach Bible study for our church's youth group and mentor high school students.",
+      contributions: [
+        "Teach Bible study for the youth group.",
+        "Mentored a praise team of 25 high school students.",
+      ],
+      tags: ["Teaching", "Mentorship"],
+    },
+    {
+      organization: "Kodely",
+      role: "STEM Instructor (Physics)",
+      type: "Part-time",
+      start: "Feb 2026",
+      end: "Mar 2026",
+      location: "Round Rock, TX",
+      description:
+        "Taught an after-school physics club for about 10 students, twice a week.",
+      contributions: [
+        "Prepared and led hands-on physics experiments for each session.",
+        "Kept parents up to date on what their students were learning.",
+      ],
+      tags: ["Physics", "STEM education", "Hands-on experiments"],
+    },
+    {
+      // CONFIRM: dates, subjects and anything else worth listing.
+      organization: "Varsity Tutors",
+      role: "Tutor",
+      type: "Part-time",
+      description:
+        "One-on-one tutoring through the Varsity Tutors platform.",
+      tags: ["Tutoring"],
     },
   ],
 };
