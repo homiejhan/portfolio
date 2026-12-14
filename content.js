@@ -93,7 +93,7 @@ window.PORTFOLIO = {
         {
           title: "Teaching and mentoring",
           paragraphs: [
-            "I enjoy teaching and mentoring, and helping people work through problems. I tutor as a side job, and I volunteer as a Bible study teacher and leader for our campus ministry.",
+            "I enjoy teaching and mentoring, and helping people work through problems. I tutor as a side job, and I volunteer as a Bible study teacher for our youth group and leader for our campus ministry.",
           ],
         },
       ],
