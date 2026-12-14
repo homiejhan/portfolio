@@ -720,23 +720,6 @@ window.PORTFOLIO = {
       tags: ["AI evaluation", "Digital logic", "Embedded systems", "Circuit analysis", "Signal processing"],
     },
     {
-      company: "Autodesk",
-      logo: "media/logos/autodesk.svg",
-      role: "Design and Make Ambassador",
-      type: "Part-time",
-      start: "Jun 2025",
-      end: "Present",
-      location: "Austin, TX",
-      description:
-        "Student ambassador for Autodesk at UT Austin, introducing other students to Autodesk Fusion and CAD through workshops, demos and outreach.",
-      contributions: [
-        "Led workshops and campus outreach events promoting Autodesk Fusion and CAD tools.",
-        "Grew Autodesk Fusion adoption on campus by about 100 new student downloads in one semester.",
-        "Represented Autodesk at tabling events, technical demos and peer training sessions.",
-      ],
-      tags: ["Autodesk Fusion", "CAD", "Workshops", "Outreach"],
-    },
-    {
       company: "SailPoint",
       logo: "media/logos/sailpoint.png",
       role: "Growth Strategy Intern",
