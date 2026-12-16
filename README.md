@@ -29,7 +29,7 @@ Then open http://localhost:8000.
 
 | Tab | Where in `content.js` | Fields |
 | --- | --- | --- |
-| Home / About | `home` | `badge`, `headline` (lines), `intro`, `ctas`, `about.paragraphs`, `about.facts`, `about.sections` (cards under the intro, each `{ title, paragraphs, slideshows }`) |
+| Home / About | `home` | `badge`, `headline` (lines), `intro`, `ctas`, `about.paragraphs`, `about.facts`, `about.slideshows` (photos under the intro), `about.sections` (cards under the photos, each `{ title, paragraphs, slideshows }`) |
 | Page headings | `pages` | `heading` and `intro` per tab, an optional `eyebrow` (small label above the heading) and `card` (the line under the tab's name on the home page); `pages.projects.tabs` holds the three tab labels and blurbs |
 | Education | `education.schools`, `education.semesters` | summary card (`name`, `degree`, `minor`, `stats`, `summary`, `highlights`) plus one entry per semester (`term`, `label`, `hours`, `summary`, `courses`, optional `gpa`, `inProgress`). Each course is `{ code, name, hours, note, domains, description, skills }`; clicking it opens the description and skills. `education.domains` sets the filter chips above the timeline, and a course can sit in more than one domain |
 | Experience | `experience[]` | `company`, `logo`, `logoBg`, `role`, `type` (Internship / Full-time / Part-time / Contract / Volunteer), `start`, `end`, `location`, `description`, `contributions`, `tags`, `people`, `links` |
@@ -63,6 +63,7 @@ slideshows: [
     position: "top",       // optional; which part to keep when cropping (default "center")
     slides: [
       { src: "media/robot-front.jpg", alt: "Robot, front view", caption: "Rev B chassis" },
+      { src: "media/team.jpg", position: "center 90%", caption: "A tall photo in a wide frame: position picks the part to keep" },
       { src: "media/balance-test.mp4", caption: "Video slides autoplay muted" },
     ],
   },

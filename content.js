@@ -65,6 +65,23 @@ window.PORTFOLIO = {
         { label: "Focus", value: "AI/ML · Systems · Firmware" },
         { label: "Currently", value: "Senior @ UT Austin" },
       ],
+      // Photos shown under the intro, before the sections.
+      // position (optional, per slide) picks which part of a photo to keep
+      // when the frame crops it, e.g. "center 90%" keeps the bottom.
+      slideshows: [
+        {
+          title: "Snapshots",
+          aspect: "4/3",
+          width: 820,
+          slides: [
+            { src: "media/about/basketball.webp", position: "center 94%", alt: "A group of friends in a gym holding a basketball", caption: "Basketball with friends" },
+            { src: "media/about/austin-marathon.webp", alt: "Two runners biting their finisher medals after the Austin Marathon", caption: "After the 2026 Austin Marathon" },
+            { src: "media/about/zion.webp", alt: "Three hikers above a deep red-rock canyon", caption: "Zion National Park, Utah" },
+            { src: "media/about/black-canyon.webp", alt: "A selfie on a rocky ledge above a steep canyon and river", caption: "Black Canyon of the Gunnison National Park, Colorado" },
+            { src: "media/about/youth-group.webp", alt: "A selfie with youth group students sitting in a circle", caption: "With students from my youth group" },
+          ],
+        },
+      ],
       /* Sections shown as cards under the intro, two across.
          Each one:  { title, paragraphs: ["...", "..."] }
          To add pictures to a section, give it slideshows, written the same

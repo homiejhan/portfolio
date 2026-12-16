@@ -236,6 +236,7 @@
       '<div class="about-copy reveal">' + arr(about.paragraphs).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>" +
       (facts ? '<dl class="card facts reveal" style="--d:2">' + facts + "</dl>" : "") +
       "</div>" +
+      (arr(about.slideshows).length ? '<div class="about-photos reveal">' + slideshows(about.slideshows, about.heading || "About me") + "</div>" : "") +
       aboutSectionsHtml +
       "</section>" +
 
@@ -855,6 +856,7 @@
     ".section-title", ".section-sub", ".about-copy p", ".subhead",
     ".filter > .label", ".filter__chips", ".filter__status",
     ".footer__bottom", ".empty", ".lost .btn",
+    ".about-photos .slideshow__head", ".about-photos .slideshow__foot",
   ].join(",");
   var toneUnits = [];
   var toneLine = 0.5;
