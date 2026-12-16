@@ -718,6 +718,9 @@ main:focus { outline: none; }
 .fact dt { padding-top: 3px; }
 .fact dd { margin: 0; font-weight: 500; }
 
+/* Photos under the About intro */
+.about-photos { margin-top: clamp(36px, 5vw, 60px); }
+
 /* About sub-sections: a card each, two across */
 .about-sections {
   display: grid;

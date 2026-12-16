@@ -40,7 +40,9 @@ window.Slideshow = (function () {
         (slide.poster ? ' poster="' + esc(slide.poster) + '"' : "") +
         (alt ? ' aria-label="' + alt + '"' : "") + "></video>";
     }
-    return '<img src="' + src + '" alt="' + alt + '" loading="lazy" decoding="async" draggable="false" />';
+    // Optional per-slide `position`: which part of the picture to keep when the frame crops it.
+    var pos = slide.position ? ' style="--pos:' + String(slide.position).replace(/[^a-z0-9 %.-]/gi, "") + '"' : "";
+    return '<img src="' + src + '" alt="' + alt + '"' + pos + ' loading="lazy" decoding="async" draggable="false" />';
   }
 
   /** Build the markup for one slideshow definition from content.js */
