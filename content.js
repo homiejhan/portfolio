@@ -1213,12 +1213,11 @@ window.PORTFOLIO = {
       tags: ["Leadership", "Small groups", "Event planning"],
     },
     {
-      // CONFIRM: the start date. The resume lists "Youth Group Mentor" from Aug 2025.
       organization: "Austin Korean Presbyterian Church",
       initials: "AKPC",
       role: "Youth Group Bible Study Teacher and Mentor",
       type: "Volunteer",
-      start: "Aug 2025",
+      start: "Sep 2025",
       end: "Present",
       location: "Austin, TX",
       description:
