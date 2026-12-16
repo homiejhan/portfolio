@@ -419,7 +419,10 @@
   }
   // Square logo tile. With no `logo` it shows the name's initials instead.
   function logoTile(e, name) {
-    if (!e.logo) return '<span class="entry__logo entry__logo--mono" aria-hidden="true">' + esc(monogram(name)) + "</span>";
+    if (!e.logo) {
+      var letters = String(e.initials || monogram(name)).slice(0, 4);
+      return '<span class="entry__logo entry__logo--mono' + (letters.length > 3 ? " entry__logo--long" : "") + '" aria-hidden="true">' + esc(letters) + "</span>";
+    }
     var bg = /^[#a-z0-9(),.%\s-]+$/i.test(e.logoBg || "") ? ' style="--logo-bg:' + esc(e.logoBg) + '"' : "";
     var src = /^\s*(javascript|vbscript):/i.test(e.logo) ? "" : String(e.logo);   // image paths and data: images are fine
     return '<span class="entry__logo"' + bg + '><img src="' + esc(src) + '" alt="' + esc(name) + ' logo" loading="lazy" decoding="async" /></span>';

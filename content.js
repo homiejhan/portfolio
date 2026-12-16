@@ -672,7 +672,8 @@ window.PORTFOLIO = {
      type:   "Internship" | "Full-time" | "Part-time" | "Contract" | anything
      logo:   image shown in the square tile beside the company name.
              Put the file in media/logos/. Leave it out and the tile
-             shows the company's initials instead.
+             shows the company's initials instead (set  initials: "AKPC"
+             to choose them yourself).
      logoBg: tile colour behind the logo (default white)
      links:  [{ label, url }]  buttons at the bottom of the card
      people: [{ name, role, url }]
@@ -1197,15 +1198,14 @@ window.PORTFOLIO = {
       tags: ["Calculus", "Math tutoring", "One-on-one teaching"],
     },
     {
-      // CONFIRM: the ministry's name. The resume lists it as "Campus Ministry".
-      organization: "Campus Ministry",
+      organization: "Lifeway ATX",
       role: "Small Group Leader and Prayer Ministry Leader",
       type: "Volunteer",
       start: "Aug 2025",
       end: "Present",
       location: "Austin, TX",
       description:
-        "Leadership roles in my college ministry: I lead a small group and help lead its prayer ministry.",
+        "Leadership roles in Lifeway ATX, the college ministry at Austin Korean Presbyterian Church: I lead a small group and help lead its prayer ministry.",
       contributions: [
         "Lead a small group of about 10 students.",
         "Organize monthly praise and prayer nights for about 150 students.",
@@ -1213,16 +1213,16 @@ window.PORTFOLIO = {
       tags: ["Leadership", "Small groups", "Event planning"],
     },
     {
-      // CONFIRM: which church's youth group, and the start date. The resume
-      // lists "Youth Group Mentor" under Campus Ministry, from Aug 2025.
-      organization: "Youth Group",
-      role: "Bible Study Teacher and Mentor",
+      // CONFIRM: the start date. The resume lists "Youth Group Mentor" from Aug 2025.
+      organization: "Austin Korean Presbyterian Church",
+      initials: "AKPC",
+      role: "Youth Group Bible Study Teacher and Mentor",
       type: "Volunteer",
       start: "Aug 2025",
       end: "Present",
       location: "Austin, TX",
       description:
-        "I teach Bible study for our church's youth group and mentor high school students.",
+        "I teach Bible study for the youth group at Austin Korean Presbyterian Church and mentor high school students.",
       contributions: [
         "Teach Bible study for the youth group.",
         "Mentored a praise team of 25 high school students.",
