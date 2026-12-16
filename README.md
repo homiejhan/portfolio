@@ -9,7 +9,7 @@ The accent is a green-to-blue gradient (`--accent-grad` in `assets/css/styles.cs
 - **Type**: one simple sans-serif, Figtree, for headings, body and labels.
   Visitors switch with the sun/moon button in the nav, and the choice is remembered.
 
-The **Education**, **Experience** and **Additional Experiences** tabs, the **For School** and **Personal Software** projects, and the home page hold real content. Everything still labelled "Mock" is placeholder data (only the Personal Embedded projects now): replace it in `content.js`. That tab shows a yellow **Template** note on the site, switched on by `template: true` on `pages.projects.tabs.embedded`. The same flag works on `pages.additional`, `home.about` and `site` (the footer's contact details). Delete that line when the content is real, or set it to a sentence of your own to change the note's wording.
+The **Education**, **Experience** and **Additional Experiences** tabs, the **For School** and **Personal Software** projects, and the home page hold real content. The **Personal Embedded** tab is hidden for now with `hidden: true` in `pages.projects.tabs.embedded`, which takes it out of the tab bar, the menus, the project count and its address (`#/projects/embedded` falls back to For School). Delete that line to bring it back; the tab as it was, with its placeholder projects, is kept on the `embedded-projects-preview` branch. Its projects are still placeholder data, marked with `template: true`, which shows a yellow **Template** note; the same flag works on `pages.additional`, `home.about` and `site` (the footer's contact details). Delete that line when the content is real, or set it to a sentence of your own to change the note's wording.
 
 ## Preview it locally
 

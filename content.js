@@ -125,14 +125,17 @@ window.PORTFOLIO = {
     },
     projects: {
       heading: "Projects",
-      card: "School, software and embedded builds",
+      card: "School projects and personal software",   // was "School, software and embedded builds"
       intro: "Senior design, course projects and labs, plus things I build on my own time.",
       // Labels + one-line blurbs for the three project tabs
       tabs: {
         school: { label: "For School", blurb: "Senior design, course projects and labs from my ECE classes." },
         software: { label: "Personal Software", blurb: "Apps and tools I designed and built on my own time." },
+        // hidden: true takes the tab off the site (tab bar, menus, project count
+        // and its address). Delete it to bring the tab back. The tab as it was is
+        // kept on the embedded-projects-preview branch.
         // template: true marks the tab as placeholder content; delete it once the projects are real
-        embedded: { label: "Personal Embedded", blurb: "Mock blurb: hardware, firmware, and robots built on my own time.", template: true },
+        embedded: { label: "Personal Embedded", blurb: "Mock blurb: hardware, firmware, and robots built on my own time.", template: true, hidden: true },
       },
     },
     additional: {

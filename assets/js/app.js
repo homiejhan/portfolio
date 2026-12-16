@@ -28,6 +28,13 @@
 
   var PROJECT_TABS = ["school", "software", "embedded"];
   var DEFAULT_TAB_LABELS = { school: "For School", software: "Personal Software", embedded: "Personal Embedded" };
+  // Tabs shown on the site: a tab with  hidden: true  in content.js
+  // (pages.projects.tabs) is left out of the tab bar, the menus, the
+  // project count and the routes.
+  function shownTabs() {
+    var cfg = ((window.PORTFOLIO || {}).pages || {}).projects || {};
+    return PROJECT_TABS.filter(function (k) { return !((cfg.tabs || {})[k] || {}).hidden; });
+  }
 
   /* ------------------------------------------------------------------
      Small helpers
@@ -195,7 +202,7 @@
       : "";
 
     var projects = DATA.projects || {};
-    var projectCount = PROJECT_TABS.reduce(function (n, k) { return n + arr(projects[k]).length; }, 0);
+    var projectCount = shownTabs().reduce(function (n, k) { return n + arr(projects[k]).length; }, 0);
     var edu = DATA.education || {};
     // Line under each card title: pages.<tab>.card, else the page heading when
     // it differs from the title, else a default.
@@ -544,7 +551,7 @@
     var projects = DATA.projects || {};
     return (
       '<nav class="tabs reveal" style="--d:4" aria-label="Project categories"><span class="tabs__thumb" aria-hidden="true"></span>' +
-      PROJECT_TABS.map(function (k) {
+      shownTabs().map(function (k) {
         var label = (cfg[k] && cfg[k].label) || DEFAULT_TAB_LABELS[k];
         return '<a class="tab' + (k === active ? " is-active" : "") + '" href="#/projects/' + k + '" data-tab="' + k + '"' +
           (k === active ? ' aria-current="page"' : "") + ">" + esc(label) +
@@ -640,8 +647,10 @@
     var page = parts[0] || "home";
     if (page === "about") return { page: "home", anchor: "about" };
     if (page === "projects") {
-      var tab = PROJECT_TABS.indexOf(parts[1]) >= 0 ? parts[1] : "school";
-      return { page: "projects", tab: tab };
+      var tabs = shownTabs();
+      var tab = tabs.indexOf(parts[1]) >= 0 ? parts[1] : tabs[0];
+      // A hidden or unknown tab falls back to the first tab, and the address follows.
+      return { page: "projects", tab: tab, fixHash: parts[1] !== undefined && parts[1] !== tab };
     }
     if (page === "additional-experiences" || page === "additional" || page === "teaching") return { page: "additional" };
     if (["home", "education", "experience"].indexOf(page) >= 0) return { page: page };
@@ -659,6 +668,7 @@
     if (hash && hash.indexOf("#/") !== 0 && !firstRender) return;
 
     var r = parse(hash.indexOf("#/") === 0 ? hash : "");
+    if (r.fixHash && history.replaceState) history.replaceState(null, "", "#/projects/" + r.tab);
     closeMenu();
     closeDropdown();
 
@@ -1188,6 +1198,10 @@
      BOOT
      ------------------------------------------------------------------ */
   document.querySelectorAll("[data-brand]").forEach(function (el) { el.textContent = BRAND; });
+  // Drop menu links to hidden project tabs.
+  document.querySelectorAll("[data-subnav]").forEach(function (a) {
+    if (shownTabs().indexOf(a.getAttribute("data-subnav")) < 0) a.remove();
+  });
   var themeBtn = document.querySelector("[data-theme-toggle]");
   if (themeBtn) {
     themeBtn.setAttribute("aria-label",
