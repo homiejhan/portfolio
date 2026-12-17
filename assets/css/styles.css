@@ -718,8 +718,9 @@ main:focus { outline: none; }
 .fact dt { padding-top: 3px; }
 .fact dd { margin: 0; font-weight: 500; }
 
-/* Photos under the About intro */
-.about-photos { margin-top: clamp(36px, 5vw, 60px); }
+/* About intro with photos: facts above the paragraphs on the left, photos on the right */
+.about-grid--photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.about-main { display: grid; gap: clamp(26px, 3.5vw, 36px); }
 
 /* About sub-sections: a card each, two across */
 .about-sections {
@@ -792,6 +793,9 @@ main:focus { outline: none; }
 
 @media (max-width: 980px) {
   .explore-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .about-grid--photos { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .about-grid { grid-template-columns: 1fr; }
