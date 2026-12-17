@@ -166,6 +166,21 @@
   /* ------------------------------------------------------------------
      HOME
      ------------------------------------------------------------------ */
+  /* About intro. With photos: the quick facts and the paragraphs stack on the
+     left and the photos sit on the right. Without photos: paragraphs on the
+     left, facts on the right. */
+  function aboutIntro(about, facts) {
+    var copy = '<div class="about-copy reveal">' + arr(about.paragraphs).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>";
+    var factsHtml = facts ? '<dl class="card facts reveal" style="--d:1">' + facts + "</dl>" : "";
+    if (!arr(about.slideshows).length) return '<div class="about-grid">' + copy + factsHtml + "</div>";
+    return (
+      '<div class="about-grid about-grid--photos">' +
+      '<div class="about-main">' + factsHtml + copy + "</div>" +
+      '<div class="about-photos reveal" style="--d:2">' + slideshows(about.slideshows, about.heading || "About me") + "</div>" +
+      "</div>"
+    );
+  }
+
   function viewHome() {
     var home = DATA.home || {};
     var about = home.about || {};
@@ -239,11 +254,7 @@
       '<div class="section-head"><p class="eyebrow reveal">About me</p>' +
       '<h2 class="section-title reveal" style="--d:1">' + esc(about.heading || "About me") + "</h2></div>" +
       templateNote(about.template, "This section hasn't been filled in yet. The text below is placeholder content.") +
-      '<div class="about-grid">' +
-      '<div class="about-copy reveal">' + arr(about.paragraphs).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>" +
-      (facts ? '<dl class="card facts reveal" style="--d:2">' + facts + "</dl>" : "") +
-      "</div>" +
-      (arr(about.slideshows).length ? '<div class="about-photos reveal">' + slideshows(about.slideshows, about.heading || "About me") + "</div>" : "") +
+      aboutIntro(about, facts) +
       aboutSectionsHtml +
       "</section>" +
 
