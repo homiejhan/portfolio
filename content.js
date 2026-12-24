@@ -206,8 +206,8 @@ window.PORTFOLIO = {
         start: "Aug 2023",
         end: "Present",
         stats: [
-          { label: "GPA", value: "3.72" },
-          { label: "UT credit hours completed", value: "115" },
+          { label: "GPA", value: "3.73" },
+          { label: "UT credit hours completed", value: "125" },
           { label: "Classification", value: "Senior" },
         ],
         summary:
@@ -596,7 +596,6 @@ window.PORTFOLIO = {
         term: "Fall 2026",
         label: "Year 4",
         hours: 10,
-        inProgress: true,
         summary:
           "Senior year: engineering design, wireless communications and multithreaded programming, plus an audited graduate course on building LLM applications.",
         courses: [
