@@ -56,7 +56,7 @@ window.PORTFOLIO = {
       // Shown beside the quick facts
       paragraphs: [
         "I'm a senior at UT Austin studying Electrical and Computer Engineering, with a minor in Business Foundations. My coursework runs from computer architecture and embedded systems to signal processing and software.",
-        "Right now I'm the engineering half of Periphery, a two-person startup, and my senior design team is building P.O.R.T.A.L., an artificial window that follows your head to show real depth. I'm looking for full-time roles starting in 2027.",
+        "Most recently I was the engineering half of Periphery, a two-person startup. Right now my senior design team is building P.O.R.T.A.L., an artificial window that follows your head to show real depth, and I'm looking for full-time roles starting in 2027.",
       ],
       // Quick facts shown in the card beside the paragraphs
       facts: [
@@ -131,7 +131,7 @@ window.PORTFOLIO = {
     experience: {
       heading: "Experience",
       card: "Roles and impact",
-      intro: "Startup work, internships and part-time roles. Current roles come first, then everything else from newest to oldest.",
+      intro: "Startup work, internships and part-time roles, newest first.",
       // Buttons under the intro
       links: [
         { label: "LinkedIn", url: "https://www.linkedin.com/in/justinhan7/" },
@@ -702,12 +702,12 @@ window.PORTFOLIO = {
       role: "Backend Developer / Market Analyzer",
       type: "Part-time",
       start: "Oct 2026",
-      end: "Present",
+      end: "Dec 2026",
       description:
-        "Periphery is a two-person startup. Describe a change to your product in one sentence and it reads the code and history, walks every kind of user through the change, and shows where it breaks before anything is built. I'm the engineering half.",
+        "Periphery is a two-person startup. Describe a change to your product in one sentence and it reads the code and history, walks every kind of user through the change, and shows where it breaks before anything is built. I was the engineering half.",
       contributions: [
-        "Building a change-impact tool that checks feature plans and pull requests against a product's code, history and past decisions, then replays realistic user states to catch regressions before merge.",
-        "Own the backend: Next.js and TypeScript API routes, role-based access control, GitHub repository ingestion, and multi-provider LLM routing with fallback (OpenAI, Gemini, Mistral and others).",
+        "Built a change-impact tool that checks feature plans and pull requests against a product's code, history and past decisions, then replays realistic user states to catch regressions before merge.",
+        "Owned the backend: Next.js and TypeScript API routes, role-based access control, GitHub repository ingestion, and multi-provider LLM routing with fallback (OpenAI, Gemini, Mistral and others).",
         "Designed the data layer on PostgreSQL (a JSONB document store with GIN indexing, plus rate limiting) and a Playwright pipeline in GitHub Actions that records scenario videos.",
         "Built sign-in, private workspaces and the security around them, and tied every finding back to the file, pull request or issue behind it.",
       ],
