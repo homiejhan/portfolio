@@ -1060,16 +1060,18 @@ window.PORTFOLIO = {
       {
         name: "TutorAssist",
         start: "Oct 2026",
+        end: "Present",
         for: "Personal project",
         description:
-          "A tutoring-prep assistant that runs on your own computer. Before each session it reads the calendar, the student's record and the tutor's own textbooks, then writes a guided worksheet, a quiz and answer keys as typeset PDFs. Afterwards it grades the quiz and writes homework.",
+          "A tutoring-prep assistant that runs on your own computer. Before each session it reads the calendar, the student's record and the tutor's own textbooks, then writes a guided worksheet, a quiz and answer keys as typeset PDFs. Afterwards it grades the quiz and writes homework. It keeps working without internet, using its own library of 599 lessons.",
         contributions: [
-          "Built the local web app in Python with FastAPI: a schedule, a student roster, each session's documents as tiles, and a chat for requesting changes.",
+          "Built the local web app in Python with FastAPI: a schedule, a student roster with a map of each subject in teaching order, each session's documents as tiles, and a chat for requesting changes.",
           "Used Claude Code as the engine that writes each document, with the tutor's textbooks indexed so topics and worked examples follow the book.",
-          "Typeset the worksheets with LaTeX, with every answer checked twice before it is written down.",
-          "Wrote a one-command installer that sets up Python, Claude Code and LaTeX without an admin password, plus a morning job that preps the day's sessions by itself.",
+          "Typeset the worksheets with LaTeX, with graphs, geometry and physics diagrams and 3-D calculus solids drawn by the app, and every answer checked twice before it is written down.",
+          "Made it work fully offline: fixed rules read chat requests, build worksheets from about 6,000 checked problems and exact-answer generators, and grade quizzes with exact math, asking the tutor about any answer they can't mark for certain. An optional local model through Ollama handles what the rules can't, and a problem it writes is kept only once its answer is confirmed.",
+          "Wrote a one-command installer that sets up Python, Claude Code and LaTeX without an admin password, plus a morning job that preps the day's sessions by itself and makes them offline if there's still no connection an hour before.",
         ],
-        tags: ["Python", "FastAPI", "Claude Code", "LaTeX", "PyMuPDF", "SymPy"],
+        tags: ["Python", "FastAPI", "Claude Code", "LaTeX", "SymPy", "Ollama", "PyMuPDF"],
         links: [{ label: "GitHub", url: "https://github.com/homiejhan/TutorAssist" }],
         people: [],
         slideshows: [
