@@ -1261,13 +1261,14 @@ window.PORTFOLIO = {
       tags: ["Physics", "STEM education", "Hands-on experiments"],
     },
     {
-      // CONFIRM: dates, subjects and anything else worth listing.
       organization: "Varsity Tutors",
-      role: "Tutor",
+      role: "Math Tutor",
       type: "Part-time",
+      start: "Oct 2023",
+      end: "Jun 2024",
       description:
-        "One-on-one tutoring through the Varsity Tutors platform.",
-      tags: ["Tutoring"],
+        "One-on-one math tutoring through Varsity Tutors in pre-calculus and AP Calculus AB and BC.",
+      tags: ["Pre-calculus", "AP Calculus AB / BC", "Math tutoring", "One-on-one teaching"],
     },
   ],
 };
