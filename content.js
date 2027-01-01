@@ -1148,6 +1148,23 @@ window.PORTFOLIO = {
           },
         ],
       },
+      {
+        name: "LocalMirror",
+        start: "Jan 2027",
+        end: "Present",
+        for: "Personal project",
+        description:
+          "A Mac app that shows an iPhone's screen in a window over a local connection, with no internet and no cable. The Mac acts as an AirPlay screen, so the iPhone needs no app: choose LocalMirror under Screen Mirroring, and its screen and sound appear on the Mac with its real clock and battery still showing.",
+        contributions: [
+          "Built the Mac app in Swift and SwiftUI around UxPlay's AirPlay library: it shows up as an AirPlay screen, asks a new iPhone for a code, and remembers the iPhones it knows.",
+          "Decoded the iPhone's video in real time with VideoToolbox and played its sound through AVAudioEngine, in a window that takes the iPhone's shape and turns when it turns.",
+          "Kept it off the cable on purpose: over USB, macOS makes the iPhone show 9:41 and a full battery, so mirroring runs over Wi-Fi, through a shared network or directly between the devices.",
+          "Started LocalMirror's own link for a companion iPhone app (unfinished, no video yet): direct Wi-Fi the way AirDrop works, never cellular, and encrypted with a 256-bit key the iPhone scans from a QR code on the Mac.",
+        ],
+        tags: ["Swift", "SwiftUI", "AirPlay", "VideoToolbox", "Network framework", "CryptoKit"],
+        links: [{ label: "GitHub", url: "https://github.com/homiejhan/LocalMirror" }],
+        people: [],
+      },
     ],
 
     embedded: [
