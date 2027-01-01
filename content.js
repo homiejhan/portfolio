@@ -1154,7 +1154,7 @@ window.PORTFOLIO = {
         end: "Present",
         for: "Personal project",
         description:
-          "A Mac app that shows an iPhone's screen in a window over a local connection, with no internet and no cable. The Mac acts as an AirPlay screen, so the iPhone needs no app: choose LocalMirror under Screen Mirroring, and its screen and sound appear on the Mac with its real clock and battery still showing.",
+          "A Mac app that shows an iPhone's screen in a window over a local connection, with no internet and no cable. The Mac acts as an AirPlay screen, so the iPhone needs no app: choose LocalMirror under Screen Mirroring, and its screen and sound appear on the Mac with its real clock and battery still showing. Screen mirroring normally needs both devices on the same Wi-Fi network. LocalMirror connects them radio to radio instead, over the peer-to-peer Wi-Fi link AirDrop uses, so it works with no router and no internet. It skips Bluetooth, which is too slow for live video.",
         contributions: [
           "Built the Mac app in Swift and SwiftUI around UxPlay's AirPlay library: it shows up as an AirPlay screen, asks a new iPhone for a code, and remembers the iPhones it knows.",
           "Decoded the iPhone's video in real time with VideoToolbox and played its sound through AVAudioEngine, in a window that takes the iPhone's shape and turns when it turns.",
