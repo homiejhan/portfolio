@@ -1117,6 +1117,37 @@ window.PORTFOLIO = {
           },
         ],
       },
+      {
+        name: "RinseNRepeat",
+        start: "Dec 2026",
+        end: "Present",
+        for: "Personal project",
+        description:
+          "A desktop app that automates repetitive tasks by recording your mouse clicks once and replaying them. A small window stays on top of everything: F5 records where, when and with which button you click, and F6 replays the routine a set number of times or until you stop it, with a pause between runs.",
+        contributions: [
+          "Built it in Python with Tkinter and pynput: an always-on-top window, rebindable global hotkeys, and a recorder that saves each click's position, timing, button, hold time and release point, so drags replay too.",
+          "Wrote a player that keeps the recorded timing at any playback speed, keeps double clicks working, and stops the moment you move the mouse.",
+          "Made it work on Windows, macOS and Linux, from display scaling on Windows to double clicks on a Mac, and saved every recording as a plain JSON file.",
+          "Set up GitHub Actions that build a downloadable app for each system at every release, and a replay test that drives the real app with its hotkeys over a test page in Chrome, on a Mac and on Linux, checking every click lands within 3 pixels and 60 ms.",
+        ],
+        tags: ["Python", "Tkinter", "pynput", "PyInstaller", "GitHub Actions", "Playwright"],
+        links: [
+          { label: "Download", url: "https://github.com/homiejhan/RinseNRepeat/releases" },
+          { label: "GitHub", url: "https://github.com/homiejhan/RinseNRepeat" },
+        ],
+        people: [],
+        slideshows: [
+          {
+            position: "top",
+            slides: [
+              { src: "media/projects/rinsenrepeat/replaying.webp", alt: "RinseNRepeat window on top of its test page while it replays", caption: "Replaying over the test page: the window stays on top and shows the run" },
+              { src: "media/projects/rinsenrepeat/repeat.webp", alt: "The Start repeating prompt", caption: "Before it repeats: which recording, how many times, and the wait between runs" },
+              { src: "media/projects/rinsenrepeat/settings.webp", alt: "RinseNRepeat settings", caption: "Settings: hotkeys, movement recording, repeat defaults, speed and the window" },
+              { src: "media/projects/rinsenrepeat/results.webp", alt: "Test page results with every test passed", caption: "The test page after a replay: every click and drag landed on target, within 1 ms" },
+            ],
+          },
+        ],
+      },
     ],
 
     embedded: [
